@@ -54,9 +54,29 @@ html {
   }
 }
 
-/* The page doesn't scroll behind the intro (components/lighthouse-intro.tsx). */
-body:has(#ims-intro:is([data-phase="video"], [data-phase="logo"])) {
+/*
+ * The intro (components/lighthouse-intro.tsx). A phone also shows the page behind its browser's bars,
+ * where the intro doesn't reach, so until the light opens there is nothing there but the intro's navy.
+ */
+html:has(#ims-intro:not([hidden], [data-phase="leaving"], [data-phase="skipped"])) {
+  background-color: #1a2553;
+
+  & body {
+    background-color: #1a2553;
+  }
+}
+
+html:has(#ims-intro:not([hidden], [data-phase="opening"], [data-phase="leaving"], [data-phase="skipped"])) {
   overflow: hidden;
+
+  & body > :not(#ims-intro) {
+    visibility: hidden;
+  }
+}
+
+/* The page's words wait for the logo to land in the header, so they don't show through it. */
+body:has(#ims-intro:is([data-phase="opening"], [data-phase="leaving"])) [data-after-intro] {
+  opacity: 0;
 }
 
 /* Article bodies arrive as finished HTML from the CMS, so they can't take utility classes. */

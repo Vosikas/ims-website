@@ -9,6 +9,7 @@ export function About({ dict }: { dict: Dictionary["about"] }) {
     <section
       id="about"
       aria-labelledby="about-heading"
+      data-after-intro
       className="mx-auto max-w-[64rem] scroll-mt-4 px-5 pt-[2.6rem] lg:pr-[2.5625rem] lg:pl-[2.8125rem]"
     >
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-[2.6rem]">

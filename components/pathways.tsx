@@ -88,6 +88,7 @@ export function Pathways({ dict, lang }: { dict: PathwaysDict; lang: Locale }) {
     <section
       id="pathways"
       aria-labelledby="pathways-heading"
+      data-after-intro
       className="mx-auto max-w-[64rem] scroll-mt-4 px-5 pt-[1.75rem] text-center lg:pr-[2.5625rem] lg:pl-[2.8125rem]"
     >
       <SectionHeading

@@ -19,7 +19,10 @@ export function Hero({ dict }: { dict: Dictionary["hero"] }) {
       {/* The building is light, so the side with the name is shaded for the white text. */}
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy/85 via-navy/55 to-navy/10 lg:via-navy/35 lg:to-transparent" />
 
-      <div className="flex h-full flex-col justify-center px-6 text-white lg:px-0 lg:pt-[1.61rem] lg:pl-[6.0625rem]">
+      <div
+        data-after-intro
+        className="flex h-full flex-col justify-center px-6 text-white lg:px-0 lg:pt-[1.61rem] lg:pl-[6.0625rem]"
+      >
         <h1>
           <span className="block font-display text-[5.5rem] leading-[0.95] font-medium tracking-[0.01em] lg:-ml-[0.17rem] lg:text-[7.22rem] lg:leading-[0.87]">
             IMS
@@ -39,6 +42,7 @@ export function Hero({ dict }: { dict: Dictionary["hero"] }) {
       <Link
         href="#pathways"
         aria-label={dict.scrollLabel}
+        data-after-intro
         className="absolute bottom-[0.95rem] left-1/2 flex size-[2.3rem] -translate-x-1/2 items-center justify-center rounded-full border border-white/70 bg-white/50 text-navy backdrop-blur-sm transition-colors hover:bg-white/85"
       >
         <ChevronDownIcon className="w-[1.4rem]" />

@@ -107,6 +107,7 @@ function HeaderContent({
 
         <nav
           aria-label={dict.nav.label}
+          data-after-intro
           className="relative top-[0.61rem] ml-[3.58rem] hidden lg:block"
         >
           <ul className="flex gap-[0.96rem]">
@@ -126,7 +127,10 @@ function HeaderContent({
           </ul>
         </nav>
 
-        <div className="relative top-[0.1rem] ml-auto hidden items-center lg:flex">
+        <div
+          data-after-intro
+          className="relative top-[0.1rem] ml-auto hidden items-center lg:flex"
+        >
           <LanguageSwitch lang={lang} label={dict.language} pathname={pathname} />
           <Link
             href={contact}
@@ -141,6 +145,7 @@ function HeaderContent({
           aria-label={menuOpen ? dict.closeMenu : dict.openMenu}
           aria-expanded={menuOpen}
           aria-controls="mobile-menu"
+          data-after-intro
           onClick={() => setMenuOpen((open) => !open)}
           className="ml-auto cursor-pointer p-1 lg:hidden"
         >
