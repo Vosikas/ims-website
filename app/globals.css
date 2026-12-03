@@ -54,6 +54,11 @@ html {
   }
 }
 
+/* The page doesn't scroll behind the intro (components/lighthouse-intro.tsx). */
+body:has(#ims-intro:is([data-phase="video"], [data-phase="logo"])) {
+  overflow: hidden;
+}
+
 /* Article bodies arrive as finished HTML from the CMS, so they can't take utility classes. */
 .article-content {
   font-size: 1.0625rem;

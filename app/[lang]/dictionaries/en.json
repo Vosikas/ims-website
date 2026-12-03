@@ -21,6 +21,10 @@
     "openMenu": "Open menu",
     "closeMenu": "Close menu"
   },
+  "intro": {
+    "label": "Welcome to IMS",
+    "skip": "Skip"
+  },
   "hero": {
     "tagline": "Educating minds.\nShaping futures.",
     "alt": "The International Metropolitan School building, with the lighthouse emblem and the letters IMS on its front",
