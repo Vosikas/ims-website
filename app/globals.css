@@ -74,6 +74,27 @@ html:has(#ims-intro:not([hidden], [data-phase="opening"], [data-phase="leaving"]
   }
 }
 
+/* Building the page takes a phone a while, and would keep the video waiting. */
+html:has(#ims-intro[data-alone]:not([hidden])) body > :not(#ims-intro) {
+  content-visibility: hidden;
+}
+
+@keyframes ims-beacon {
+  from {
+    opacity: 0;
+    transform: scale(0.12);
+  }
+
+  25% {
+    opacity: 0.85;
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
 /* The page's words wait for the logo to land in the header, so they don't show through it. */
 body:has(#ims-intro:is([data-phase="opening"], [data-phase="leaving"])) [data-after-intro] {
   opacity: 0;

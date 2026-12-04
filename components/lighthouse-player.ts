@@ -1,12 +1,14 @@
 import { createScene, TIMES } from "@/components/lighthouse-scene";
 
-// Where the build-up video ends: the navy starts closing over it. The video was cut for this.
-const LAND_SECONDS = 3.85;
+// Where the build-up video ends: the navy starts closing over it. The video was cut for this. It also
+// starts from plain navy, so there is never a still picture that looks stuck.
+const LAND_SECONDS = 2.13;
 
 const FADE = 400;
-// How long to wait for a smooth start, and how long without progress before giving up on the video.
-const BUFFER_LIMIT = 1200;
-const STALL_LIMIT = 4000;
+// How long after the intro appeared the video may still start, and how long it may stand still after
+// that. The logo then comes without it: anything that waits longer looks stuck.
+const START_LIMIT = 2000;
+const STALL_LIMIT = 900;
 // The longest the scene moves on in one step: after a hiccup it carries on from where it was, not ahead.
 const LONGEST_STEP = 50;
 
@@ -55,8 +57,6 @@ export function playIntro(overlay: HTMLElement) {
 
   let frame = 0;
   let fade: Animation | undefined;
-  const timers: number[] = [];
-  const after = (ms: number, run: () => void) => timers.push(window.setTimeout(run, ms));
 
   setPhase("video");
   const release = isolate(overlay);
@@ -64,7 +64,6 @@ export function playIntro(overlay: HTMLElement) {
   const stop = () => {
     setPhase("over");
     cancelAnimationFrame(frame);
-    timers.forEach((timer) => window.clearTimeout(timer));
     window.removeEventListener("keydown", onKey);
     window.removeEventListener("resize", onResize);
     skip.removeEventListener("click", fadeOut);
@@ -85,12 +84,12 @@ export function playIntro(overlay: HTMLElement) {
     canvas.width = canvas.height = 0;
   };
 
-  /** The plain way out: skipped, stuck on a slow connection, or the window changed shape. */
+  /** The plain way out: skipped, or the window changed shape. */
   function fadeOut() {
     if (phase === "leaving" || phase === "skipped" || phase === "over") return;
     setPhase("skipped");
     cancelAnimationFrame(frame);
-    timers.forEach((timer) => window.clearTimeout(timer));
+    delete overlay.dataset.alone;
     release();
     if (headerLogo) headerLogo.style.opacity = "";
     fade = overlay.animate([{ opacity: 1 }, { opacity: 0 }], {
@@ -109,6 +108,9 @@ export function playIntro(overlay: HTMLElement) {
     if (!scene) return fadeOut();
     cancelAnimationFrame(frame);
     setPhase("logo");
+    delete overlay.dataset.waiting;
+    delete overlay.dataset.alone;
+    canvas.style.opacity = "";
     // So that the page's first picture is ready when the light reaches it.
     document.querySelector<HTMLImageElement>("main img")?.decode().catch(() => {});
 
@@ -142,53 +144,25 @@ export function playIntro(overlay: HTMLElement) {
     frame = requestAnimationFrame(step);
   };
 
-  const playVideo = () => {
-    let lastTime = -1;
+  /** The video is already rolling (see lighthouse-intro.tsx): waits for its end, or for it to get stuck. */
+  const followVideo = () => {
+    const shown = Number(overlay.dataset.shown);
+    let lastTime = video.currentTime;
     let lastProgress = performance.now();
     const watch = (now: number) => {
       if (video.currentTime !== lastTime) {
         lastTime = video.currentTime;
         lastProgress = now;
       }
-      if (video.currentTime >= LAND_SECONDS || video.ended) return playScene();
-      if (now - lastProgress > STALL_LIMIT) return fadeOut();
+      const stuck = now - lastProgress > STALL_LIMIT && (lastTime > 0 || now - shown > START_LIMIT);
+      if (lastTime >= LAND_SECONDS || video.ended || video.error || stuck) return playScene();
       frame = requestAnimationFrame(watch);
     };
     frame = requestAnimationFrame(watch);
-    // The muted property is what lets a browser autoplay. A phone in low power mode still refuses;
-    // the logo then appears over the first picture, as it does if the video can't load.
-    video.muted = true;
-    video.play().catch(playScene);
-  };
-
-  const waitForVideo = () => {
-    if (video.readyState === HTMLMediaElement.HAVE_ENOUGH_DATA || video.error) return playVideo();
-    let started = false;
-    const start = () => {
-      if (started || phase !== "video") return;
-      started = true;
-      playVideo();
-    };
-    video.addEventListener("canplaythrough", start, { once: true });
-    after(BUFFER_LIMIT, start);
-  };
-
-  // Draws a few moments of the scene once, next to invisible, while the first picture is still. A
-  // browser that has just opened would otherwise stutter on its first drawing of them.
-  const rehearse = () => {
-    const moments = [700, TIMES.lit + 20, TIMES.lit + 80, TIMES.lit + 600, TIMES.flies, TIMES.open + 200];
-    canvas.style.opacity = "0.01";
-    const next = () => {
-      const moment = moments.shift();
-      scene?.draw(moment ?? 0);
-      if (moment !== undefined) {
-        frame = requestAnimationFrame(next);
-      } else {
-        canvas.style.opacity = "";
-        waitForVideo();
-      }
-    };
-    next();
+    // Ready but not playing: a phone in low power mode refuses, and the logo comes straight away.
+    if (video.paused && !video.ended && video.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) {
+      video.play().catch(playScene);
+    }
   };
 
   function onKey(event: KeyboardEvent) {
@@ -205,7 +179,7 @@ export function playIntro(overlay: HTMLElement) {
   skip.addEventListener("click", fadeOut);
 
   scene?.fit(overlay.clientWidth, overlay.clientHeight);
-  rehearse();
+  followVideo();
 
   return stop;
 }
