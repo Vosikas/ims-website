@@ -56,9 +56,9 @@ html {
 
 /*
  * The intro (components/lighthouse-intro.tsx). A phone also shows the page behind its browser's bars,
- * where the intro doesn't reach, so until the light opens there is nothing there but the intro's navy.
+ * where the intro doesn't reach, so until it fades away there is nothing there but the intro's navy.
  */
-html:has(#ims-intro:not([hidden], [data-phase="leaving"], [data-phase="skipped"])) {
+html:has(#ims-intro:not([hidden], [data-phase="leaving"])) {
   background-color: #1a2553;
 
   & body {
@@ -66,7 +66,7 @@ html:has(#ims-intro:not([hidden], [data-phase="leaving"], [data-phase="skipped"]
   }
 }
 
-html:has(#ims-intro:not([hidden], [data-phase="opening"], [data-phase="leaving"], [data-phase="skipped"])) {
+html:has(#ims-intro:not([hidden], [data-phase="leaving"])) {
   overflow: hidden;
 
   & body > :not(#ims-intro) {
@@ -95,8 +95,8 @@ html:has(#ims-intro[data-alone]:not([hidden])) body > :not(#ims-intro) {
   }
 }
 
-/* The page's words wait for the logo to land in the header, so they don't show through it. */
-body:has(#ims-intro:is([data-phase="opening"], [data-phase="leaving"])) [data-after-intro] {
+/* The page's words wait for the intro to be gone, so they don't show through the logo. */
+body:has(#ims-intro[data-phase="leaving"]) [data-after-intro] {
   opacity: 0;
 }
 
