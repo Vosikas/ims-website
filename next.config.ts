@@ -1,8 +1,8 @@
 import type { NextConfig } from "next";
 
-// The Panhellenic exams platform is a separate WordPress site. The site always links to
-// /panhellenicexams, so when WordPress moves only this address has to change.
-const eclassUrl = process.env.ECLASS_URL ?? "http://ims-eclass.local";
+// The Panhellenic exams platform is the eClass, its own app (IMS-product/ECLASS). The site always
+// links to /panhellenicexams, so when the eClass gets its address only ECLASS_URL has to change.
+const eclassUrl = process.env.ECLASS_URL ?? "http://localhost:3000/login";
 
 const nextConfig: NextConfig = {
   async redirects() {
