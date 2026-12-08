@@ -1,62 +1,71 @@
 import Image from "next/image";
 import type { Dictionary } from "@/app/[lang]/dictionaries";
+import { Eyebrow } from "@/components/ui";
 import ioannis from "@/public/images/school/director-ioannis-dimitrellos.jpg";
 import konstantina from "@/public/images/school/director-konstantina-valsamidou-dimitrellou.jpg";
+import emblem from "@/public/images/school/building-emblem.jpg";
 
 // In the same order as dict.leaders.
 const portraits = [ioannis, konstantina];
 
-export function LeadershipMessage({ dict }: { dict: Dictionary["message"] }) {
+type LeadershipMessageProps = {
+  dict: Dictionary["message"];
+  emblem: Dictionary["about"]["mission"];
+};
+
+/** The directors' message, opened by the school's motto, next to the emblem on the building. */
+export function LeadershipMessage({ dict, emblem: emblemText }: LeadershipMessageProps) {
   return (
-    <section aria-labelledby="message-heading" className="mt-[2.6rem] bg-navy text-white">
-      <div className="mx-auto grid max-w-[64rem] gap-8 px-6 py-[2.8rem] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:gap-[3rem] lg:pr-[2.5625rem] lg:pl-[2.8125rem]">
-        {/* The school's motto, in Demosthenes' own words, in a face with Greek letters on either page. */}
-        <figure>
-          <blockquote
-            lang="el"
-            className="font-[family-name:var(--font-source-serif)] text-[1.85rem] leading-[1.2] font-light text-balance italic lg:text-[1.75rem] lg:leading-[2.15rem]"
-          >
-            {dict.motto}
-          </blockquote>
-          <span className="mt-[0.9rem] block h-[0.125rem] w-[1.95rem] bg-gold" />
-          <figcaption className="mt-[0.8rem] text-sm leading-[1.5] text-white/80 lg:text-[0.8rem]">
-            <span className="block">{dict.mottoMeaning}</span>
-            <span className="mt-[0.15rem] block text-white/65">{dict.mottoAuthor}</span>
+    <section aria-labelledby="message-heading" className="bg-navy-deep py-16 text-white lg:py-24">
+      <div className="wrap grid items-center gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
+        {/* The emblem as it stands on the building: a lighthouse made of books. */}
+        <figure className="hidden sm:block">
+          <div className="relative aspect-[5/6] overflow-hidden rounded-[var(--radius-photo)] bg-white/10">
+            <Image
+              src={emblem}
+              alt={emblemText.emblemAlt}
+              fill
+              placeholder="blur"
+              sizes="(min-width: 1024px) 40vw, 100vw"
+              className="object-cover object-[50%_35%]"
+            />
+          </div>
+          <figcaption className="mt-4 font-serif text-[1.0625rem] leading-relaxed text-white/70 italic">
+            {emblemText.emblem}
           </figcaption>
         </figure>
 
         <div>
-          <h2
-            id="message-heading"
-            className="font-serif text-[1.6rem] leading-tight font-normal lg:text-[1.45rem]"
-          >
+          <Eyebrow as="h2" id="message-heading" tone="dark">
             {dict.title}
-          </h2>
-          <p className="mt-[0.8rem] text-base leading-[1.65] font-light lg:text-[0.9rem] lg:leading-[1.5rem]">
-            {dict.text}
-          </p>
+          </Eyebrow>
+          {/* The school's motto, in Demosthenes' own words, in Greek on either page. */}
+          <figure className="mt-6">
+            <blockquote lang="el" className="font-serif text-[2rem] leading-[1.2] text-balance italic sm:text-[2.5rem]">
+              {dict.motto}
+            </blockquote>
+            <figcaption className="mt-4 text-[0.9375rem] text-white/75">
+              {dict.mottoMeaning} <span className="ml-1 font-semibold text-gold">{dict.mottoAuthor}</span>
+            </figcaption>
+          </figure>
+
+          <span aria-hidden="true" className="mt-8 block h-px w-12 bg-white/30" />
+          <p className="mt-8 text-lg leading-relaxed text-white/80">{dict.text}</p>
+
           {/* The two directors who sign the message, in the order ims.edu.gr shows them. */}
-          <ul className="mt-[1.3rem] flex flex-wrap gap-x-[1.4rem] gap-y-[1rem]">
-            {dict.leaders.map((name, i) => (
-              <li key={name} className="w-[7.5rem] lg:w-[6.4rem]">
-                <figure>
-                  <div className="relative aspect-[4/5] overflow-hidden rounded-[0.3rem] bg-white/10">
-                    <Image
-                      src={portraits[i]}
-                      alt={name}
-                      fill
-                      placeholder="blur"
-                      sizes="8rem"
-                      className="object-cover object-[50%_22%]"
-                    />
-                  </div>
-                  <figcaption className="mt-[0.5rem] text-xs leading-[1.35] font-bold tracking-[0.04em] text-white/85 uppercase lg:text-[0.58rem]">
-                    {name}
-                  </figcaption>
-                </figure>
-              </li>
-            ))}
-          </ul>
+          <div className="mt-8 flex items-center gap-4">
+            <div className="flex -space-x-3">
+              {dict.leaders.map((name, i) => (
+                <div key={name} className="relative size-14 overflow-hidden rounded-full border-2 border-navy-deep bg-white/10">
+                  <Image src={portraits[i]} alt="" fill placeholder="blur" sizes="56px" className="object-cover object-[50%_22%]" />
+                </div>
+              ))}
+            </div>
+            <p className="text-[0.9375rem]">
+              <span className="block font-semibold">{dict.leaders.join(" · ")}</span>
+              <span className="block text-white/65">{dict.signature}</span>
+            </p>
+          </div>
         </div>
       </div>
     </section>

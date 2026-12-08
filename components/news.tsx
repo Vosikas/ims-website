@@ -1,9 +1,9 @@
 import Image from "next/image";
-import emblem from "@/public/images/brand/ims-emblem-name-white.png";
 import Link from "next/link";
 import type { Locale } from "@/app/[lang]/locales";
-import { ArrowRightIcon } from "@/components/icons";
+import { ArrowRightIcon, ArrowUpRightIcon } from "@/components/icons";
 import { newsSource, type NewsArticle, type NewsImage } from "@/lib/news";
+import emblem from "@/public/images/brand/ims-emblem-name-white.png";
 
 const dateLocales: Record<Locale, string> = {
   en: "en-GB",
@@ -15,25 +15,29 @@ export function textLang(article: NewsArticle, lang: Locale) {
   return article.language === lang ? undefined : article.language;
 }
 
-function formatDate(date: string, lang: Locale) {
+function formatDate(date: string, lang: Locale, month: "long" | "short" = "long") {
   return new Intl.DateTimeFormat(dateLocales[lang], {
     day: "numeric",
-    month: "long",
+    month,
     year: "numeric",
     timeZone: "Europe/Athens",
   }).format(new Date(date));
 }
 
-export function NewsMeta({ article, lang }: { article: NewsArticle; lang: Locale }) {
+/** The date and, when the post has one, its category: "12 Δεκεμβρίου 2026 · Εκδήλωση". */
+export function NewsMeta({
+  article,
+  lang,
+  className = "text-sm text-ink-2",
+}: {
+  article: NewsArticle;
+  lang: Locale;
+  className?: string;
+}) {
   return (
-    <p className="flex flex-wrap items-center gap-x-[0.45rem] text-xs tracking-[0.04em] uppercase lg:text-[0.6rem]">
-      {article.category && (
-        <>
-          <span className="font-bold">{article.category}</span>
-          <span aria-hidden="true" className="h-[0.7rem] w-px bg-gold" />
-        </>
-      )}
+    <p className={className}>
       <time dateTime={article.date}>{formatDate(article.date, lang)}</time>
+      {article.category && <> · {article.category}</>}
     </p>
   );
 }
@@ -73,12 +77,13 @@ export function NewsCover({
 // Where the announcements come from, with a link to the school's official site.
 export function SourceNotice({ text, lang }: { text: string; lang: Locale }) {
   return (
-    <p className="mx-auto mt-[0.9rem] w-fit max-w-full text-center text-xs lg:text-[0.62rem]">
+    <p className="mt-10 text-center text-sm text-ink-2">
       <a
         href={lang === "el" ? `${newsSource}/el/` : `${newsSource}/`}
-        className="underline decoration-gold underline-offset-[0.2em] hover:decoration-2"
+        className="inline-flex items-center gap-1 font-medium hover:text-navy"
       >
         {text}
+        <ArrowUpRightIcon className="size-4" />
       </a>
     </p>
   );
@@ -87,13 +92,10 @@ export function SourceNotice({ text, lang }: { text: string; lang: Locale }) {
 // The post on ims.edu.gr, at the end of an article.
 export function SourceLink({ article, text }: { article: NewsArticle; text: string }) {
   return (
-    <p className="mt-[1.5rem] border-t border-line pt-[1rem]">
-      <a
-        href={article.link}
-        className="group inline-flex items-center gap-[0.5rem] text-xs font-bold tracking-[0.05em] uppercase lg:text-[0.58rem]"
-      >
+    <p className="mt-10 border-t border-line pt-5">
+      <a href={article.link} className="inline-flex items-center gap-1.5 text-[0.9375rem] font-semibold hover:text-gold-ink">
         {text}
-        <ArrowRightIcon className="w-[0.9rem] -rotate-45 transition-transform group-hover:translate-x-0.5" />
+        <ArrowUpRightIcon className="size-4" />
       </a>
     </p>
   );
@@ -102,76 +104,67 @@ export function SourceLink({ article, text }: { article: NewsArticle; text: stri
 type NewsCardProps = {
   article: NewsArticle;
   lang: Locale;
-  readMore: string;
   heading?: "h2" | "h3";
+  className?: string;
 };
 
 const coverZoom = "transition-transform duration-500 group-hover:scale-105";
 
-function ReadMore({ text }: { text: string }) {
+/** A post in a grid: photo, date, title and the first lines. */
+export function NewsCard({ article, lang, heading: Heading = "h2", className }: NewsCardProps) {
   return (
-    <span className="inline-flex items-center gap-[0.5rem] text-xs font-bold tracking-[0.05em] uppercase lg:text-[0.58rem]">
-      {text}
-      <ArrowRightIcon className="w-[0.9rem] transition-transform group-hover:translate-x-0.5" />
-    </span>
-  );
-}
-
-export function NewsCard({ article, lang, readMore, heading: Heading = "h2" }: NewsCardProps) {
-  return (
-    <li>
+    <li className={className}>
       <Link
         href={`/${lang}/news/${article.slug}`}
-        className="group flex h-full flex-col overflow-hidden rounded-[0.3rem] bg-mist transition-shadow hover:shadow-lg"
+        className="group flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] border border-line bg-white transition-shadow duration-200 hover:shadow-lift"
       >
-        <div className="relative aspect-[306/170] overflow-hidden">
+        <div className="relative aspect-[16/10] overflow-hidden bg-mist">
           <NewsCover
             image={article.image}
-            sizes="(min-width: 1024px) 31vw, (min-width: 640px) 50vw, 100vw"
+            sizes="(min-width: 1024px) 384px, (min-width: 640px) 50vw, 100vw"
             className={coverZoom}
           />
         </div>
-        <div className="flex flex-1 flex-col px-[1rem] pt-[0.8rem] pb-[0.9rem]">
+        <div className="flex flex-1 flex-col p-5">
           <NewsMeta article={article} lang={lang} />
-          <Heading lang={textLang(article, lang)} className="mt-[0.4rem] font-serif text-[1.35rem] leading-[1.25] font-medium lg:text-[1.1rem] lg:leading-[1.4rem] el:font-semibold">
+          <Heading lang={textLang(article, lang)} className="mt-2 text-lg leading-snug font-semibold text-pretty">
             {article.title}
           </Heading>
-          <p lang={textLang(article, lang)} className="mt-[0.35rem] mb-[0.8rem] text-sm leading-[1.4] lg:text-[0.72rem] lg:leading-[1.05rem]">
-            {article.excerpt}
-          </p>
-          <span className="mt-auto">
-            <ReadMore text={readMore} />
-          </span>
+          {article.excerpt && (
+            <p lang={textLang(article, lang)} className="mt-2 line-clamp-3 text-[0.9375rem] leading-relaxed text-ink-2">
+              {article.excerpt}
+            </p>
+          )}
         </div>
       </Link>
     </li>
   );
 }
 
-export function FeaturedNewsCard({ article, lang, readMore }: Omit<NewsCardProps, "heading">) {
+/** The newest post, wide: the photo on the left, the words on the right. */
+export function FeaturedNewsCard({ article, lang, readMore }: { article: NewsArticle; lang: Locale; readMore: string }) {
   return (
     <Link
       href={`/${lang}/news/${article.slug}`}
-      className="group mt-[1.28rem] flex flex-col overflow-hidden rounded-[0.3rem] bg-mist text-left transition-shadow hover:shadow-lg lg:flex-row"
+      className="group grid overflow-hidden rounded-[var(--radius-card)] border border-line bg-white transition-shadow duration-200 hover:shadow-lift lg:grid-cols-[1.4fr_1fr]"
     >
-      <div className="relative aspect-[3/2] overflow-hidden lg:aspect-auto lg:min-h-[16.5rem] lg:w-[52%]">
-        <NewsCover
-          image={article.image}
-          sizes="(min-width: 1024px) 50vw, 100vw"
-          preload
-          className={coverZoom}
-        />
+      <div className="relative aspect-[16/10] overflow-hidden bg-mist lg:aspect-auto lg:min-h-[22rem]">
+        <NewsCover image={article.image} sizes="(min-width: 1024px) 700px, 100vw" preload className={coverZoom} />
       </div>
-      <div className="flex flex-col justify-center px-[1.25rem] py-[1.25rem] lg:w-[48%] lg:px-[1.9rem]">
-        <span className="mb-[0.7rem] block h-[0.125rem] w-[1.95rem] bg-gold" />
-        <NewsMeta article={article} lang={lang} />
-        <h2 lang={textLang(article, lang)} className="mt-[0.5rem] font-serif text-[1.7rem] leading-[1.2] font-medium lg:text-[1.5rem] lg:leading-[1.85rem] el:font-semibold">
+      <div className="flex flex-col justify-center p-6 lg:p-10">
+        <NewsMeta article={article} lang={lang} className="text-sm font-medium text-gold-ink" />
+        <h2 lang={textLang(article, lang)} className="mt-3 font-serif text-[1.75rem] leading-tight font-medium text-pretty sm:text-[2rem]">
           {article.title}
         </h2>
-        <p lang={textLang(article, lang)} className="mt-[0.5rem] mb-[1rem] leading-[1.45] lg:text-[0.81rem] lg:leading-[1.15rem]">
-          {article.excerpt}
-        </p>
-        <ReadMore text={readMore} />
+        {article.excerpt && (
+          <p lang={textLang(article, lang)} className="mt-3 line-clamp-4 leading-relaxed text-ink-2">
+            {article.excerpt}
+          </p>
+        )}
+        <span className="mt-6 inline-flex items-center gap-2 text-[0.9375rem] font-semibold">
+          {readMore}
+          <ArrowRightIcon className="size-[1.125rem] transition-transform group-hover:translate-x-0.5" />
+        </span>
       </div>
     </Link>
   );

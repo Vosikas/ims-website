@@ -1,14 +1,25 @@
 @import "tailwindcss";
 
-/* Greek text runs longer than the design's English, so some elements need their own sizes. */
+/* Greek text runs longer than English, so a few elements need their own sizes. */
 @custom-variant el (&:lang(el));
 
+/*
+ * Palette A, from the logo: the logo's navy with its yellow. Text on yellow is navy, never white.
+ * The yellow is for fills and accents; on white, accent text uses gold-ink, which passes 4.5:1.
+ */
 @theme {
-  --color-navy: #0c2744;
-  --color-gold: #ad8948;
-  --color-mist: #ebeef2;
-  --color-line: #e6eaef;
+  --color-navy: #1a2553;
+  --color-navy-deep: #10172b;
+  --color-gold: #fcb714;
+  --color-gold-soft: #ffd769;
+  --color-gold-ink: #8a6100;
+  --color-ink-2: #4b5375;
+  --color-paper: #f5f7fa;
+  --color-mist: #edf0f5;
+  --color-line: #e2e6ee;
+  --color-focus: #4a58a3;
 
+  /* Each stage of the school keeps its own light tint. */
   --color-nursery: #eecac1;
   --color-nursery-ink: #8f2a2c;
   --color-kindergarten: #fad777;
@@ -16,42 +27,78 @@
   --color-middle-school: #bdd0e0;
   --color-ib-diploma: #dccae2;
   --color-general-lyceum: #aabfd0;
+
+  --radius-card: 0.75rem;
+  --radius-photo: 1rem;
+
+  --shadow-card: 0 1px 2px rgb(16 23 43 / 0.04), 0 4px 16px rgb(16 23 43 / 0.06);
+  --shadow-lift: 0 2px 4px rgb(16 23 43 / 0.05), 0 12px 32px rgb(16 23 43 / 0.1);
 }
 
+/* One pair in both languages: Commissioner for text, Source Serif 4 for headings. */
 @theme inline {
-  --font-sans: var(--font-text);
-  --font-serif: var(--font-heading);
-  --font-script: var(--font-accent);
-  --font-display: var(--font-playfair);
-  --font-brand: var(--font-figtree);
+  --font-sans: var(--font-commissioner), system-ui, sans-serif;
+  --font-serif: var(--font-source-serif), Georgia, serif;
 }
 
-/* The design's fonts have no Greek letters, so the Greek page uses its own set. */
-:root {
-  --font-text: var(--font-figtree);
-  --font-heading: var(--font-newsreader);
-  --font-accent: var(--font-sacramento);
+/* The page's width: 1200px of content, with room at the sides on smaller screens. */
+@utility wrap {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 75rem;
+  padding-inline: 1.25rem;
+
+  @media (width >= 40rem) {
+    padding-inline: 2rem;
+  }
+
+  @media (width >= 80rem) {
+    padding-inline: 0;
+  }
 }
 
-:root:lang(el) {
-  --font-text: var(--font-commissioner);
-  --font-heading: var(--font-source-serif);
-  --font-accent: var(--font-garamond);
-}
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
 
-/*
- * The design is drawn at 1024px wide. Sizes are in rem with 1rem = 16 design
- * pixels, and the root scales with the viewport from 1024px to 1536px, so the
- * desktop layout keeps the design's proportions across that range.
- */
-html {
-  font-size: clamp(100%, 1.5625vw, 150%);
+  body {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+    border-radius: 0.25rem;
+  }
+
+  /* On navy, the ring is the yellow. */
+  :is(.bg-navy, .bg-navy-deep) :focus-visible {
+    outline-color: var(--color-gold);
+  }
+
+  ::selection {
+    background: var(--color-gold-soft);
+    color: var(--color-navy);
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
   }
+}
+
+/* The sticky header stays above the place a link jumps to. */
+:target,
+[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+/* Nothing scrolls behind the open phone menu. */
+html:has(#site-menu[open]) {
+  overflow: hidden;
 }
 
 /*
@@ -103,11 +150,7 @@ body:has(#ims-intro[data-phase="leaving"]) [data-after-intro] {
 /* Article bodies arrive as finished HTML from the CMS, so they can't take utility classes. */
 .article-content {
   font-size: 1.0625rem;
-  line-height: 1.65;
-
-  @media (width >= 64rem) {
-    font-size: 0.9rem;
-  }
+  line-height: 1.7;
 
   & > * + * {
     margin-top: 1em;
@@ -115,8 +158,8 @@ body:has(#ims-intro[data-phase="leaving"]) [data-after-intro] {
 
   & h2,
   & h3 {
-    margin-top: 1.5em;
-    font-family: var(--font-heading);
+    margin-top: 1.6em;
+    font-family: var(--font-serif);
     font-weight: 500;
     line-height: 1.25;
   }
@@ -129,18 +172,14 @@ body:has(#ims-intro[data-phase="leaving"]) [data-after-intro] {
     font-size: 1.25em;
   }
 
-  &:lang(el) :is(h2, h3) {
-    font-weight: 600;
-  }
-
+  /* Links stand out by weight and colour, not by an underline. */
   & a {
-    text-decoration: underline;
-    text-decoration-color: var(--color-gold);
-    text-underline-offset: 0.2em;
+    font-weight: 600;
+    color: var(--color-gold-ink);
   }
 
   & a:hover {
-    color: var(--color-gold);
+    color: var(--color-navy);
   }
 
   & ul,
@@ -161,13 +200,13 @@ body:has(#ims-intro[data-phase="leaving"]) [data-after-intro] {
   }
 
   & li::marker {
-    color: var(--color-gold);
+    color: var(--color-gold-ink);
   }
 
   & blockquote {
-    border-left: 0.125rem solid var(--color-gold);
+    border-left: 3px solid var(--color-gold);
     padding-left: 1em;
-    font-family: var(--font-heading);
+    font-family: var(--font-serif);
     font-size: 1.15em;
     font-style: italic;
   }
@@ -175,11 +214,12 @@ body:has(#ims-intro[data-phase="leaving"]) [data-after-intro] {
   & img {
     height: auto;
     max-width: 100%;
-    border-radius: 0.3rem;
+    border-radius: var(--radius-card);
   }
 
   & figcaption {
     margin-top: 0.5em;
-    font-size: 0.85em;
+    font-size: 0.875rem;
+    color: var(--color-ink-2);
   }
 }

@@ -9,26 +9,48 @@
   "header": {
     "nav": {
       "label": "Main",
-      "home": "Home",
-      "about": "About Us",
-      "pathways": "Our Educational Pathways",
-      "schoolLife": "School Life",
-      "newsEvents": "News & Events",
+      "about": "The school",
+      "pathways": "Programmes",
+      "schoolLife": "School life",
+      "newsEvents": "News",
       "contact": "Contact"
     },
     "language": "Language",
     "admissions": "Admissions",
     "openMenu": "Open menu",
-    "closeMenu": "Close menu"
+    "closeMenu": "Close menu",
+    "skip": "Skip to content",
+    "eclass": "Sign in to eClass"
   },
   "intro": {
     "label": "Welcome to IMS",
     "skip": "Skip"
   },
   "hero": {
+    "eyebrow": "IB World School · since 1922",
     "tagline": "Educating minds.\nShaping futures.",
-    "alt": "The International Metropolitan School building, with the lighthouse emblem and the letters IMS on its front",
-    "scrollLabel": "Scroll to our educational pathways"
+    "lead": "From nursery to the IB Diploma and the Panhellenic exams, in three buildings in Alimos and Argyroupoli.",
+    "visit": "Book a visit",
+    "programmes": "Our programmes",
+    "facts": [
+      {
+        "value": "1922",
+        "label": "founded"
+      },
+      {
+        "value": "6",
+        "label": "programmes"
+      },
+      {
+        "value": "3",
+        "label": "buildings"
+      },
+      {
+        "value": "IB",
+        "label": "World School"
+      }
+    ],
+    "alt": "The International Metropolitan School building, with the lighthouse emblem and the letters IMS on its front"
   },
   "pathways": {
     "eyebrow": "Our Educational Pathways",
@@ -37,31 +59,37 @@
     "items": {
       "nursery": {
         "title": "Nursery",
+        "meta": "8 months – 2 years",
         "description": "A safe and nurturing start\nfor a bright future.",
         "alt": "A toddler plays with soil and small pots in the school's outdoor mud kitchen"
       },
       "kindergarten": {
         "title": "Kindergarten",
+        "meta": "3 – 6 years · IB PYP",
         "description": "Curiosity. Creativity.\nConfidence.",
         "alt": "A pupil points at the class's drawings and crafts on a colourful board"
       },
       "primarySchool": {
         "title": "Primary School",
+        "meta": "6 – 12 years · IB PYP",
         "description": "Building knowledge,\nskills and character.",
         "alt": "Pupils around a large colourful play parachute in the schoolyard, seen from above"
       },
       "middleSchool": {
-        "title": "Middle School\n(IB MYP)",
+        "title": "Middle School",
+        "meta": "11 – 16 years · IB MYP",
         "description": "Exploring ideas.\nMaking connections.",
         "alt": "Middle school students on the red spinning chairs of the student lounge"
       },
       "ibDiploma": {
         "title": "IB Diploma",
+        "meta": "16 – 18 years · IB DP",
         "description": "A global perspective\nfor lifelong opportunities.",
         "alt": "Students working at the iMacs of the computer lab"
       },
       "generalLyceum": {
         "title": "General Lyceum",
+        "meta": "15 – 18 years · Panhellenic exams",
         "description": "A strong foundation\nfor the future.",
         "alt": "Students studying together at a table with notebooks and books"
       }
@@ -150,7 +178,10 @@
         ],
         "alt": "Students working at the iMacs of the computer lab"
       }
-    }
+    },
+    "stage": "Programme",
+    "building": "Building",
+    "visit": "Book a visit"
   },
   "pillars": {
     "label": "What IMS stands for",
@@ -203,7 +234,8 @@
           "text": "International Metropolitan School opens in Alimos, from nursery to middle school, and from 2025-26 with a high school, the Diploma Programme and the Panhellenic Exams."
         }
       ]
-    }
+    },
+    "eyebrow": "The school"
   },
   "message": {
     "title": "A message from the school's leadership",
@@ -214,11 +246,12 @@
       "Ioannis Dimitrellos",
       "Constantina Valsamidou – Dimitrellou"
     ],
-    "mottoAuthor": "Demosthenes (384 – 322 BC)"
+    "mottoAuthor": "Demosthenes (384 – 322 BC)",
+    "signature": "School leadership"
   },
   "campus": {
     "title": "Our campus",
-    "intro": "A look inside the school.",
+    "intro": "A look inside the school",
     "items": {
       "entrance": {
         "caption": "The entrance",
@@ -241,12 +274,6 @@
         "alt": "Two teachers talking among computers under LED lighting"
       }
     }
-  },
-  "schoolLife": {
-    "title": "School Life",
-    "description": "Learning goes beyond the classroom.\nDiscover our activities, clubs, sports\nand community events.",
-    "linkLabel": "Explore School Life",
-    "alt": "The school's basketball court, with artificial-grass terraces"
   },
   "schoolLifePage": {
     "metaTitle": "School Life | IMS",
@@ -332,16 +359,23 @@
           "text": "Students who love maths solve problems together and take part in international competitions."
         }
       }
-    }
-  },
-  "newsEvents": {
-    "title": "News & Events",
-    "description": "Stay informed about the latest\nnews, achievements and upcoming\nevents at IMS.",
-    "linkLabel": "View Latest News",
-    "alt": "Dancers in traditional Greek costume at a school event"
+    },
+    "eyebrow": "School life",
+    "jump": "On this page",
+    "everyday": "Every day, for every child"
   },
   "footer": {
-    "tagline": "A world of opportunities\nstarts here."
+    "tagline": "A world of opportunities\nstarts here.",
+    "school": "The school",
+    "programmes": "Programmes",
+    "links": {
+      "about": "About us",
+      "schoolLife": "School life",
+      "news": "News & events",
+      "admissions": "Admissions",
+      "contact": "Contact"
+    },
+    "rights": "© International Metropolitan School"
   },
   "news": {
     "eyebrow": "News & Events",
@@ -366,7 +400,9 @@
       "email": "Email",
       "hours": "Hours",
       "map": "Map",
-      "openMap": "Open in Google Maps"
+      "openMap": "Open in Google Maps",
+      "loadMap": "Show map",
+      "mapNote": "The map loads from Google when you ask for it."
     },
     "campuses": {
       "earlyYears": {
@@ -393,7 +429,8 @@
         "At the start of the school year, every teacher sets one day a week for phone appointments.",
         "Scheduled meetings with teachers take place online or in person during the school year.",
         "In an emergency, you can contact the school office online or by phone (Early Years only)."
-      ]
+      ],
+      "intro": "How we keep in touch during the year."
     },
     "programmes": {
       "title": "Programme hours",
@@ -414,6 +451,13 @@
   "notFound": {
     "title": "We couldn't find this page",
     "text": "It may have been moved or removed.",
-    "link": "Back to the homepage"
+    "link": "Back to the homepage",
+    "suggest": "Perhaps you were looking for:"
+  },
+  "cta": {
+    "title": "Come and meet us",
+    "text": "Book a visit, or ask us anything about admissions.",
+    "contact": "Get in touch",
+    "call": "School office"
   }
 }

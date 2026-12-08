@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { FeaturedNewsCard, NewsCard, SourceNotice } from "@/components/news";
-import { SectionHeading } from "@/components/section-heading";
+import { Eyebrow } from "@/components/ui";
 import { getNewsArticles } from "@/lib/news";
 import { getDictionary } from "../dictionaries";
 import { hasLocale } from "../locales";
@@ -23,23 +23,32 @@ export default async function NewsPage({ params }: PageProps<"/[lang]/news">) {
   const [featured, ...others] = await getNewsArticles(lang);
 
   return (
-    <main className="mx-auto max-w-[64rem] px-5 pt-[1.75rem] pb-[3rem] text-center lg:pr-[2.5625rem] lg:pl-[2.8125rem]">
-      <SectionHeading as="h1" eyebrow={news.eyebrow} title={news.title} intro={news.intro} />
-      <SourceNotice text={news.source} lang={lang} />
+    <main id="main" className="bg-paper">
+      <div className="wrap py-12 lg:py-16">
+        <Eyebrow>{news.eyebrow}</Eyebrow>
+        <h1 className="mt-3 font-serif text-[2.5rem] leading-[1.1] font-normal sm:text-[3.25rem]">{news.title}</h1>
+        <p className="mt-4 max-w-3xl text-lg leading-relaxed text-ink-2">{news.intro}</p>
 
-      {featured ? (
-        <FeaturedNewsCard article={featured} lang={lang} readMore={news.readMore} />
-      ) : (
-        <p className="mt-[2rem] text-base lg:text-[0.9rem]">{news.empty}</p>
-      )}
+        <div className="mt-10">
+          {featured ? (
+            <FeaturedNewsCard article={featured} lang={lang} readMore={news.readMore} />
+          ) : (
+            <p className="rounded-[var(--radius-card)] border border-line bg-white p-8 text-center text-lg text-ink-2">
+              {news.empty}
+            </p>
+          )}
+        </div>
 
-      {others.length > 0 && (
-        <ul className="mt-[0.55rem] grid gap-[0.55rem] text-left sm:grid-cols-2 lg:grid-cols-3">
-          {others.map((article) => (
-            <NewsCard key={article.slug} article={article} lang={lang} readMore={news.readMore} />
-          ))}
-        </ul>
-      )}
+        {others.length > 0 && (
+          <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {others.map((article) => (
+              <NewsCard key={article.slug} article={article} lang={lang} />
+            ))}
+          </ul>
+        )}
+
+        <SourceNotice text={news.source} lang={lang} />
+      </div>
     </main>
   );
 }

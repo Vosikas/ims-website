@@ -3,27 +3,22 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Dictionary } from "@/app/[lang]/dictionaries";
 import type { Locale } from "@/app/[lang]/locales";
-import { ArrowRightIcon } from "@/components/icons";
-import { SectionHeading } from "@/components/section-heading";
-import { pathways, type Pathway } from "@/lib/pathways";
+import { ArrowRightIcon, ArrowUpRightIcon, ChevronRightIcon } from "@/components/icons";
+import { SectionHead } from "@/components/ui";
+import { pathwayLink, pathways, type Pathway } from "@/lib/pathways";
 
 type PathwaysDict = Dictionary["pathways"];
 
-type PathwayCardProps = {
-  pathway: Pathway;
-  text: PathwaysDict["items"][Pathway["id"]];
-  lang: Locale;
-};
-
 type CardLinkProps = {
   href: string;
+  external: boolean;
   className: string;
   children: ReactNode;
 };
 
-// /panhellenicexams redirects to another site, which needs a full page load.
-function CardLink({ href, className, children }: CardLinkProps) {
-  if (href.startsWith("/panhellenicexams")) {
+// The eClass is another app, which needs a full page load.
+function CardLink({ href, external, className, children }: CardLinkProps) {
+  if (external) {
     return (
       <a href={href} className={className}>
         {children}
@@ -37,78 +32,85 @@ function CardLink({ href, className, children }: CardLinkProps) {
   );
 }
 
-function PathwayCard({ pathway, text, lang }: PathwayCardProps) {
-  const { number, image, focusClassName, panelClassName, accentClassName, slug, href } = pathway;
+function PathwayCard({
+  pathway,
+  text,
+  lang,
+  eclassLabel,
+}: {
+  pathway: Pathway;
+  text: PathwaysDict["items"][Pathway["id"]];
+  lang: Locale;
+  eclassLabel: string;
+}) {
+  const { number, image, focusClassName, panelClassName } = pathway;
+  const { href, external } = pathwayLink(pathway, lang);
 
+  // A row with a thumbnail on phones; from 1024px a card with the photo on top and its stage's tint.
   return (
     <li>
       <CardLink
-        href={href ?? `/${lang}/pathways/${slug}`}
-        className="group flex h-full flex-col overflow-hidden rounded-[0.3rem] transition-shadow hover:shadow-lg"
+        href={href}
+        external={external}
+        className="group flex h-full items-center gap-4 p-3 transition-[box-shadow,transform] duration-200 lg:flex-col lg:items-stretch lg:gap-0 lg:overflow-hidden lg:rounded-[var(--radius-card)] lg:p-0 lg:hover:-translate-y-0.5 lg:hover:shadow-lift"
       >
-        <div className="relative aspect-[306/131] overflow-hidden">
+        <div className="relative size-14 shrink-0 overflow-hidden rounded-lg lg:aspect-[4/3] lg:size-auto lg:rounded-none">
           <Image
             src={image}
-            alt={text.alt}
+            alt=""
             fill
             placeholder="blur"
-            sizes="(min-width: 1024px) 31vw, (min-width: 640px) 50vw, 100vw"
-            className={`object-cover transition-transform duration-500 group-hover:scale-105 ${focusClassName}`}
+            sizes="(min-width: 1024px) 15vw, 56px"
+            className={`object-cover transition-transform duration-500 lg:group-hover:scale-105 ${focusClassName}`}
           />
         </div>
-        <div
-          className={`flex min-h-[4.875rem] flex-1 items-center py-[0.45rem] pr-[1.05rem] pl-[1.65rem] ${panelClassName}`}
-        >
-          <span
-            className={`relative bottom-[0.5rem] w-[2.6rem] shrink-0 font-serif text-[1.75rem] leading-none ${accentClassName ?? ""}`}
-          >
-            {number}
-          </span>
-          <div className="min-w-0 flex-1 border-l border-navy/30 pl-[0.8rem]">
-            <h3 className="text-base leading-[1.15rem] font-bold tracking-[0.02em] whitespace-pre-line uppercase lg:text-[0.92rem]">
-              {text.title}
-            </h3>
-            <p className="mt-[0.2rem] text-sm leading-[1.25] whitespace-pre-line lg:text-[0.7rem] lg:leading-[1rem]">
-              {text.description}
+        <div className={`flex min-w-0 flex-1 items-center gap-3 lg:flex-col lg:items-stretch lg:gap-0 lg:px-4 lg:pt-3 lg:pb-4 ${panelClassName}`}>
+          <div className="min-w-0 flex-1">
+            <p className="text-[1.0625rem] font-semibold lg:text-base">
+              <span className="text-ink-2 lg:block lg:text-sm lg:font-normal lg:text-navy/70">
+                {number}
+                <span className="lg:hidden"> · </span>
+              </span>
+              <span className="lg:mt-1 lg:block">{text.title}</span>
             </p>
+            <p className="mt-0.5 text-sm text-ink-2 lg:text-navy/75">{text.meta}</p>
           </div>
-          <span
-            className={`relative top-[0.62rem] ml-2 flex size-[1.8rem] shrink-0 items-center justify-center rounded-full border border-current transition-transform group-hover:translate-x-0.5 ${accentClassName ?? ""}`}
-          >
-            <ArrowRightIcon className="w-[0.85rem]" />
-          </span>
+          {external ? (
+            <span className="flex shrink-0 items-center gap-1 text-sm font-semibold lg:mt-3">
+              <span className="lg:hidden">eClass</span>
+              <span className="hidden lg:inline">{eclassLabel}</span>
+              <ArrowUpRightIcon className="size-4" />
+            </span>
+          ) : (
+            <>
+              <ChevronRightIcon className="size-5 shrink-0 text-ink-2 lg:hidden" />
+              <ArrowRightIcon className="mt-3 hidden size-[1.125rem] self-end transition-transform group-hover:translate-x-0.5 lg:block" />
+            </>
+          )}
         </div>
       </CardLink>
     </li>
   );
 }
 
-export function Pathways({ dict, lang }: { dict: PathwaysDict; lang: Locale }) {
+export function Pathways({ dict, lang, eclassLabel }: { dict: PathwaysDict; lang: Locale; eclassLabel: string }) {
   return (
-    <section
-      id="pathways"
-      aria-labelledby="pathways-heading"
-      data-after-intro
-      className="mx-auto max-w-[64rem] scroll-mt-4 px-5 pt-[1.75rem] text-center lg:pr-[2.5625rem] lg:pl-[2.8125rem]"
-    >
-      <SectionHeading
-        as="h2"
-        id="pathways-heading"
-        eyebrow={dict.eyebrow}
-        title={dict.title}
-        intro={dict.intro}
-      />
+    <section id="pathways" aria-labelledby="pathways-heading" data-after-intro className="bg-white py-16 lg:py-24">
+      <div className="wrap">
+        <SectionHead id="pathways-heading" eyebrow={dict.eyebrow} title={dict.title} intro={dict.intro} />
 
-      <ul className="mt-[1.28rem] grid gap-[0.55rem] text-left sm:grid-cols-2 lg:grid-cols-3">
-        {pathways.map((pathway) => (
-          <PathwayCard
-            key={pathway.id}
-            pathway={pathway}
-            text={dict.items[pathway.id]}
-            lang={lang}
-          />
-        ))}
-      </ul>
+        <ul className="mt-10 divide-y divide-line overflow-hidden rounded-[var(--radius-card)] border border-line bg-white lg:grid lg:grid-cols-6 lg:gap-4 lg:divide-y-0 lg:overflow-visible lg:rounded-none lg:border-0">
+          {pathways.map((pathway) => (
+            <PathwayCard
+              key={pathway.id}
+              pathway={pathway}
+              text={dict.items[pathway.id]}
+              lang={lang}
+              eclassLabel={eclassLabel}
+            />
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }

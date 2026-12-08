@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Image, { type StaticImageData } from "next/image";
 import { notFound } from "next/navigation";
+import { Eyebrow } from "@/components/ui";
 import makerspace from "@/public/images/campus/makerspace.jpg";
+import court from "@/public/images/campus/court.jpg";
 import basketball from "@/public/images/school/basketball.jpg";
 import imacLab from "@/public/images/school/imac-lab.jpg";
 import learningSupport from "@/public/images/school/learning-support.jpg";
@@ -22,14 +24,18 @@ type Section = {
   focusClassName?: string;
 };
 
-// Texts and photos from ims.edu.gr ("Η ζωή στο σχολείο").
-const sections: Section[] = [
-  { id: "wellbeing", image: studentLounge },
-  { id: "learning", image: learningSupport, focusClassName: "object-[50%_62%]" },
+// Texts and photos from ims.edu.gr ("Η ζωή στο σχολείο"). The places come first, large and in
+// turn left and right; the everyday comes after, as cards.
+const places: Section[] = [
   { id: "library", image: library, focusClassName: "object-[45%_55%]" },
   { id: "science", image: science },
   { id: "technology", image: imacLab, focusClassName: "object-[50%_60%]" },
   { id: "makerspace", image: makerspace, focusClassName: "object-[62%_55%]" },
+];
+
+const everyday: Section[] = [
+  { id: "wellbeing", image: studentLounge },
+  { id: "learning", image: learningSupport, focusClassName: "object-[50%_62%]" },
   { id: "sports", image: basketball, focusClassName: "object-[30%_50%]" },
   { id: "trips", image: schoolTrip, focusClassName: "object-[50%_40%]" },
   { id: "outdoor", image: outdoorClassroom },
@@ -52,66 +58,123 @@ export default async function SchoolLifePage({ params }: PageProps<"/[lang]/scho
   if (!hasLocale(lang)) notFound();
 
   const { schoolLifePage: dict } = await getDictionary(lang);
+  const jumps = [...places, ...everyday].map(({ id }) => ({ id, label: dict.sections[id].title }));
 
   return (
-    <main className="mx-auto max-w-[64rem] px-5 pt-[1.75rem] pb-[3rem] lg:pr-[2.5625rem] lg:pl-[2.8125rem]">
-      <div className="text-center">
-        <h1 className="font-serif text-[2.4rem] leading-[1.1] font-medium text-balance lg:text-[2.2rem] el:font-semibold">
-          {dict.title}
-        </h1>
-        <span className="mx-auto mt-[0.6rem] block h-[0.125rem] w-[1.95rem] bg-gold" />
-        <p className="mx-auto mt-[0.7rem] max-w-[36rem] text-base leading-[1.5] lg:text-[0.9rem]">
-          {dict.intro}
-        </p>
+    <main id="main">
+      <div className="relative isolate overflow-hidden bg-navy-deep text-white">
+        <Image
+          src={court}
+          alt=""
+          fill
+          preload
+          placeholder="blur"
+          sizes="100vw"
+          className="-z-10 object-cover opacity-45"
+        />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-deep via-navy-deep/80 to-navy-deep/20" />
+        <div className="wrap py-20 lg:py-28">
+          <Eyebrow tone="dark">{dict.eyebrow}</Eyebrow>
+          <h1 className="mt-4 max-w-2xl font-serif text-[2.75rem] leading-[1.05] font-normal text-balance sm:text-[3.5rem]">
+            {dict.title}
+          </h1>
+          <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/80">{dict.intro}</p>
+        </div>
       </div>
 
-      <div className="mt-[2.2rem] space-y-[2.2rem] lg:space-y-[2.6rem]">
-        {sections.map(({ id, image, focusClassName }, i) => (
-          <article key={id} className="grid items-center gap-5 lg:grid-cols-2 lg:gap-[2.6rem]">
-            <div
-              className={`relative aspect-[3/2] overflow-hidden rounded-[0.3rem] bg-mist ${i % 2 ? "lg:order-2" : ""}`}
-            >
-              <Image
-                src={image}
-                alt={dict.sections[id].alt}
-                fill
-                placeholder="blur"
-                sizes="(min-width: 1024px) 30vw, 100vw"
-                className={`object-cover ${focusClassName ?? ""}`}
-              />
-            </div>
-            <div className="max-w-[30rem]">
-              <h2 className="font-serif text-[1.75rem] leading-tight font-medium lg:text-[1.5rem] el:font-semibold">
-                {dict.sections[id].title}
-              </h2>
-              <span className="mt-[0.55rem] block h-[0.125rem] w-[1.95rem] bg-gold" />
-              <p className="mt-[0.7rem] text-[1.0625rem] leading-[1.65] lg:text-[0.88rem] lg:leading-[1.45rem]">
-                {dict.sections[id].text}
-              </p>
-            </div>
-          </article>
-        ))}
-      </div>
-
-      <section aria-labelledby="practical-heading" className="mt-[3rem]">
-        <h2
-          id="practical-heading"
-          className="font-serif text-[1.75rem] leading-tight font-medium lg:text-[1.5rem] el:font-semibold"
-        >
-          {dict.practical.title}
-        </h2>
-        <dl className="mt-[1rem] grid gap-[0.55rem] sm:grid-cols-2 lg:grid-cols-3">
-          {practicalItems.map((id) => (
-            <div key={id} className="rounded-[0.3rem] bg-mist px-[1.1rem] py-[0.95rem]">
-              <dt className="font-serif text-[1.25rem] leading-tight font-medium lg:text-[1.05rem] el:font-semibold">
-                {dict.practical.items[id].title}
-              </dt>
-              <dd className="mt-[0.35rem] text-sm leading-[1.5] lg:text-[0.76rem] lg:leading-[1.15rem]">
-                {dict.practical.items[id].text}
-              </dd>
-            </div>
+      <nav aria-label={dict.jump} className="border-b border-line bg-white">
+        <ul className="wrap flex gap-2 overflow-x-auto py-4 [scrollbar-width:none] lg:flex-wrap">
+          {jumps.map(({ id, label }) => (
+            <li key={id} className="shrink-0">
+              <a
+                href={`#${id}`}
+                className="inline-flex h-9 items-center rounded-full border border-line px-4 text-sm font-medium whitespace-nowrap hover:border-navy/40"
+              >
+                {label}
+              </a>
+            </li>
           ))}
-        </dl>
+          <li className="shrink-0">
+            <a
+              href="#practical"
+              className="inline-flex h-9 items-center rounded-full border border-line px-4 text-sm font-medium whitespace-nowrap hover:border-navy/40"
+            >
+              {dict.practical.title}
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div className="bg-paper py-14 lg:py-20">
+        <div className="wrap space-y-14 lg:space-y-20">
+          {places.map(({ id, image, focusClassName }, i) => (
+            <section key={id} id={id} aria-labelledby={`${id}-heading`} className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
+              <div
+                className={`relative aspect-[3/2] overflow-hidden rounded-[var(--radius-photo)] bg-mist ${i % 2 ? "lg:order-2" : ""}`}
+              >
+                <Image
+                  src={image}
+                  alt={dict.sections[id].alt}
+                  fill
+                  placeholder="blur"
+                  sizes="(min-width: 1024px) 600px, 100vw"
+                  className={`object-cover ${focusClassName ?? ""}`}
+                />
+              </div>
+              <div className="max-w-[32rem]">
+                <p className="text-sm font-semibold text-gold-ink">{String(i + 1).padStart(2, "0")}</p>
+                <h2 id={`${id}-heading`} className="mt-2 font-serif text-[2rem] leading-tight font-medium sm:text-[2.5rem]">
+                  {dict.sections[id].title}
+                </h2>
+                <p className="mt-4 text-lg leading-relaxed text-ink-2">{dict.sections[id].text}</p>
+              </div>
+            </section>
+          ))}
+        </div>
+      </div>
+
+      <section aria-labelledby="everyday-heading" className="bg-mist py-14 lg:py-20">
+        <div className="wrap">
+          <h2 id="everyday-heading" className="font-serif text-[1.75rem] leading-tight font-medium sm:text-[2rem]">
+            {dict.everyday}
+          </h2>
+          <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {everyday.map(({ id, image, focusClassName }) => (
+              <li key={id} id={id} className="overflow-hidden rounded-[var(--radius-card)] border border-line bg-white">
+                <div className="relative aspect-[16/9] bg-mist">
+                  <Image
+                    src={image}
+                    alt={dict.sections[id].alt}
+                    fill
+                    placeholder="blur"
+                    sizes="(min-width: 1024px) 384px, (min-width: 640px) 50vw, 100vw"
+                    className={`object-cover ${focusClassName ?? ""}`}
+                  />
+                </div>
+                <div className="p-5">
+                  <h3 className="text-lg font-semibold">{dict.sections[id].title}</h3>
+                  <p className="mt-2 text-[0.9375rem] leading-relaxed text-ink-2">{dict.sections[id].text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section id="practical" aria-labelledby="practical-heading" className="bg-white py-14 lg:py-20">
+        <div className="wrap">
+          <h2 id="practical-heading" className="font-serif text-[1.75rem] leading-tight font-medium sm:text-[2rem]">
+            {dict.practical.title}
+          </h2>
+          <dl className="mt-8 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+            {practicalItems.map((id) => (
+              <div key={id} className="border-t-2 border-navy pt-4">
+                <dt className="text-lg font-semibold">{dict.practical.items[id].title}</dt>
+                <dd className="mt-1.5 text-[0.9375rem] leading-relaxed text-ink-2">{dict.practical.items[id].text}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </section>
     </main>
   );

@@ -1,52 +1,62 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Dictionary } from "@/app/[lang]/dictionaries";
-import { ChevronDownIcon } from "@/components/icons";
+import { ArrowRightIcon } from "@/components/icons";
+import { button, Eyebrow } from "@/components/ui";
 import heroImage from "@/public/images/school/building-facade.jpg";
 
-export function Hero({ dict }: { dict: Dictionary["hero"] }) {
+type HeroProps = {
+  dict: Dictionary["hero"];
+  contactHref: string;
+};
+
+/** The start of the home page: what the school is, two ways on, and the building. */
+export function Hero({ dict, contactHref }: HeroProps) {
   return (
-    <section className="relative isolate h-[32rem] overflow-hidden bg-navy sm:h-[36rem] lg:aspect-[1024/391] lg:h-auto lg:w-full">
-      <Image
-        src={heroImage}
-        alt={dict.alt}
-        fill
-        preload
-        placeholder="blur"
-        sizes="100vw"
-        className="-z-10 object-cover object-[30%_45%] lg:object-[50%_22%]"
-      />
-      {/* The building is light, so the side with the name is shaded for the white text. */}
-      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy/85 via-navy/55 to-navy/10 lg:via-navy/35 lg:to-transparent" />
+    <section aria-labelledby="hero-heading" className="bg-paper">
+      <div className="wrap grid items-center gap-10 pb-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-16 lg:py-20">
+        <div className="relative -mx-5 aspect-[3/2] overflow-hidden sm:mx-0 sm:mt-8 sm:rounded-[var(--radius-photo)] lg:order-last lg:mt-0 lg:aspect-[6/5]">
+          <Image
+            src={heroImage}
+            alt={dict.alt}
+            fill
+            preload
+            placeholder="blur"
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            className="object-cover object-[50%_30%]"
+          />
+        </div>
 
-      <div
-        data-after-intro
-        className="flex h-full flex-col justify-center px-6 text-white lg:px-0 lg:pt-[1.61rem] lg:pl-[6.0625rem]"
-      >
-        <h1>
-          <span className="block font-display text-[5.5rem] leading-[0.95] font-medium tracking-[0.01em] lg:-ml-[0.17rem] lg:text-[7.22rem] lg:leading-[0.87]">
-            IMS
-          </span>
-          <span className="mt-[0.5rem] block font-brand text-[0.95rem] leading-[1.45] font-light tracking-[0.2em] [word-spacing:0.2em] uppercase lg:mt-[0.42rem] lg:text-[1.26rem] lg:leading-[1.85rem]">
-            International
-            <br />
-            Metropolitan School
-          </span>
-        </h1>
-        <span className="mt-[0.68rem] block h-[0.17rem] w-[3.4rem] bg-gold" />
-        <p className="mt-[1.05rem] font-serif text-[1.8rem] leading-[1.15] font-light tracking-[0.04em] whitespace-pre-line italic lg:text-[2rem] lg:leading-[2.25rem] el:text-[1.55rem] el:tracking-normal el:sm:text-[1.8rem] el:lg:text-[1.9rem]">
-          {dict.tagline}
-        </p>
+        <div data-after-intro>
+          <Eyebrow>{dict.eyebrow}</Eyebrow>
+          <h1
+            id="hero-heading"
+            className="mt-5 font-serif text-[2.75rem] leading-[1.05] font-normal tracking-[-0.01em] whitespace-pre-line text-navy sm:text-[3.5rem] lg:text-[4rem]"
+          >
+            {dict.tagline}
+          </h1>
+          <p className="mt-6 max-w-[34rem] text-lg leading-relaxed text-ink-2">{dict.lead}</p>
+
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <Link href={contactHref} className={button.primary}>
+              {dict.visit}
+              <ArrowRightIcon />
+            </Link>
+            <Link href="#pathways" className={button.outline}>
+              {dict.programmes}
+            </Link>
+          </div>
+
+          <dl className="mt-10 grid max-w-[34rem] grid-cols-4 gap-4 border-t border-line pt-6">
+            {dict.facts.map(({ value, label }) => (
+              <div key={label} className="flex flex-col-reverse">
+                <dt className="mt-1 text-sm leading-snug text-ink-2">{label}</dt>
+                <dd className="font-serif text-[1.625rem] leading-none text-navy">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </div>
-
-      <Link
-        href="#pathways"
-        aria-label={dict.scrollLabel}
-        data-after-intro
-        className="absolute bottom-[0.95rem] left-1/2 flex size-[2.3rem] -translate-x-1/2 items-center justify-center rounded-full border border-white/70 bg-white/50 text-navy backdrop-blur-sm transition-colors hover:bg-white/85"
-      >
-        <ChevronDownIcon className="w-[1.4rem]" />
-      </Link>
     </section>
   );
 }

@@ -2,11 +2,14 @@ import type { SVGProps } from "react";
 
 type IconProps = SVGProps<SVGSVGElement>;
 
+// One set: 24px, 1.75 stroke, round ends, as in the eClass.
 function Icon({ children, ...props }: IconProps) {
   return (
     <svg
+      viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
+      strokeWidth={1.75}
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
@@ -19,79 +22,136 @@ function Icon({ children, ...props }: IconProps) {
 
 export function ArrowRightIcon(props: IconProps) {
   return (
-    <Icon viewBox="0 0 24 16" strokeWidth={1.4} {...props}>
-      <path d="M1.5 8h21M16 1.5 22.5 8 16 14.5" />
+    <Icon {...props}>
+      <path d="M5 12h14M13 6l6 6-6 6" />
+    </Icon>
+  );
+}
+
+/** For links that leave the site, such as the eClass. */
+export function ArrowUpRightIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M7 17 17 7M8 7h9v9" />
+    </Icon>
+  );
+}
+
+export function ChevronLeftIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="m15 6-6 6 6 6" />
+    </Icon>
+  );
+}
+
+export function ChevronRightIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="m9 6 6 6-6 6" />
     </Icon>
   );
 }
 
 export function ChevronDownIcon(props: IconProps) {
   return (
-    <Icon viewBox="0 0 24 14" strokeWidth={1.4} {...props}>
-      <path d="m1.5 1.5 10.5 11 10.5-11" />
+    <Icon {...props}>
+      <path d="m6 9 6 6 6-6" />
     </Icon>
   );
 }
 
 export function MenuIcon(props: IconProps) {
   return (
-    <Icon viewBox="0 0 24 24" strokeWidth={1.6} {...props}>
-      <path d="M3 6.5h18M3 12h18M3 17.5h18" />
+    <Icon {...props}>
+      <path d="M4 7h16M4 12h16M4 17h16" />
     </Icon>
   );
 }
 
 export function CloseIcon(props: IconProps) {
   return (
-    <Icon viewBox="0 0 24 24" strokeWidth={1.6} {...props}>
-      <path d="m5 5 14 14M19 5 5 19" />
-    </Icon>
-  );
-}
-
-export function GraduationCapIcon(props: IconProps) {
-  return (
-    <Icon viewBox="0 0 56 42" strokeWidth={1.7} {...props}>
-      <path d="M27 3 54 14 27 25 2 14Z" />
-      <path d="M12 19v11c0 3 7 7 15 7s15-4 15-7V19" />
-      <path d="M26 13.5 47.5 18v10" />
-      <rect x="46" y="28" width="3.2" height="11" rx="1.6" />
-    </Icon>
-  );
-}
-
-export function CommunityIcon(props: IconProps) {
-  return (
-    <Icon viewBox="0 0 48 44" strokeWidth={1.7} {...props}>
-      <circle cx="24" cy="9.5" r="6.5" />
-      <circle cx="9" cy="14" r="4.5" />
-      <circle cx="39" cy="14" r="4.5" />
-      <path d="M12 42v-8c0-7 5.5-12 12-12s12 5 12 12v8Z" />
-      <path d="M12.5 22.5c-1.1-.3-2.3-.5-3.5-.5-4.5 0-7.5 3.5-7.5 8.5V37H12" />
-      <path d="M35.5 22.5c1.1-.3 2.3-.5 3.5-.5 4.5 0 7.5 3.5 7.5 8.5V37H36" />
+    <Icon {...props}>
+      <path d="M6 6l12 12M18 6 6 18" />
     </Icon>
   );
 }
 
 export function GlobeIcon(props: IconProps) {
   return (
-    <Icon viewBox="0 0 44 44" strokeWidth={1.6} {...props}>
-      <circle cx="22" cy="22" r="20" />
-      <ellipse cx="22" cy="22" rx="9.5" ry="20" />
-      <path d="M22 2v40M2 22h40" />
-      <path d="M5.5 11c5 2.700 10.500 4 16.500 4s11.500-1.300 16.500-4" />
-      <path d="M5.500 33c5-2.700 10.500-4 16.500-4s11.500 1.300 16.500 4" />
+    <Icon {...props}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z" />
     </Icon>
   );
 }
 
-export function LeavesIcon(props: IconProps) {
+export function PhoneIcon(props: IconProps) {
   return (
-    <Icon viewBox="0 0 46 44" strokeWidth={1.7} {...props}>
-      <path d="M22 42V29" />
-      <path d="M22 37C10 37 1 28 1 12c12 0 21 10 21 25Z" />
-      <path d="M22 29c-1-13 7-23 22-27 1.500 14-6 26-22 27Z" />
-      <path d="m22 29 11-15" />
+    <Icon {...props}>
+      <path d="M5 4h3.5l1.8 4.4-2.3 1.4a11 11 0 0 0 6.2 6.2l1.4-2.3L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5C10.6 20 4 13.4 3.5 5.6A1.5 1.5 0 0 1 5 4Z" />
+    </Icon>
+  );
+}
+
+export function MailIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <path d="m4 7 8 6 8-6" />
+    </Icon>
+  );
+}
+
+export function MapPinIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M12 21s7-6.1 7-11.5a7 7 0 0 0-14 0C5 14.9 12 21 12 21Z" />
+      <circle cx="12" cy="9.5" r="2.5" />
+    </Icon>
+  );
+}
+
+export function UsersIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <circle cx="9" cy="8" r="3.5" />
+      <path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8" />
+    </Icon>
+  );
+}
+
+export function GraduationCapIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="m2 9 10-5 10 5-10 5L2 9Z" />
+      <path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5M22 9v6" />
+    </Icon>
+  );
+}
+
+export function CheckIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="m5 12.5 4.5 4.5L19 7.5" />
+    </Icon>
+  );
+}
+
+export function InfoIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 11v5M12 8h.01" />
+    </Icon>
+  );
+}
+
+export function SearchIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-3.5-3.5" />
     </Icon>
   );
 }

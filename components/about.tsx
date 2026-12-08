@@ -1,77 +1,56 @@
-import Image from "next/image";
 import type { Dictionary } from "@/app/[lang]/dictionaries";
-import emblem from "@/public/images/school/building-emblem.jpg";
+import { Eyebrow } from "@/components/ui";
 
-export function About({ dict }: { dict: Dictionary["about"] }) {
+const pillarIds = ["academicExcellence", "supportiveCommunity", "internationalPerspective", "holisticDevelopment"] as const;
+
+type AboutProps = {
+  dict: Dictionary["about"];
+  pillars: Dictionary["pillars"];
+};
+
+/** The school: who it is and its mission, a hundred years in four dates, and its four values. */
+export function About({ dict, pillars }: AboutProps) {
   const { mission, history } = dict;
 
   return (
-    <section
-      id="about"
-      aria-labelledby="about-heading"
-      data-after-intro
-      className="mx-auto max-w-[64rem] scroll-mt-4 px-5 pt-[2.6rem] lg:pr-[2.5625rem] lg:pl-[2.8125rem]"
-    >
-      <div className="grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-[2.6rem]">
-        <div>
-          <h2
-            id="about-heading"
-            className="font-serif text-[2.1rem] leading-[1.15] font-medium text-balance lg:text-[1.97rem] lg:leading-[2.45rem] el:font-semibold"
-          >
-            {dict.title}
-          </h2>
-          <span className="mt-[0.7rem] block h-[0.125rem] w-[1.95rem] bg-gold" />
-          <p className="mt-[0.9rem] text-[1.05rem] leading-[1.6] lg:text-[0.95rem] lg:leading-[1.55rem]">
-            {dict.lead}
-          </p>
-          <p className="mt-[0.7rem] text-base leading-[1.6] lg:text-[0.88rem] lg:leading-[1.45rem]">
-            {dict.campuses}
-          </p>
+    <section id="about" aria-labelledby="about-heading" className="bg-paper py-16 lg:py-24">
+      <div className="wrap">
+        <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
+          <div>
+            <Eyebrow>{dict.eyebrow}</Eyebrow>
+            <h2
+              id="about-heading"
+              className="mt-3 font-serif text-[2rem] leading-[1.15] font-medium text-balance sm:text-[2.5rem]"
+            >
+              {history.title}
+            </h2>
+            <p className="mt-5 text-lg leading-relaxed text-ink-2">{dict.lead}</p>
+            <p className="mt-4 leading-relaxed text-ink-2">{dict.campuses}</p>
 
-          <h3 className="mt-[1.8rem] font-serif text-[1.5rem] leading-tight font-medium lg:text-[1.3rem] el:font-semibold">
-            {mission.title}
-          </h3>
-          <p className="mt-[0.5rem] text-base leading-[1.6] lg:text-[0.88rem] lg:leading-[1.45rem]">
-            {mission.text}
-          </p>
+            <h3 className="mt-10 font-serif text-[1.5rem] leading-tight font-medium">{mission.title}</h3>
+            <p className="mt-3 leading-relaxed text-ink-2">{mission.text}</p>
+          </div>
+
+          {/* The order is the point: four dates, oldest first. */}
+          <ol className="divide-y divide-line self-start border-y border-line">
+            {history.items.map(({ year, text }) => (
+              <li key={year} className="grid grid-cols-[5.5rem_1fr] gap-4 py-6 sm:grid-cols-[7rem_1fr]">
+                <span className="font-serif text-[2rem] leading-none text-navy">{year}</span>
+                <p className="leading-relaxed text-ink-2">{text}</p>
+              </li>
+            ))}
+          </ol>
         </div>
 
-        {/* The emblem as it stands on the building: a lighthouse made of books. */}
-        <figure className="self-start">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[0.3rem] bg-mist lg:aspect-[5/6]">
-            <Image
-              src={emblem}
-              alt={mission.emblemAlt}
-              fill
-              placeholder="blur"
-              sizes="(min-width: 1024px) 28vw, 100vw"
-              className="object-cover object-[50%_35%]"
-            />
-          </div>
-          <figcaption className="mt-[0.7rem] font-serif text-[1.15rem] leading-[1.45] italic lg:text-[0.98rem] lg:leading-[1.4rem]">
-            {mission.emblem}
-          </figcaption>
-        </figure>
-      </div>
-
-      <div className="mt-[2.6rem]">
-        <h3 className="font-serif text-[1.5rem] leading-tight font-medium lg:text-[1.3rem] el:font-semibold">
-          {history.title}
-        </h3>
-        {/* Four dates on one line: the order is the point. */}
-        <ol className="mt-[1.1rem] grid gap-x-[1.6rem] gap-y-[1.4rem] sm:grid-cols-2 lg:grid-cols-4">
-          {history.items.map(({ year, text }) => (
-            <li key={year} className="border-t border-line pt-[0.9rem]">
-              <span className="relative -top-[1.27rem] block size-[0.7rem] rounded-full border-2 border-white bg-gold" />
-              <p className="-mt-[0.7rem] font-display text-[2.2rem] leading-none font-semibold tracking-[0.01em] lg:text-[1.9rem]">
-                {year}
-              </p>
-              <p className="mt-[0.5rem] text-sm leading-[1.5] lg:text-[0.78rem] lg:leading-[1.2rem]">
-                {text}
-              </p>
+        <ul aria-label={pillars.label} className="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+          {pillarIds.map((id, index) => (
+            <li key={id} className="border-t-2 border-navy pt-5">
+              <p className="text-sm font-semibold text-gold-ink">{String(index + 1).padStart(2, "0")}</p>
+              <h3 className="mt-2 text-lg font-semibold">{pillars.items[id].title}</h3>
+              <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-ink-2">{pillars.items[id].description}</p>
             </li>
           ))}
-        </ol>
+        </ul>
       </div>
     </section>
   );

@@ -10,13 +10,13 @@ export type LogoLink = {
 
 type LogoProps = {
   link: LogoLink;
-  /** The colour logo for light backgrounds, the white one for the navy footer. */
+  /** The colour logo for light backgrounds, the white one for navy. */
   variant?: "color" | "white";
   className?: string;
 };
 
 // The school's official logo, with the IB World School mark, as on ims.edu.gr.
-export function Logo({ link, variant = "color", className = "h-[2.9rem] lg:h-[3.2rem]" }: LogoProps) {
+export function Logo({ link, variant = "color", className = "h-10 lg:h-11" }: LogoProps) {
   const logo = variant === "white" ? whiteLogo : colorLogo;
   return (
     <Link href={link.href} aria-label={link.label} className="inline-flex shrink-0 items-center">

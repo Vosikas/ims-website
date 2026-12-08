@@ -2,8 +2,19 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
-import { ArrowRightIcon } from "@/components/icons";
+import { Suspense, type ReactNode } from "react";
+import {
+  ArrowRightIcon,
+  CheckIcon,
+  ChevronLeftIcon,
+  GraduationCapIcon,
+  MailIcon,
+  MapPinIcon,
+  PhoneIcon,
+  UsersIcon,
+} from "@/components/icons";
+import { button, Eyebrow } from "@/components/ui";
+import { findCampus } from "@/lib/campuses";
 import { pagedPathways } from "@/lib/pathways";
 import { getDictionary } from "../../dictionaries";
 import { hasLocale } from "../../locales";
@@ -24,7 +35,7 @@ export async function generateMetadata({
   if (!hasLocale(lang) || !pathway) return {};
   const { pathways } = await getDictionary(lang);
   const text = pathways.items[pathway.id];
-  return { title: `${oneLine(text.title)} | IMS`, description: oneLine(text.description) };
+  return { title: `${text.title} | IMS`, description: oneLine(text.description) };
 }
 
 // The page reads its slug inside Suspense, so navigating to it never waits on URL data.
@@ -36,122 +47,173 @@ export default function PathwayPage({ params }: PageProps<"/[lang]/pathways/[slu
   );
 }
 
+function Fact({ icon, label, children }: { icon: ReactNode; label: string; children: ReactNode }) {
+  return (
+    <div>
+      <dt className="flex items-center gap-2 text-sm text-ink-2 [&>svg]:size-5">
+        {icon}
+        {label}
+      </dt>
+      <dd className="pl-7 font-semibold">{children}</dd>
+    </div>
+  );
+}
+
 async function Pathway({ params }: Pick<PageProps<"/[lang]/pathways/[slug]">, "params">) {
   const { lang, slug } = await params;
   const pathway = findPathway(slug);
   if (!hasLocale(lang) || !pathway) notFound();
 
-  const { pathways, pathwayPages } = await getDictionary(lang);
+  const { pathways, pathwayPages, contact, header } = await getDictionary(lang);
   const card = pathways.items[pathway.id];
   const page = pathwayPages.items[pathway.id];
+  const campus = findCampus(pathway.campus);
+  const campusText = contact.campuses[campus.id];
+  const address = campusText.address.replace("\n", ", ");
   const index = pagedPathways.indexOf(pathway);
   const next = pagedPathways[(index + 1) % pagedPathways.length];
+  const contactHref = `/${lang}/contact`;
 
   return (
-    <main className="mx-auto max-w-[64rem] px-5 pt-[1.4rem] pb-[3rem] lg:pr-[2.5625rem] lg:pl-[2.8125rem]">
-      <Link
-        href={`/${lang}#pathways`}
-        className="group inline-flex items-center gap-[0.4rem] text-xs font-bold tracking-[0.05em] uppercase lg:text-[0.6rem]"
-      >
-        <ArrowRightIcon className="w-[0.9rem] rotate-180 transition-transform group-hover:-translate-x-0.5" />
-        {pathwayPages.back}
-      </Link>
-
-      <header className="mt-[0.9rem] grid overflow-hidden rounded-[0.3rem] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
-        <div
-          className={`flex flex-col justify-center px-6 py-7 lg:px-[2rem] lg:py-[1.8rem] ${pathway.panelClassName}`}
-        >
-          <span
-            className={`font-serif text-[2.2rem] leading-none ${pathway.accentClassName ?? ""}`}
+    <main id="main">
+      <div className="bg-paper">
+        <div className="wrap pt-6 pb-12 lg:pb-16">
+          <Link
+            href={`/${lang}#pathways`}
+            className="group inline-flex items-center gap-1 text-[0.9375rem] font-medium text-ink-2 hover:text-navy"
           >
-            {pathway.number}
-          </span>
-          <h1 className="mt-[0.6rem] font-serif text-[2.4rem] leading-[1.05] font-medium whitespace-pre-line lg:text-[2.1rem] el:font-semibold">
-            {card.title}
-          </h1>
-          <p className="mt-[0.5rem] text-base leading-[1.4] whitespace-pre-line lg:text-[0.88rem]">
-            {card.description}
-          </p>
-          <dl className="mt-[1.1rem] grid grid-cols-2 gap-4 border-t border-navy/20 pt-[0.8rem]">
-            <div>
-              <dt className="text-xs font-bold tracking-[0.04em] uppercase lg:text-[0.58rem]">
-                {pathwayPages.ages}
-              </dt>
-              <dd className="mt-[0.1rem] text-base lg:text-[0.85rem]">{page.ages}</dd>
-            </div>
-            <div>
-              <dt className="text-xs font-bold tracking-[0.04em] uppercase lg:text-[0.58rem]">
-                {pathwayPages.programme}
-              </dt>
-              <dd className="mt-[0.1rem] text-base lg:text-[0.85rem]">{page.programme}</dd>
-            </div>
-          </dl>
-        </div>
-        <div className="relative aspect-[612/256] lg:aspect-auto lg:min-h-[17rem]">
-          <Image
-            src={pathway.image}
-            alt={page.alt}
-            fill
-            preload
-            placeholder="blur"
-            sizes="(min-width: 1024px) 34vw, 100vw"
-            className={`object-cover ${pathway.focusClassName}`}
-          />
-        </div>
-      </header>
+            <ChevronLeftIcon className="size-[1.125rem] transition-transform group-hover:-translate-x-0.5" />
+            {pathwayPages.back}
+          </Link>
 
-      <div className="mt-[2rem] grid gap-8 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:gap-[2.4rem]">
-        <div className="max-w-[40rem]">
+          <div className="mt-6 grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+            <div>
+              <Eyebrow>
+                {pathway.number} · {pathwayPages.stage}
+              </Eyebrow>
+              <h1 className="mt-4 font-serif text-[2.75rem] leading-[1.05] font-normal sm:text-[3.5rem]">{card.title}</h1>
+              <p className="mt-4 text-lg font-semibold">{page.programme}</p>
+              <p className="mt-4 max-w-[32rem] text-lg leading-relaxed text-ink-2">{oneLine(card.description)}</p>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <Link href={contactHref} className={button.primary}>
+                  {pathwayPages.visit}
+                  <ArrowRightIcon />
+                </Link>
+                <Link href={contactHref} className={button.outline}>
+                  {header.nav.contact}
+                </Link>
+              </div>
+            </div>
+            <div className={`relative aspect-[4/3] overflow-hidden rounded-[var(--radius-photo)] ${pathway.tintClassName}`}>
+              <Image
+                src={pathway.image}
+                alt={page.alt}
+                fill
+                preload
+                placeholder="blur"
+                sizes="(min-width: 1024px) 600px, 100vw"
+                className={`object-cover ${pathway.focusClassName}`}
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="border-y border-line bg-mist">
+        <dl className="wrap flex flex-wrap gap-x-12 gap-y-4 py-5">
+          <Fact icon={<UsersIcon />} label={pathwayPages.ages}>
+            {page.ages}
+          </Fact>
+          <Fact icon={<GraduationCapIcon />} label={pathwayPages.programme}>
+            {page.programme}
+          </Fact>
+          <Fact icon={<MapPinIcon />} label={pathwayPages.building}>
+            {campusText.campus} · {address}
+          </Fact>
+        </dl>
+      </div>
+
+      <div className="wrap grid gap-12 py-14 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-20 lg:py-20">
+        <div className="max-w-[42rem]">
           {page.quote && (
-            <figure className="mb-[1.4rem]">
-              <blockquote className="font-serif text-[1.3rem] leading-[1.45] italic lg:text-[1.1rem] lg:leading-[1.65rem]">
-                {page.quote}
-              </blockquote>
-              <figcaption className="mt-[0.5rem] text-sm text-navy/75 lg:text-[0.72rem]">
-                {page.quoteSource}
-              </figcaption>
+            <figure className="mb-8 border-l-[3px] border-gold pl-5">
+              <blockquote className="font-serif text-[1.375rem] leading-snug italic">{page.quote}</blockquote>
+              <figcaption className="mt-3 text-sm text-ink-2">{page.quoteSource}</figcaption>
             </figure>
           )}
-          <div className="space-y-[0.9rem] text-[1.0625rem] leading-[1.65] lg:text-[0.9rem] lg:leading-[1.5rem]">
+          <div className="space-y-5 text-[1.0625rem] leading-[1.75]">
             {page.paragraphs.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
-        </div>
 
-        <aside className="self-start rounded-[0.3rem] bg-mist px-[1.25rem] py-[1.1rem]">
-          <h2 className="font-serif text-[1.4rem] leading-tight font-medium lg:text-[1.15rem] el:font-semibold">
-            {pathwayPages.glance}
-          </h2>
-          <ul className="mt-[0.6rem] list-disc space-y-[0.45rem] pl-[1.1rem] text-sm leading-[1.5] marker:text-gold lg:text-[0.76rem] lg:leading-[1.15rem]">
+          <h2 className="mt-10 font-serif text-[1.5rem] font-medium">{pathwayPages.glance}</h2>
+          <ul className="mt-4 space-y-3">
             {page.facts.map((fact) => (
-              <li key={fact}>{fact}</li>
+              <li key={fact} className="flex gap-3 leading-relaxed">
+                <CheckIcon className="mt-1 size-[1.125rem] shrink-0 text-gold-ink" />
+                {fact}
+              </li>
             ))}
           </ul>
-          <Link
-            href={`/${lang}/contact`}
-            className="mt-[1.1rem] inline-flex h-11 items-center gap-[0.8rem] rounded-full bg-navy px-[1.05rem] text-xs font-bold tracking-[0.05em] text-white uppercase transition-colors hover:bg-navy/85 lg:h-[1.85rem] lg:text-[0.6rem]"
-          >
-            {pathwayPages.contact}
-            <ArrowRightIcon className="w-[1rem]" />
-          </Link>
+        </div>
+
+        <aside className="space-y-5 self-start lg:sticky lg:top-24">
+          <section aria-labelledby="pathway-contact" className="rounded-[var(--radius-card)] bg-navy-deep p-6 text-white">
+            <h2 id="pathway-contact" className="text-lg font-semibold">
+              {pathwayPages.contact}
+            </h2>
+            <ul className="mt-4 space-y-3 text-[0.9375rem]">
+              <li className="flex items-start gap-2.5 text-white/80">
+                <MapPinIcon className="mt-0.5 size-[1.125rem] shrink-0 text-gold" />
+                {address}
+              </li>
+              <li>
+                <a href={`tel:+30${campus.phone}`} className="flex items-center gap-2.5 hover:text-gold">
+                  <PhoneIcon className="size-[1.125rem] shrink-0 text-gold" />
+                  {campus.phoneDisplay}
+                </a>
+              </li>
+              <li>
+                <a href={`mailto:${campus.email}`} className="flex items-center gap-2.5 hover:text-gold">
+                  <MailIcon className="size-[1.125rem] shrink-0 text-gold" />
+                  {campus.email}
+                </a>
+              </li>
+            </ul>
+            <Link href={contactHref} className={`${button.accent} mt-5 w-full`}>
+              {header.admissions}
+            </Link>
+          </section>
+
+          <nav aria-label={pathwayPages.next}>
+            <Link
+              href={`/${lang}/pathways/${next.slug}`}
+              className="group block overflow-hidden rounded-[var(--radius-card)] border border-line bg-white transition-shadow hover:shadow-lift"
+            >
+              <div className="relative aspect-[16/9] overflow-hidden">
+                <Image
+                  src={next.image}
+                  alt=""
+                  fill
+                  placeholder="blur"
+                  sizes="352px"
+                  className={`object-cover transition-transform duration-500 group-hover:scale-105 ${next.focusClassName}`}
+                />
+              </div>
+              <div className="flex items-center gap-3 p-4">
+                <div className="flex-1">
+                  <p className="text-sm text-ink-2">{pathwayPages.next}</p>
+                  <p className="font-semibold">
+                    {pathways.items[next.id].title} · {pathwayPages.items[next.id].ages}
+                  </p>
+                </div>
+                <ArrowRightIcon className="size-5 transition-transform group-hover:translate-x-0.5" />
+              </div>
+            </Link>
+          </nav>
         </aside>
       </div>
-
-      <nav aria-label={pathwayPages.next} className="mt-[2.4rem] border-t border-line pt-[1rem]">
-        <Link
-          href={`/${lang}/pathways/${next.slug}`}
-          className="group inline-flex items-center gap-[0.8rem]"
-        >
-          <span className="text-xs tracking-[0.04em] uppercase lg:text-[0.6rem]">
-            {pathwayPages.next}
-          </span>
-          <span className="font-serif text-[1.3rem] leading-tight font-medium lg:text-[1.1rem] el:font-semibold">
-            {oneLine(pathways.items[next.id].title)}
-          </span>
-          <ArrowRightIcon className="w-[1rem] transition-transform group-hover:translate-x-0.5" />
-        </Link>
-      </nav>
     </main>
   );
 }

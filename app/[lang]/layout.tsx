@@ -1,50 +1,17 @@
-import type { Metadata } from "next";
-import {
-  Commissioner,
-  EB_Garamond,
-  Figtree,
-  Newsreader,
-  Playfair_Display,
-  Sacramento,
-  Source_Serif_4,
-} from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Commissioner, Source_Serif_4 } from "next/font/google";
 import { notFound } from "next/navigation";
 import { SiteFooter } from "@/components/site-footer";
-import { SiteHeader } from "@/components/site-header";
+import { SiteHeader, type MenuPathway } from "@/components/site-header";
+import { pathwayLink, pathways } from "@/lib/pathways";
 import "../globals.css";
 import { getDictionary } from "./dictionaries";
 import { hasLocale, locales } from "./locales";
 
-const figtree = Figtree({
-  variable: "--font-figtree",
-  subsets: ["latin"],
-});
-
-const playfair = Playfair_Display({
-  variable: "--font-playfair",
-  subsets: ["latin"],
-});
-
-// The rest are each used by one language only (see globals.css), so they aren't preloaded.
-const newsreader = Newsreader({
-  variable: "--font-newsreader",
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  axes: ["opsz"],
-  preload: false,
-});
-
-const sacramento = Sacramento({
-  variable: "--font-sacramento",
-  subsets: ["latin"],
-  weight: "400",
-  preload: false,
-});
-
+// One pair for both languages, each with its Greek letters.
 const commissioner = Commissioner({
   variable: "--font-commissioner",
   subsets: ["greek", "latin"],
-  preload: false,
 });
 
 const sourceSerif = Source_Serif_4({
@@ -52,19 +19,11 @@ const sourceSerif = Source_Serif_4({
   subsets: ["greek", "latin"],
   style: ["normal", "italic"],
   axes: ["opsz"],
-  preload: false,
 });
 
-const garamond = EB_Garamond({
-  variable: "--font-garamond",
-  subsets: ["greek", "latin"],
-  style: "italic",
-  preload: false,
-});
-
-const fontVariables = [figtree, playfair, newsreader, sacramento, commissioner, sourceSerif, garamond]
-  .map((font) => font.variable)
-  .join(" ");
+export const viewport: Viewport = {
+  themeColor: "#ffffff",
+};
 
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
@@ -85,15 +44,30 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
 
   const dict = await getDictionary(lang);
   const logo = { href: `/${lang}`, label: dict.logo.label };
+  const menuPathways: MenuPathway[] = pathways.map((pathway) => ({
+    ...pathwayLink(pathway, lang),
+    title: dict.pathways.items[pathway.id].title,
+    meta: dict.pathways.items[pathway.id].meta,
+  }));
 
   // The header and footer live here so there's only ever one of each, as visited pages stay
-  // hidden in the DOM.
+  // hidden in the DOM. Every page's <main> has id="main", where the skip link leads.
   return (
-    <html lang={lang} data-scroll-behavior="smooth" className={`${fontVariables} antialiased`}>
+    <html
+      lang={lang}
+      data-scroll-behavior="smooth"
+      className={`${commissioner.variable} ${sourceSerif.variable} antialiased`}
+    >
       <body className="bg-white font-sans text-navy">
-        <SiteHeader lang={lang} dict={dict.header} logo={logo} />
+        <a
+          href="#main"
+          className="fixed top-3 left-3 z-50 -translate-y-24 rounded-lg bg-navy px-4 py-3 font-semibold text-white focus:translate-y-0"
+        >
+          {dict.header.skip}
+        </a>
+        <SiteHeader lang={lang} dict={dict.header} logo={logo} pathways={menuPathways} />
         {children}
-        <SiteFooter dict={dict.footer} logo={logo} />
+        <SiteFooter dict={dict} logo={logo} pathways={menuPathways} />
       </body>
     </html>
   );

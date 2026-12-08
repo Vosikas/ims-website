@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRightIcon } from "@/components/icons";
+import { ChevronLeftIcon } from "@/components/icons";
 import { NewsCard, NewsCover, NewsMeta, SourceLink, textLang } from "@/components/news";
+import { ArrowLink } from "@/components/ui";
 import { getNewsArticle, getNewsArticles } from "@/lib/news";
 import { getDictionary } from "../../dictionaries";
 import { hasLocale } from "../../locales";
@@ -42,50 +43,63 @@ export default async function NewsArticlePage({ params }: PageProps<"/[lang]/new
     .slice(0, moreArticlesCount);
 
   return (
-    <main className="mx-auto max-w-[64rem] px-5 pt-[1.5rem] pb-[3rem] lg:pr-[2.5625rem] lg:pl-[2.8125rem]">
-      <article className="mx-auto max-w-[40rem]">
-        <Link
-          href={`/${lang}/news`}
-          className="group inline-flex items-center gap-[0.5rem] text-xs font-bold tracking-[0.05em] uppercase lg:text-[0.58rem]"
-        >
-          <ArrowRightIcon className="w-[0.9rem] rotate-180 transition-transform group-hover:-translate-x-0.5" />
-          {news.back}
-        </Link>
+    <main id="main">
+      <article className="bg-paper">
+        <div className="wrap pt-6 pb-14 lg:pb-20">
+          <Link
+            href={`/${lang}/news`}
+            className="group inline-flex items-center gap-1 text-[0.9375rem] font-medium text-ink-2 hover:text-navy"
+          >
+            <ChevronLeftIcon className="size-[1.125rem] transition-transform group-hover:-translate-x-0.5" />
+            {news.back}
+          </Link>
 
-        <div className="mt-[1.1rem]">
-          <NewsMeta article={article} lang={lang} />
+          <header className="mt-6 max-w-3xl">
+            <NewsMeta article={article} lang={lang} className="text-sm font-semibold tracking-[0.06em] text-gold-ink uppercase" />
+            <h1
+              lang={textLang(article, lang)}
+              className="mt-3 font-serif text-[2.25rem] leading-[1.1] font-normal text-pretty sm:text-[3rem]"
+            >
+              {article.title}
+            </h1>
+            {article.excerpt && (
+              <p lang={textLang(article, lang)} className="mt-4 text-lg leading-relaxed text-ink-2">
+                {article.excerpt}
+              </p>
+            )}
+          </header>
+
+          <div className="relative mt-8 aspect-[16/9] overflow-hidden rounded-[var(--radius-photo)] bg-mist lg:aspect-[21/9]">
+            <NewsCover image={article.image} sizes="(min-width: 1200px) 1200px, 100vw" preload />
+          </div>
+
+          <div className="mt-10 max-w-[42rem]">
+            {/* Written in the school's own WordPress at ims.edu.gr, not by site visitors. */}
+            <div
+              lang={textLang(article, lang)}
+              className="article-content"
+              dangerouslySetInnerHTML={{ __html: article.contentHtml }}
+            />
+            <SourceLink article={article} text={news.original} />
+          </div>
         </div>
-        <h1 lang={textLang(article, lang)} className="mt-[0.5rem] font-serif text-[2.1rem] leading-[1.15] font-medium lg:text-[1.97rem] lg:leading-[2.4rem] el:font-semibold">
-          {article.title}
-        </h1>
-        <div className="relative mt-[1rem] aspect-[16/9] overflow-hidden rounded-[0.3rem]">
-          <NewsCover image={article.image} sizes="(min-width: 1024px) 63vw, 100vw" preload />
-        </div>
-        {/* Written in the school's own WordPress at ims.edu.gr, not by site visitors. */}
-        <div
-          lang={textLang(article, lang)}
-          className="article-content mt-[1.25rem]"
-          dangerouslySetInnerHTML={{ __html: article.contentHtml }}
-        />
-        <SourceLink article={article} text={news.original} />
       </article>
 
       {moreArticles.length > 0 && (
-        <section className="mt-[2.5rem] border-t border-line pt-[1.5rem]">
-          <h2 className="text-center font-serif text-[1.7rem] font-medium lg:text-[1.5rem] el:font-semibold">
-            {news.more}
-          </h2>
-          <ul className="mt-[1rem] grid gap-[0.55rem] sm:grid-cols-2 lg:grid-cols-3">
-            {moreArticles.map((other) => (
-              <NewsCard
-                key={other.slug}
-                article={other}
-                lang={lang}
-                readMore={news.readMore}
-                heading="h3"
-              />
-            ))}
-          </ul>
+        <section aria-labelledby="more-news" className="bg-mist py-14 lg:py-20">
+          <div className="wrap">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <h2 id="more-news" className="font-serif text-[1.75rem] leading-tight font-medium sm:text-[2rem]">
+                {news.more}
+              </h2>
+              <ArrowLink href={`/${lang}/news`}>{news.back}</ArrowLink>
+            </div>
+            <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {moreArticles.map((other) => (
+                <NewsCard key={other.slug} article={other} lang={lang} heading="h3" />
+              ))}
+            </ul>
+          </div>
         </section>
       )}
     </main>
