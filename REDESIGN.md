@@ -10,17 +10,19 @@
 
 ## Πώς τρέχει
 
-```powershell
-npm --prefix redesign/website run dev -- -p 3100
-```
-
-Ή, στο Claude, το launch config `website-redesign`. Ανοίγει στο http://localhost:3100.
-
-Για να ανοίγει το κουμπί «eClass» το eClass του redesign (port 3101), δώστε πρώτα τη διεύθυνσή του:
+Τα δύο apps έχουν σταθερά ports, ώστε το κουμπί «eClass» της ιστοσελίδας να ανοίγει το eClass χωρίς καμία ρύθμιση: ιστοσελίδα στο **3100**, eClass στο **3000**. Ανοίξτε δύο τερματικά:
 
 ```powershell
-$env:ECLASS_URL = "http://localhost:3101/login"
+cd C:\Users\prodr\Desktop\IMS-product\redesign\eclass; npm run dev
 ```
+
+```powershell
+cd C:\Users\prodr\Desktop\IMS-product\redesign\website; npm run dev
+```
+
+Μετά ανοίξτε το http://localhost:3100. Το «eClass» πάει στο http://localhost:3000/login. Εκεί μπαίνετε με οποιοδήποτε email και κωδικό (ως μαθητής), και ο διακόπτης ρόλων κάτω αριστερά αλλάζει σε καθηγητή, γονέα ή γραμματεία. Το eClass δουλεύει με δοκιμαστικά δεδομένα, χωρίς το `api/`.
+
+Όταν το eClass αποκτήσει δική του διεύθυνση (π.χ. στο Vercel), δώστε τη στην ιστοσελίδα με τη μεταβλητή `ECLASS_URL` (π.χ. `https://…/login`).
 
 ## Το intro
 
