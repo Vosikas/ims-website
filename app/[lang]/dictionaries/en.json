@@ -9,7 +9,6 @@
   "header": {
     "nav": {
       "label": "Main",
-      "about": "The school",
       "pathways": "Programmes",
       "schoolLife": "School life",
       "newsEvents": "News",
@@ -27,11 +26,8 @@
     "skip": "Skip"
   },
   "hero": {
-    "eyebrow": "IB World School · since 1922",
     "tagline": "Educating minds.\nShaping futures.",
     "lead": "From nursery to the IB Diploma and the Panhellenic exams, in three buildings in Alimos and Argyroupoli.",
-    "visit": "Book a visit",
-    "programmes": "Our programmes",
     "facts": [
       {
         "value": "1922",
@@ -180,8 +176,7 @@
       }
     },
     "stage": "Programme",
-    "building": "Building",
-    "visit": "Book a visit"
+    "building": "Building"
   },
   "pillars": {
     "label": "What IMS stands for",

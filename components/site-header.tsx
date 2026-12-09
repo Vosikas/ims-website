@@ -7,7 +7,6 @@ import type { Dictionary } from "@/app/[lang]/dictionaries";
 import { localeCookie, type Locale } from "@/app/[lang]/locales";
 import {
   ArrowUpRightIcon,
-  ChevronDownIcon,
   ChevronRightIcon,
   CloseIcon,
   GlobeIcon,
@@ -23,19 +22,10 @@ const languages = [
 
 const oneYearInSeconds = 60 * 60 * 24 * 365;
 
-/** A pathway as the phone menu lists it. */
-export type MenuPathway = {
-  href: string;
-  external: boolean;
-  title: string;
-  meta: string;
-};
-
 type SiteHeaderProps = {
   lang: Locale;
   dict: Dictionary["header"];
   logo: LogoLink;
-  pathways: MenuPathway[];
 };
 
 /** The same page in another language: "/en/news" becomes "/el/news". */
@@ -113,20 +103,13 @@ export function SiteHeader(props: SiteHeaderProps) {
   );
 }
 
-function HeaderContent({ lang, dict, logo, pathways, pathname }: SiteHeaderProps & { pathname: string | null }) {
+function HeaderContent({ lang, dict, logo, pathname }: SiteHeaderProps & { pathname: string | null }) {
   const menu = useRef<HTMLDialogElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
 
   const home = logo.href;
   const contact = `${home}/contact`;
   const navItems = [
-    { key: "about", label: dict.nav.about, href: `${home}#about`, current: false },
-    {
-      key: "pathways",
-      label: dict.nav.pathways,
-      href: `${home}#pathways`,
-      current: Boolean(pathname?.startsWith(`${home}/pathways`)),
-    },
     { key: "schoolLife", label: dict.nav.schoolLife, href: `${home}/school-life`, current: pathname === `${home}/school-life` },
     { key: "news", label: dict.nav.newsEvents, href: `${home}/news`, current: Boolean(pathname?.startsWith(`${home}/news`)) },
     { key: "contact", label: dict.nav.contact, href: contact, current: pathname === contact },
@@ -150,7 +133,7 @@ function HeaderContent({ lang, dict, logo, pathways, pathname }: SiteHeaderProps
       <div className="wrap flex h-16 items-center gap-8 lg:h-[4.75rem]">
         <Logo link={logo} />
 
-        <nav aria-label={dict.nav.label} data-after-intro className="hidden lg:block">
+        <nav aria-label={dict.nav.label} data-after-intro className="ml-auto hidden lg:block">
           <ul className="flex items-center gap-x-6 xl:gap-x-8">
             {navItems.map((item) => (
               <li key={item.key}>
@@ -170,7 +153,8 @@ function HeaderContent({ lang, dict, logo, pathways, pathname }: SiteHeaderProps
           </ul>
         </nav>
 
-        <div data-after-intro className="ml-auto hidden items-center gap-6 lg:flex">
+        <div data-after-intro className="hidden items-center gap-6 lg:flex">
+          <span aria-hidden="true" className="h-6 w-px bg-line" />
           <LanguageSwitch lang={lang} label={dict.language} pathname={pathname} />
           <EclassLink className="inline-flex items-center gap-1.5 text-[0.9375rem] font-semibold text-navy hover:text-gold-ink">
             eClass
@@ -225,53 +209,18 @@ function HeaderContent({ lang, dict, logo, pathways, pathname }: SiteHeaderProps
 
         <nav aria-label={dict.nav.label} className="flex-1 overflow-y-auto px-5">
           <ul className="divide-y divide-line">
-            {navItems.map((item) =>
-              item.key === "pathways" ? (
-                <li key={item.key}>
-                  <details className="group" open={item.current}>
-                    <summary className="flex cursor-pointer list-none items-center justify-between py-4 text-xl font-semibold [&::-webkit-details-marker]:hidden">
-                      {item.label}
-                      <ChevronDownIcon className="size-5 text-ink-2 transition-transform group-open:rotate-180" />
-                    </summary>
-                    <ul className="mb-4 ml-1 border-l-2 border-line">
-                      {pathways.map((pathway) => (
-                        <li key={pathway.href}>
-                          {pathway.external ? (
-                            <a href={pathway.href} className="flex items-center justify-between gap-4 py-2.5 pl-4">
-                              <span className="flex items-center gap-1.5 text-[1.0625rem]">
-                                {pathway.title}
-                                <ArrowUpRightIcon className="size-4" />
-                              </span>
-                              <span className="text-sm text-ink-2">{pathway.meta.split(" · ")[0]}</span>
-                            </a>
-                          ) : (
-                            <Link
-                              href={pathway.href}
-                              aria-current={pathname === pathway.href ? "page" : undefined}
-                              className="flex items-center justify-between gap-4 py-2.5 pl-4 aria-[current=page]:font-semibold"
-                            >
-                              <span className="text-[1.0625rem]">{pathway.title}</span>
-                              <span className="text-sm text-ink-2">{pathway.meta.split(" · ")[0]}</span>
-                            </Link>
-                          )}
-                        </li>
-                      ))}
-                    </ul>
-                  </details>
-                </li>
-              ) : (
-                <li key={item.key}>
-                  <Link
-                    href={item.href}
-                    aria-current={item.current ? "page" : undefined}
-                    className="flex items-center justify-between py-4 text-xl font-semibold"
-                  >
-                    {item.label}
-                    <ChevronRightIcon className="size-5 text-ink-2" />
-                  </Link>
-                </li>
-              ),
-            )}
+            {navItems.map((item) => (
+              <li key={item.key}>
+                <Link
+                  href={item.href}
+                  aria-current={item.current ? "page" : undefined}
+                  className="flex items-center justify-between py-4 text-xl font-semibold"
+                >
+                  {item.label}
+                  <ChevronRightIcon className="size-5 text-ink-2" />
+                </Link>
+              </li>
+            ))}
           </ul>
         </nav>
 

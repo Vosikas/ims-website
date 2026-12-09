@@ -2,14 +2,20 @@ import Link from "next/link";
 import type { Dictionary } from "@/app/[lang]/dictionaries";
 import { ArrowUpRightIcon, MailIcon, PhoneIcon } from "@/components/icons";
 import { Logo, type LogoLink } from "@/components/logo";
-import type { MenuPathway } from "@/components/site-header";
 import { button, EclassLink } from "@/components/ui";
 import { campuses } from "@/lib/campuses";
+
+/** A pathway as the footer lists it: the eClass one leaves the site. */
+export type FooterPathway = {
+  href: string;
+  external: boolean;
+  title: string;
+};
 
 type SiteFooterProps = {
   dict: Dictionary;
   logo: LogoLink;
-  pathways: MenuPathway[];
+  pathways: FooterPathway[];
 };
 
 const headingClassName = "text-sm font-semibold tracking-[0.08em] text-gold uppercase";

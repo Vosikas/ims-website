@@ -1,8 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Commissioner, Source_Serif_4 } from "next/font/google";
 import { notFound } from "next/navigation";
-import { SiteFooter } from "@/components/site-footer";
-import { SiteHeader, type MenuPathway } from "@/components/site-header";
+import { type FooterPathway, SiteFooter } from "@/components/site-footer";
+import { SiteHeader } from "@/components/site-header";
 import { pathwayLink, pathways } from "@/lib/pathways";
 import "../globals.css";
 import { getDictionary } from "./dictionaries";
@@ -44,10 +44,9 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
 
   const dict = await getDictionary(lang);
   const logo = { href: `/${lang}`, label: dict.logo.label };
-  const menuPathways: MenuPathway[] = pathways.map((pathway) => ({
+  const footerPathways: FooterPathway[] = pathways.map((pathway) => ({
     ...pathwayLink(pathway, lang),
     title: dict.pathways.items[pathway.id].title,
-    meta: dict.pathways.items[pathway.id].meta,
   }));
 
   // The header and footer live here so there's only ever one of each, as visited pages stay
@@ -65,9 +64,9 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         >
           {dict.header.skip}
         </a>
-        <SiteHeader lang={lang} dict={dict.header} logo={logo} pathways={menuPathways} />
+        <SiteHeader lang={lang} dict={dict.header} logo={logo} />
         {children}
-        <SiteFooter dict={dict} logo={logo} pathways={menuPathways} />
+        <SiteFooter dict={dict} logo={logo} pathways={footerPathways} />
       </body>
     </html>
   );

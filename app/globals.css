@@ -60,6 +60,7 @@
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
+    scrollbar-color: rgb(26 37 83 / 0.35) transparent;
   }
 
   body {

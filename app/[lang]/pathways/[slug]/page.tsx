@@ -94,15 +94,10 @@ async function Pathway({ params }: Pick<PageProps<"/[lang]/pathways/[slug]">, "p
               <h1 className="mt-4 font-serif text-[2.75rem] leading-[1.05] font-normal sm:text-[3.5rem]">{card.title}</h1>
               <p className="mt-4 text-lg font-semibold">{page.programme}</p>
               <p className="mt-4 max-w-[32rem] text-lg leading-relaxed text-ink-2">{oneLine(card.description)}</p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <Link href={contactHref} className={button.primary}>
-                  {pathwayPages.visit}
-                  <ArrowRightIcon />
-                </Link>
-                <Link href={contactHref} className={button.outline}>
-                  {header.nav.contact}
-                </Link>
-              </div>
+              <Link href={contactHref} className={`${button.primary} mt-8`}>
+                {header.nav.contact}
+                <ArrowRightIcon />
+              </Link>
             </div>
             <div className={`relative aspect-[4/3] overflow-hidden rounded-[var(--radius-photo)] ${pathway.tintClassName}`}>
               <Image
