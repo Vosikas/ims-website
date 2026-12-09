@@ -20,7 +20,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
     <>
       <LighthouseIntro label={dict.intro.label} skipLabel={dict.intro.skip} />
       <main id="main">
-        <Hero dict={dict.hero} contactHref={contactHref} />
+        <Hero dict={dict.hero} motto={dict.message} contactHref={contactHref} />
         <Pathways dict={dict.pathways} lang={lang} eclassLabel={dict.header.eclass} />
         <About dict={dict.about} pillars={dict.pillars} />
         <LeadershipMessage dict={dict.message} emblem={dict.about.mission} />

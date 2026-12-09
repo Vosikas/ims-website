@@ -1,12 +1,8 @@
 import Image from "next/image";
 import type { Dictionary } from "@/app/[lang]/dictionaries";
 import { Eyebrow } from "@/components/ui";
-import ioannis from "@/public/images/school/director-ioannis-dimitrellos.jpg";
-import konstantina from "@/public/images/school/director-konstantina-valsamidou-dimitrellou.jpg";
+import { polytonic } from "@/lib/polytonic";
 import emblem from "@/public/images/school/building-emblem.jpg";
-
-// In the same order as dict.leaders.
-const portraits = [ioannis, konstantina];
 
 type LeadershipMessageProps = {
   dict: Dictionary["message"];
@@ -39,9 +35,9 @@ export function LeadershipMessage({ dict, emblem: emblemText }: LeadershipMessag
           <Eyebrow as="h2" id="message-heading" tone="dark">
             {dict.title}
           </Eyebrow>
-          {/* The school's motto, in Demosthenes' own words, in Greek on either page. */}
+          {/* The school's motto, in Demosthenes' own words and polytonic spelling, in Greek on either page. */}
           <figure className="mt-6">
-            <blockquote lang="el" className="font-serif text-[2rem] leading-[1.2] text-balance italic sm:text-[2.5rem]">
+            <blockquote lang="el" className={`${polytonic.className} text-[2.25rem] leading-[1.2] whitespace-pre-line italic sm:text-[2.75rem]`}>
               {dict.motto}
             </blockquote>
             <figcaption className="mt-4 text-[0.9375rem] text-white/75">
@@ -52,20 +48,11 @@ export function LeadershipMessage({ dict, emblem: emblemText }: LeadershipMessag
           <span aria-hidden="true" className="mt-8 block h-px w-12 bg-white/30" />
           <p className="mt-8 text-lg leading-relaxed text-white/80">{dict.text}</p>
 
-          {/* The two directors who sign the message, in the order ims.edu.gr shows them. */}
-          <div className="mt-8 flex items-center gap-4">
-            <div className="flex -space-x-3">
-              {dict.leaders.map((name, i) => (
-                <div key={name} className="relative size-14 overflow-hidden rounded-full border-2 border-navy-deep bg-white/10">
-                  <Image src={portraits[i]} alt="" fill placeholder="blur" sizes="56px" className="object-cover object-[50%_22%]" />
-                </div>
-              ))}
-            </div>
-            <p className="text-[0.9375rem]">
-              <span className="block font-semibold">{dict.leaders.join(" · ")}</span>
-              <span className="block text-white/65">{dict.signature}</span>
-            </p>
-          </div>
+          {/* The two directors who sign the message, in the order ims.edu.gr shows them. No portraits: they asked for their photos to stay off the site. */}
+          <p className="mt-8 text-[0.9375rem]">
+            <span className="block font-semibold">{dict.leaders.join(" · ")}</span>
+            <span className="block text-white/65">{dict.signature}</span>
+          </p>
         </div>
       </div>
     </section>
