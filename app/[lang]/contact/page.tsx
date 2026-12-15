@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CampusCard } from "@/components/campus-card";
 import { CheckIcon } from "@/components/icons";
-import { Eyebrow } from "@/components/ui";
+import { PageHead } from "@/components/ui";
 import { campuses } from "@/lib/campuses";
 import { getDictionary } from "../dictionaries";
 import { hasLocale } from "../locales";
@@ -24,13 +24,10 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
 
   return (
     <main id="main">
-      <div className="bg-paper py-12 lg:py-16">
+      <PageHead title={contact.title} intro={contact.intro} />
+      <div className="bg-white py-14 lg:py-20">
         <div className="wrap">
-          <Eyebrow>{contact.eyebrow}</Eyebrow>
-          <h1 className="mt-3 font-serif text-[2.5rem] leading-[1.1] font-normal sm:text-[3.25rem]">{contact.title}</h1>
-          <p className="mt-4 max-w-3xl text-lg leading-relaxed text-ink-2">{contact.intro}</p>
-
-          <ul className="mt-10 grid gap-5 md:grid-cols-3">
+          <ul className="grid gap-x-8 gap-y-12 md:grid-cols-3">
             {campuses.map((campus) => (
               <CampusCard
                 key={campus.id}
@@ -44,22 +41,22 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
         </div>
       </div>
 
-      <div className="bg-mist py-14 lg:py-20">
-        <div className="wrap grid gap-10 lg:grid-cols-[2fr_3fr] lg:gap-16">
+      <div className="bg-white pb-16 lg:pb-24">
+        <div className="wrap grid gap-10 border-t-2 border-navy pt-14 lg:grid-cols-[2fr_3fr] lg:gap-16">
           <div>
-            <h2 className="font-serif text-[1.75rem] leading-tight font-medium sm:text-[2rem]">{contact.parents.title}</h2>
-            <p className="mt-3 text-lg leading-relaxed text-ink-2">{contact.parents.intro}</p>
+            <h2 className="text-station font-extrabold">{contact.parents.title}</h2>
+            <p className="mt-3 text-lg leading-relaxed text-navy">{contact.parents.intro}</p>
 
-            <h3 className="mt-10 text-sm font-semibold tracking-[0.08em] text-gold-ink uppercase">
+            <h3 className="mt-10 text-lg font-bold">
               {contact.programmes.title}
             </h3>
             <dl className="mt-4 space-y-4">
               {contact.programmes.items.map(({ name, hours, detail }) => (
                 <div key={name}>
                   <dt className="font-semibold">
-                    {name} <span className="font-normal text-ink-2">· {hours}</span>
+                    {name} <span className="font-normal text-navy">· {hours}</span>
                   </dt>
-                  <dd className="mt-0.5 text-[0.9375rem] text-ink-2">{detail}</dd>
+                  <dd className="mt-0.5 text-[0.9375rem] text-navy">{detail}</dd>
                 </div>
               ))}
             </dl>

@@ -3,71 +3,52 @@ import type { ReactNode } from "react";
 import { ArrowRightIcon, ArrowUpRightIcon } from "@/components/icons";
 
 /*
- * The site's small shared pieces: the label above a heading, the buttons, and the link with an
- * arrow. Every page uses these, so a change here changes the whole site.
+ * The site's small shared pieces, drawn like the signs of a transit line: the buttons, the link with
+ * an arrow, a programme's badge, a stop on the line, and a section's heading. Every page uses these,
+ * so a change here changes the whole site. In the WordPress theme they become block styles
+ * (docs/ib-redesign.md).
  */
 
 /** The eClass lives in its own app; next.config.ts sends /eclass there. */
 export const eclassHref = "/eclass";
 
-/** The short label above a heading: a yellow line and capitals. */
-export function Eyebrow({
-  children,
-  tone = "light",
-  as: Tag = "p",
-  id,
-  className = "",
-}: {
-  children: ReactNode;
-  tone?: "light" | "dark";
-  as?: "p" | "h2" | "span";
-  id?: string;
-  className?: string;
-}) {
-  return (
-    <Tag
-      id={id}
-      className={`flex items-center gap-3 text-sm font-semibold tracking-[0.08em] uppercase ${
-        tone === "dark" ? "text-gold" : "text-gold-ink"
-      } ${className}`}
-    >
-      <span aria-hidden="true" className="h-0.5 w-6 shrink-0 bg-gold" />
-      {children}
-    </Tag>
-  );
-}
-
 const buttonBase =
-  "inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-lg px-5 text-[0.9375rem] font-semibold whitespace-nowrap transition-colors duration-150 [&>svg]:size-[1.125rem]";
+  "inline-flex h-12 shrink-0 items-center justify-center gap-2.5 rounded-[var(--radius-sign)] px-5 text-base font-bold whitespace-nowrap transition-[background-color,border-color,color] duration-150 [&>svg]:size-5 [&>svg]:transition-transform hover:[&>svg]:translate-x-0.5";
 
 export const button = {
-  /** Navy: the page's main action. */
-  primary: `${buttonBase} bg-navy text-white hover:bg-[#232f63]`,
+  /** Navy: the page's main action on white. */
+  primary: `${buttonBase} bg-navy text-white hover:bg-navy-deep`,
   /** Yellow with navy text: admissions, on white or navy. */
   accent: `${buttonBase} bg-gold text-navy hover:bg-gold-soft`,
-  /** White with a border: the second action. */
-  outline: `${buttonBase} border border-navy/15 bg-white text-navy hover:border-navy/40`,
-  /** A border on navy. */
-  outlineDark: `${buttonBase} border border-white/35 text-white hover:border-white hover:bg-white/5`,
+  /** A navy border on white: the second action. On hover the sign fills. */
+  outline: `${buttonBase} border-2 border-navy text-navy hover:bg-navy hover:text-white`,
+  /** A white border on navy. */
+  outlineDark: `${buttonBase} border-2 border-white text-white hover:bg-white hover:text-navy`,
+  /** A navy border on the yellow band. */
+  outlineGold: `${buttonBase} border-2 border-navy text-navy hover:bg-navy hover:text-gold`,
 };
 
 /** A link to a place, with an arrow that moves a little on hover. */
 export function ArrowLink({
   href,
   children,
+  tone = "light",
   className = "",
 }: {
   href: string;
   children: ReactNode;
+  tone?: "light" | "dark";
   className?: string;
 }) {
   return (
     <Link
       href={href}
-      className={`group inline-flex items-center gap-2 text-[0.9375rem] font-semibold text-navy hover:text-gold-ink ${className}`}
+      className={`group inline-flex items-center gap-2 text-base font-semibold ${
+        tone === "dark" ? "text-white hover:text-gold" : "text-navy hover:text-gold-ink"
+      } ${className}`}
     >
       {children}
-      <ArrowRightIcon className="size-[1.125rem] transition-transform group-hover:translate-x-0.5" />
+      <ArrowRightIcon className="size-5 transition-transform group-hover:translate-x-0.5" />
     </Link>
   );
 }
@@ -88,33 +69,90 @@ export function EclassLink({
   );
 }
 
-/** A section's heading: the label, the title, and a link to more at the right. */
+/**
+ * A programme's badge, drawn like a line's bullet on a transit sign: a filled disc for a three-letter
+ * code (PYP, MYP, DP), a filled lozenge for a longer name (Πανελλαδικές). Navy with white letters on
+ * white grounds; yellow with navy letters on navy.
+ */
+export function LineBadge({ children, tone = "light" }: { children: string; tone?: "light" | "dark" }) {
+  const disc = children.length <= 3;
+  return (
+    <span
+      className={`inline-flex h-10 shrink-0 items-center justify-center rounded-full text-[0.875rem] leading-none font-extrabold ${
+        disc ? "w-10" : "px-4"
+      } ${tone === "dark" ? "bg-gold text-navy" : "bg-navy text-white"}`}
+    >
+      {children}
+    </span>
+  );
+}
+
+/** A stop on the line: a white disc ringed in navy. Lit, it fills with yellow. */
+export function Stop({ lit = false, className = "" }: { lit?: boolean; className?: string }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`block size-[var(--spacing-stop)] shrink-0 rounded-full border-[3px] border-navy transition-[background-color,transform] duration-300 ${
+        lit ? "scale-110 bg-gold" : "bg-white"
+      } ${className}`}
+    />
+  );
+}
+
+/** A section's heading: the title, a line in the serif's voice, and a link to more at the right. */
 export function SectionHead({
-  eyebrow,
   title,
   id,
   intro,
   more,
+  tone = "light",
 }: {
-  eyebrow: string;
   title: string;
   id: string;
   intro?: string;
   more?: ReactNode;
+  tone?: "light" | "dark";
 }) {
   return (
-    <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
-      <div className="max-w-2xl">
-        <Eyebrow>{eyebrow}</Eyebrow>
+    <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
+      <div className="max-w-3xl">
         <h2
           id={id}
-          className="mt-3 font-serif text-[2rem] leading-[1.15] font-medium text-balance text-navy sm:text-[2.5rem]"
+          className={`text-title font-extrabold ${tone === "dark" ? "text-white" : "text-navy"}`}
         >
           {title}
         </h2>
-        {intro && <p className="mt-3 text-lg leading-relaxed text-ink-2">{intro}</p>}
+        {intro && (
+          <p
+            className={`mt-4 max-w-2xl font-serif text-lead italic ${
+              tone === "dark" ? "text-white" : "text-navy"
+            }`}
+          >
+            {intro}
+          </p>
+        )}
       </div>
       {more}
+    </div>
+  );
+}
+
+/**
+ * The top of an inner page: a navy sign with the page's name, a line in the serif's voice, and under
+ * them a piece of the line with one lit stop: you are here.
+ */
+export function PageHead({ title, intro, children }: { title: string; intro?: string; children?: ReactNode }) {
+  return (
+    <div className="bg-navy text-white">
+      <div className="wrap pt-12 pb-12 lg:pt-16 lg:pb-16">
+        <h1 className="max-w-4xl text-title font-extrabold">{title}</h1>
+        {intro && <p className="mt-5 max-w-2xl font-serif text-lead text-white italic">{intro}</p>}
+        <div aria-hidden="true" className="relative mt-10 h-[var(--spacing-stop)]">
+          <span className="line-draw absolute top-1/2 right-0 left-0 h-[var(--spacing-line)] -translate-y-1/2 bg-gold" />
+          <Stop lit className="absolute top-0 left-0" />
+        </div>
+        {children}
+      </div>
     </div>
   );
 }

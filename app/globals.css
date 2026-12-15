@@ -4,8 +4,12 @@
 @custom-variant el (&:lang(el));
 
 /*
- * Palette A, from the logo: the logo's navy with its yellow. Text on yellow is navy, never white.
- * The yellow is for fills and accents; on white, accent text uses gold-ink, which passes 4.5:1.
+ * The design tokens. Every name here is the slug it will have in the WordPress theme's theme.json
+ * (wordpress/theme.json), so a token keeps one name in both places.
+ *
+ * Palette A, from the logo: the logo's navy with its yellow, on white. Text on yellow is navy, never
+ * white. The site is drawn like a transit line (docs/ib-redesign.md): the yellow is the line and the
+ * signs, the navy is the signage ground. On white, accent text uses gold-ink, which passes 4.5:1.
  */
 @theme {
   --color-navy: #1a2553;
@@ -13,26 +17,27 @@
   --color-gold: #fcb714;
   --color-gold-soft: #ffd769;
   --color-gold-ink: #8a6100;
-  --color-ink-2: #4b5375;
-  --color-paper: #f5f7fa;
-  --color-mist: #edf0f5;
-  --color-line: #e2e6ee;
-  --color-focus: #4a58a3;
 
-  /* Each stage of the school keeps its own light tint. */
-  --color-nursery: #eecac1;
-  --color-nursery-ink: #8f2a2c;
-  --color-kindergarten: #fad777;
-  --color-primary-school: #bcd5bf;
-  --color-middle-school: #bdd0e0;
-  --color-ib-diploma: #dccae2;
-  --color-general-lyceum: #aabfd0;
+  /* Type scale. The display size stops at 6rem; Greek runs long, so it scales with the viewport. */
+  --text-display: clamp(2.75rem, 1.6rem + 4.6vw, 5.75rem);
+  --text-display--line-height: 0.98;
+  --text-display--letter-spacing: -0.03em;
+  --text-title: clamp(2.125rem, 1.5rem + 2.4vw, 3.5rem);
+  --text-title--line-height: 1.02;
+  --text-title--letter-spacing: -0.025em;
+  --text-station: clamp(1.5rem, 1.2rem + 1.1vw, 2.125rem);
+  --text-station--line-height: 1.08;
+  --text-station--letter-spacing: -0.015em;
+  --text-lead: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+  --text-lead--line-height: 1.5;
 
-  --radius-card: 0.75rem;
-  --radius-photo: 1rem;
+  /* The line: its width, and the size of a stop on it. */
+  --spacing-line: 0.5rem;
+  --spacing-stop: 1.375rem;
 
-  --shadow-card: 0 1px 2px rgb(16 23 43 / 0.04), 0 4px 16px rgb(16 23 43 / 0.06);
-  --shadow-lift: 0 2px 4px rgb(16 23 43 / 0.05), 0 12px 32px rgb(16 23 43 / 0.1);
+  --radius-sign: 0.375rem;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* One pair in both languages: Commissioner for text, Source Serif 4 for headings. */
@@ -69,7 +74,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-focus);
+    outline: 2px solid var(--color-navy);
     outline-offset: 3px;
     border-radius: 0.25rem;
   }
@@ -83,12 +88,120 @@
     background: var(--color-gold-soft);
     color: var(--color-navy);
   }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  /* Ages, years and phone numbers line up like a timetable. */
+  time,
+  [data-numeric] {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/*
+ * The line (components/route-*.tsx). A stop is a white disc ringed in navy, sitting on the yellow
+ * line; a lit stop fills with yellow. The line draws itself once, left to right, when it first shows.
+ */
+@keyframes ims-line-draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes ims-line-draw-down {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/*
+ * The hero's age marker is a native range input, drawn over by the line. Its thumb is as wide as a
+ * finger (2.75rem), and the line is drawn inside the half-thumb inset on each side, so the browser's
+ * thumb and the drawn marker always stand on the same spot.
+ */
+.route-range {
+  appearance: none;
+  background: transparent;
+
+  &::-webkit-slider-runnable-track {
+    height: 100%;
+    background: transparent;
+  }
+
+  &::-webkit-slider-thumb {
+    appearance: none;
+    width: 2.75rem;
+    height: 100%;
+    background: transparent;
+    border: 0;
+  }
+
+  &::-moz-range-track {
+    background: transparent;
+  }
+
+  &::-moz-range-thumb {
+    width: 2.75rem;
+    height: 3rem;
+    background: transparent;
+    border: 0;
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+}
+
+/* The focus ring is drawn on the marker, where the eye is. */
+div:has(> .route-range:focus-visible) .route-marker {
+  outline: 3px solid var(--color-white, #fff);
+  outline-offset: 4px;
+}
+
+@keyframes ims-photo-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .photo-in {
+    animation: ims-photo-in 0.45s ease-out both;
+  }
+
+  .line-draw {
+    animation: ims-line-draw 1.4s var(--ease-out-expo) 0.2s both;
+  }
+
+  .line-draw-down {
+    animation: ims-line-draw-down 1.6s var(--ease-out-expo) both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 45%;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
   }
+}
+
+/* The scrollbar on the navy grounds. */
+.bg-navy,
+.bg-navy-deep {
+  scrollbar-color: rgb(252 183 20 / 0.6) transparent;
 }
 
 /* The sticky header stays above the place a link jumps to. */
@@ -204,9 +317,17 @@ body:has(#ims-intro[data-phase="leaving"]) [data-after-intro] {
     color: var(--color-gold-ink);
   }
 
+  /* A quote opens with a short piece of the yellow line, as on the pathway pages. */
+  & blockquote::before {
+    content: "";
+    display: block;
+    width: 4rem;
+    height: var(--spacing-line);
+    margin-bottom: 0.75em;
+    background: var(--color-gold);
+  }
+
   & blockquote {
-    border-left: 3px solid var(--color-gold);
-    padding-left: 1em;
     font-family: var(--font-serif);
     font-size: 1.15em;
     font-style: italic;
@@ -215,12 +336,12 @@ body:has(#ims-intro[data-phase="leaving"]) [data-after-intro] {
   & img {
     height: auto;
     max-width: 100%;
-    border-radius: var(--radius-card);
+    border-radius: var(--radius-sign);
   }
 
   & figcaption {
     margin-top: 0.5em;
     font-size: 0.875rem;
-    color: var(--color-ink-2);
+    font-style: italic;
   }
 }

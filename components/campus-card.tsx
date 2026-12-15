@@ -15,15 +15,15 @@ type CampusCardProps = {
 
 const rowClassName = "text-[0.9375rem]";
 const valueClassName = "flex items-start gap-2.5";
-const iconClassName = "mt-0.5 size-[1.125rem] shrink-0 text-ink-2";
+const iconClassName = "mt-0.5 size-[1.125rem] shrink-0 text-navy";
 
 /** One building: its map on request, what is taught there, and how to reach it. */
 export function CampusCard({ campus, text, labels, lang }: CampusCardProps) {
   const { phone, phoneDisplay, email, hours, mapLink, mapEmbed } = campus;
 
   return (
-    <li className="flex flex-col overflow-hidden rounded-[var(--radius-card)] border border-line bg-white">
-      <div className="relative aspect-[16/10] bg-mist">
+    <li className="flex flex-col">
+      <div className="relative aspect-[16/10] overflow-hidden rounded-[var(--radius-sign)] bg-navy">
         <MapEmbed
           src={mapEmbed.replaceAll("!1sen!", `!1s${lang}!`)}
           title={`${labels.map}: ${text.name}`}
@@ -31,13 +31,13 @@ export function CampusCard({ campus, text, labels, lang }: CampusCardProps) {
           button={labels.loadMap}
         />
       </div>
-      <div className="flex flex-1 flex-col p-5">
-        <p className="text-sm font-semibold tracking-[0.08em] text-gold-ink uppercase">{text.campus}</p>
-        <h2 className="mt-1.5 text-lg font-semibold">{text.name}</h2>
+      <div className="flex flex-1 flex-col pt-5">
+        <h2 className="text-xl font-bold">{text.name}</h2>
+        <p className="mt-0.5 text-[0.9375rem] text-navy">{text.campus}</p>
         <dl className="mt-4 mb-5 space-y-2.5">
           <div className={rowClassName}>
             <dt className="sr-only">{labels.address}</dt>
-            <dd className={`${valueClassName} text-ink-2`}>
+            <dd className={`${valueClassName} text-navy`}>
               <MapPinIcon className={iconClassName} />
               {text.address.replace("\n", ", ")}
             </dd>
@@ -62,7 +62,7 @@ export function CampusCard({ campus, text, labels, lang }: CampusCardProps) {
           </div>
           <div className={`${rowClassName} flex gap-1.5`}>
             <dt className="font-medium">{labels.hours}:</dt>
-            <dd className="text-ink-2">{hours}</dd>
+            <dd className="text-navy">{hours}</dd>
           </div>
         </dl>
         <a

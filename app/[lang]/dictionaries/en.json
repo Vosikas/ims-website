@@ -57,37 +57,43 @@
         "title": "Nursery",
         "meta": "8 months – 2 years",
         "description": "A safe and nurturing start\nfor a bright future.",
-        "alt": "A toddler plays with soil and small pots in the school's outdoor mud kitchen"
+        "alt": "A toddler plays with soil and small pots in the school's outdoor mud kitchen",
+        "badge": "Early years"
       },
       "kindergarten": {
         "title": "Kindergarten",
         "meta": "3 – 6 years · IB PYP",
         "description": "Curiosity. Creativity.\nConfidence.",
-        "alt": "A pupil points at the class's drawings and crafts on a colourful board"
+        "alt": "A pupil points at the class's drawings and crafts on a colourful board",
+        "badge": "PYP"
       },
       "primarySchool": {
         "title": "Primary School",
         "meta": "6 – 12 years · IB PYP",
         "description": "Building knowledge,\nskills and character.",
-        "alt": "Pupils around a large colourful play parachute in the schoolyard, seen from above"
+        "alt": "Pupils around a large colourful play parachute in the schoolyard, seen from above",
+        "badge": "PYP"
       },
       "middleSchool": {
         "title": "Middle School",
         "meta": "11 – 16 years · IB MYP",
         "description": "Exploring ideas.\nMaking connections.",
-        "alt": "Middle school students on the red spinning chairs of the student lounge"
+        "alt": "Middle school students on the red spinning chairs of the student lounge",
+        "badge": "MYP"
       },
       "ibDiploma": {
         "title": "IB Diploma",
         "meta": "16 – 18 years · IB DP",
         "description": "A global perspective\nfor lifelong opportunities.",
-        "alt": "Students working at the iMacs of the computer lab"
+        "alt": "Students working at the iMacs of the computer lab",
+        "badge": "DP"
       },
       "generalLyceum": {
         "title": "General Lyceum",
         "meta": "15 – 18 years · Panhellenic exams",
         "description": "A strong foundation\nfor the future.",
-        "alt": "Students studying together at a table with notebooks and books"
+        "alt": "Students studying together at a table with notebooks and books",
+        "badge": "Panhellenic"
       }
     }
   },
@@ -454,5 +460,79 @@
     "text": "Book a visit, or ask us anything about admissions.",
     "contact": "Get in touch",
     "call": "School office"
+  },
+  "route": {
+    "label": "The way through IMS, from 8 months to 18 years",
+    "question": "How old is your child?",
+    "hint": "Slide the marker or tap a stop.",
+    "ageLabel": "Your child's age",
+    "yearOne": "1 year old",
+    "years": "{n} years old",
+    "overviewTitle": "From 8 months to 18 years",
+    "overviewText": "Six programmes on one line. Choose an age to see where your child belongs.",
+    "see": "See the programme",
+    "forkTitle": "At 16, two ways",
+    "forkText": "After the first year of Lyceum, students choose:",
+    "or": "or",
+    "overviewAlt": "Primary pupils around a large colourful parachute in the schoolyard, seen from above",
+    "phone": "School office"
+  },
+  "line": {
+    "title": "One line, six stops",
+    "intro": "Each programme carries on from the one before, in the same school.",
+    "legendTitle": "The IB programmes",
+    "legend": {
+      "PYP": "Primary Years Programme",
+      "MYP": "Middle Years Programme",
+      "DP": "Diploma Programme"
+    },
+    "building": "Building",
+    "eclass": "On the eClass"
+  },
+  "fork": {
+    "title": "After the first year of Lyceum, two ways",
+    "intro": "In the same school. Students choose what suits them, so they can prepare better and with less stress.",
+    "ib": "Six subject groups and the IB core: theory of knowledge, CAS and the extended essay. From the 2026 – 2027 school year.",
+    "exams": "The Greek Lyceum programme, for the Panhellenic exams. Its courses and materials are on the eClass.",
+    "courses": "There is a third choice too: single IB courses."
+  },
+  "story": {
+    "title": "A school since 1922",
+    "emblemTitle": "A lighthouse made of books"
+  },
+  "admissionsBand": {
+    "title": "Next stop: getting to know us",
+    "text": "Four steps, from the first phone call to the first day.",
+    "cta": "Admissions, step by step"
+  },
+  "admissionsPage": {
+    "metaTitle": "Admissions | IMS",
+    "title": "Admissions",
+    "intro": "Four steps, from the first phone call to the first day at school.",
+    "draft": "Draft: the school office has not confirmed these steps yet. For what applies today, call the office.",
+    "steps": [
+      {
+        "title": "Get in touch",
+        "text": "Call or write to the office of the building where your child's programme is taught."
+      },
+      {
+        "title": "Come and see us",
+        "text": "Book a visit: see the classrooms, the spaces and a school day."
+      },
+      {
+        "title": "A conversation about your child",
+        "text": "We meet you and your child, to learn about their needs and interests."
+      },
+      {
+        "title": "Enrolment",
+        "text": "The school office gives you the application and the documents you need."
+      }
+    ],
+    "step": "Step",
+    "whoTitle": "Which building to call",
+    "whoIntro": "Each programme has its own school office.",
+    "call": "Call",
+    "email": "Email",
+    "more": "All contact details"
   }
 }

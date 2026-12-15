@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image, { type StaticImageData } from "next/image";
 import { notFound } from "next/navigation";
-import { Eyebrow } from "@/components/ui";
+import { PageHead } from "@/components/ui";
 import makerspace from "@/public/images/campus/makerspace.jpg";
 import court from "@/public/images/campus/court.jpg";
 import basketball from "@/public/images/school/basketball.jpg";
@@ -62,33 +62,27 @@ export default async function SchoolLifePage({ params }: PageProps<"/[lang]/scho
 
   return (
     <main id="main">
-      <div className="relative isolate overflow-hidden bg-navy-deep text-white">
-        <Image
-          src={court}
-          alt=""
-          fill
-          preload
-          placeholder="blur"
-          sizes="100vw"
-          className="-z-10 object-cover opacity-45"
-        />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-deep via-navy-deep/80 to-navy-deep/20" />
-        <div className="wrap py-20 lg:py-28">
-          <Eyebrow tone="dark">{dict.eyebrow}</Eyebrow>
-          <h1 className="mt-4 max-w-2xl font-serif text-[2.75rem] leading-[1.05] font-normal text-balance sm:text-[3.5rem]">
-            {dict.title}
-          </h1>
-          <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/80">{dict.intro}</p>
+      <PageHead title={dict.title} intro={dict.intro}>
+        <div className="relative mt-10 aspect-[16/9] overflow-hidden rounded-[var(--radius-sign)] bg-navy-deep sm:aspect-[21/9]">
+          <Image
+            src={court}
+            alt=""
+            fill
+            preload
+            placeholder="blur"
+            sizes="(min-width: 1280px) 1200px, 100vw"
+            className="object-cover"
+          />
         </div>
-      </div>
+      </PageHead>
 
-      <nav aria-label={dict.jump} className="border-b border-line bg-white">
+      <nav aria-label={dict.jump} className="border-b border-navy bg-white">
         <ul className="wrap flex gap-2 overflow-x-auto py-4 [scrollbar-width:none] lg:flex-wrap">
           {jumps.map(({ id, label }) => (
             <li key={id} className="shrink-0">
               <a
                 href={`#${id}`}
-                className="inline-flex h-9 items-center rounded-full border border-line px-4 text-sm font-medium whitespace-nowrap hover:border-navy/40"
+                className="inline-flex h-10 items-center rounded-[var(--radius-sign)] border-2 border-navy px-4 text-sm font-bold whitespace-nowrap hover:bg-navy hover:text-white"
               >
                 {label}
               </a>
@@ -97,7 +91,7 @@ export default async function SchoolLifePage({ params }: PageProps<"/[lang]/scho
           <li className="shrink-0">
             <a
               href="#practical"
-              className="inline-flex h-9 items-center rounded-full border border-line px-4 text-sm font-medium whitespace-nowrap hover:border-navy/40"
+              className="inline-flex h-10 items-center rounded-[var(--radius-sign)] border-2 border-navy px-4 text-sm font-bold whitespace-nowrap hover:bg-navy hover:text-white"
             >
               {dict.practical.title}
             </a>
@@ -105,12 +99,12 @@ export default async function SchoolLifePage({ params }: PageProps<"/[lang]/scho
         </ul>
       </nav>
 
-      <div className="bg-paper py-14 lg:py-20">
+      <div className="bg-white py-16 lg:py-24">
         <div className="wrap space-y-14 lg:space-y-20">
           {places.map(({ id, image, focusClassName }, i) => (
             <section key={id} id={id} aria-labelledby={`${id}-heading`} className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
               <div
-                className={`relative aspect-[3/2] overflow-hidden rounded-[var(--radius-photo)] bg-mist ${i % 2 ? "lg:order-2" : ""}`}
+                className={`relative aspect-[3/2] overflow-hidden rounded-[var(--radius-sign)] bg-navy ${i % 2 ? "lg:order-2" : ""}`}
               >
                 <Image
                   src={image}
@@ -122,26 +116,25 @@ export default async function SchoolLifePage({ params }: PageProps<"/[lang]/scho
                 />
               </div>
               <div className="max-w-[32rem]">
-                <p className="text-sm font-semibold text-gold-ink">{String(i + 1).padStart(2, "0")}</p>
-                <h2 id={`${id}-heading`} className="mt-2 font-serif text-[2rem] leading-tight font-medium sm:text-[2.5rem]">
+                <h2 id={`${id}-heading`} className="text-station font-extrabold">
                   {dict.sections[id].title}
                 </h2>
-                <p className="mt-4 text-lg leading-relaxed text-ink-2">{dict.sections[id].text}</p>
+                <p className="mt-4 text-lg leading-relaxed text-navy">{dict.sections[id].text}</p>
               </div>
             </section>
           ))}
         </div>
       </div>
 
-      <section aria-labelledby="everyday-heading" className="bg-mist py-14 lg:py-20">
+      <section aria-labelledby="everyday-heading" className="bg-navy py-16 text-white lg:py-24">
         <div className="wrap">
-          <h2 id="everyday-heading" className="font-serif text-[1.75rem] leading-tight font-medium sm:text-[2rem]">
+          <h2 id="everyday-heading" className="text-title font-extrabold">
             {dict.everyday}
           </h2>
-          <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
             {everyday.map(({ id, image, focusClassName }) => (
-              <li key={id} id={id} className="overflow-hidden rounded-[var(--radius-card)] border border-line bg-white">
-                <div className="relative aspect-[16/9] bg-mist">
+              <li key={id} id={id}>
+                <div className="relative aspect-[16/9] overflow-hidden rounded-[var(--radius-sign)] bg-navy-deep">
                   <Image
                     src={image}
                     alt={dict.sections[id].alt}
@@ -151,9 +144,9 @@ export default async function SchoolLifePage({ params }: PageProps<"/[lang]/scho
                     className={`object-cover ${focusClassName ?? ""}`}
                   />
                 </div>
-                <div className="p-5">
-                  <h3 className="text-lg font-semibold">{dict.sections[id].title}</h3>
-                  <p className="mt-2 text-[0.9375rem] leading-relaxed text-ink-2">{dict.sections[id].text}</p>
+                <div className="pt-5">
+                  <h3 className="text-xl font-bold">{dict.sections[id].title}</h3>
+                  <p className="mt-2 text-[0.9375rem] leading-relaxed text-white">{dict.sections[id].text}</p>
                 </div>
               </li>
             ))}
@@ -161,16 +154,16 @@ export default async function SchoolLifePage({ params }: PageProps<"/[lang]/scho
         </div>
       </section>
 
-      <section id="practical" aria-labelledby="practical-heading" className="bg-white py-14 lg:py-20">
+      <section id="practical" aria-labelledby="practical-heading" className="bg-white py-16 lg:py-24">
         <div className="wrap">
-          <h2 id="practical-heading" className="font-serif text-[1.75rem] leading-tight font-medium sm:text-[2rem]">
+          <h2 id="practical-heading" className="text-title font-extrabold">
             {dict.practical.title}
           </h2>
           <dl className="mt-8 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
             {practicalItems.map((id) => (
               <div key={id} className="border-t-2 border-navy pt-4">
                 <dt className="text-lg font-semibold">{dict.practical.items[id].title}</dt>
-                <dd className="mt-1.5 text-[0.9375rem] leading-relaxed text-ink-2">{dict.practical.items[id].text}</dd>
+                <dd className="mt-1.5 text-[0.9375rem] leading-relaxed text-navy">{dict.practical.items[id].text}</dd>
               </div>
             ))}
           </dl>

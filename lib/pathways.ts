@@ -19,11 +19,14 @@ export type Pathway = {
   image: StaticImageData;
   /** Where the photo is cropped, for the wide card and the pathway page. */
   focusClassName: string;
-  /** The card's tint from 1024px, where it is a card; below that it is a plain row. */
-  panelClassName: string;
-  /** The stage's tint, for its own page. */
-  tintClassName: string;
-  accentClassName?: string;
+  /**
+   * The age, in whole years, at which the line reaches this stop. The ages a stage spans overlap at
+   * the edges (the dictionary gives them as the school does); this is where the age finder on the
+   * home page puts a child of that age.
+   */
+  from: number;
+  /** The two stops after the fork at 16: the IB Diploma, or the Lyceum for the Panhellenic exams. */
+  branch?: "ib" | "exams";
   /** The pathway's own page under /[lang]/pathways/. */
   slug?: string;
   /** Where the card leads instead, when it leaves the site. */
@@ -35,64 +38,59 @@ export type Pathway = {
 export const pathways: Pathway[] = [
   {
     id: "nursery",
+    from: 1,
     campus: "earlyYears",
     number: "01",
     image: nursery,
     focusClassName: "object-[40%_45%]",
-    panelClassName: "lg:bg-nursery",
-    tintClassName: "bg-nursery",
-    accentClassName: "text-nursery-ink",
     slug: "nursery",
   },
   {
     id: "kindergarten",
+    from: 3,
     campus: "earlyYears",
     number: "02",
     image: kindergarten,
     focusClassName: "object-[50%_42%]",
-    panelClassName: "lg:bg-kindergarten",
-    tintClassName: "bg-kindergarten",
     slug: "kindergarten",
   },
   {
     id: "primarySchool",
+    from: 6,
     campus: "primary",
     number: "03",
     image: primarySchool,
     focusClassName: "object-[45%_45%]",
-    panelClassName: "lg:bg-primary-school",
-    tintClassName: "bg-primary-school",
     slug: "primary-school",
   },
   {
     id: "middleSchool",
+    from: 12,
     campus: "middleHigh",
     number: "04",
     image: middleSchool,
     focusClassName: "object-[55%_60%]",
-    panelClassName: "lg:bg-middle-school",
-    tintClassName: "bg-middle-school",
     slug: "middle-school",
   },
   {
     id: "ibDiploma",
+    from: 16,
+    branch: "ib",
     campus: "middleHigh",
     number: "05",
     image: ibDiploma,
     focusClassName: "object-[50%_62%]",
-    panelClassName: "lg:bg-ib-diploma",
-    tintClassName: "bg-ib-diploma",
     slug: "ib-diploma",
   },
   // The General Lyceum card opens the eClass, where the Lyceum's courses and Panhellenic exams are.
   {
     id: "generalLyceum",
+    from: 16,
+    branch: "exams",
     campus: "middleHigh",
     number: "06",
     image: generalLyceum,
     focusClassName: "object-[50%_45%]",
-    panelClassName: "lg:bg-general-lyceum",
-    tintClassName: "bg-general-lyceum",
     href: "/eclass",
   },
 ];
@@ -101,6 +99,16 @@ export const pathways: Pathway[] = [
 export const pagedPathways = pathways.filter(
   (pathway): pathway is Pathway & { id: PagedPathwayId; slug: string } => Boolean(pathway.slug),
 );
+
+/** The first and last age on the line. */
+export const lineAges = { first: 1, last: 18, fork: 16 } as const;
+
+/** The stops for a child of this age: one, or both branches after the fork. */
+export const stopsForAge = (age: number) => {
+  if (age >= lineAges.fork) return pathways.filter((pathway) => pathway.branch);
+  const trunk = pathways.filter((pathway) => !pathway.branch && pathway.from <= age);
+  return trunk.slice(-1);
+};
 
 /** Where a pathway's card leads, and whether that is outside the site (the eClass). */
 export function pathwayLink(pathway: Pathway, lang: Locale) {
