@@ -1,5 +1,6 @@
 import Image, { type StaticImageData } from "next/image";
 import type { Dictionary } from "@/app/[lang]/dictionaries";
+import { Arrive } from "@/components/arrive";
 import { ArrowLink, SectionHead } from "@/components/ui";
 import entrance from "@/public/images/campus/entrance.jpg";
 import labConversation from "@/public/images/campus/lab-conversation.jpg";
@@ -44,9 +45,10 @@ export function CampusGallery({ dict, schoolLife }: CampusGalleryProps) {
 
         <ul className="mt-12 grid auto-rows-[10rem] grid-cols-2 gap-3 sm:auto-rows-[13rem] lg:grid-cols-4 lg:gap-4">
           {photos.map(({ id, image, large, focusClassName }) => (
-            <li
+            <Arrive
+              as="li"
               key={id}
-              className={`photo-settle relative overflow-hidden rounded-[var(--radius-sign)] bg-navy ${large ? "col-span-2 row-span-2" : ""}`}
+              className={`arrive-settle relative overflow-hidden rounded-[var(--radius-sign)] bg-navy ${large ? "col-span-2 row-span-2" : ""}`}
             >
               <figure className="h-full">
                 <Image
@@ -62,7 +64,7 @@ export function CampusGallery({ dict, schoolLife }: CampusGalleryProps) {
                   {dict.items[id].caption}
                 </figcaption>
               </figure>
-            </li>
+            </Arrive>
           ))}
         </ul>
       </div>

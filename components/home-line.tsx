@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Dictionary } from "@/app/[lang]/dictionaries";
 import type { Locale } from "@/app/[lang]/locales";
+import { Arrive } from "@/components/arrive";
 import { ArrowRightIcon, ArrowUpRightIcon } from "@/components/icons";
 import { LineBadge, Stop } from "@/components/ui";
 import { pathwayLink, pathways, type Pathway } from "@/lib/pathways";
@@ -90,7 +91,7 @@ function LineStop({ pathway, lang, dict }: { pathway: Pathway; lang: Locale; dic
         </p>
         <StopLink href={link.href} external={link.external} label={dict.route.see} eclass={dict.line.eclass} />
       </div>
-      <div className="photo-window relative aspect-[3/2] overflow-hidden rounded-[var(--radius-sign)] bg-navy lg:col-span-7">
+      <Arrive className="arrive-window relative aspect-[3/2] overflow-hidden rounded-[var(--radius-sign)] bg-navy lg:col-span-7">
         <Image
           src={pathway.image}
           alt={text.alt}
@@ -99,7 +100,7 @@ function LineStop({ pathway, lang, dict }: { pathway: Pathway; lang: Locale; dic
           sizes="(min-width: 1280px) 680px, (min-width: 1024px) 55vw, 90vw"
           className={`object-cover ${pathway.focusClassName}`}
         />
-      </div>
+      </Arrive>
     </li>
   );
 }

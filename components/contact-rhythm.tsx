@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { Dictionary } from "@/app/[lang]/dictionaries";
+import { Arrive } from "@/components/arrive";
 import { PhoneIcon } from "@/components/icons";
 import { SectionHead } from "@/components/ui";
 import { findCampus } from "@/lib/campuses";
@@ -7,7 +8,7 @@ import { findCampus } from "@/lib/campuses";
 /*
  * How the school and the parents keep in touch, drawn with the line itself: how often something
  * happens is the shape of its piece of the line. The drawings say nothing the words beside them
- * don't, so screen readers skip them. They are drawn as the page scrolls (globals.css, "The rhythm").
+ * don't, so screen readers skip them. Each row's drawing plays once as it comes up the screen (arrive.tsx).
  */
 
 type ContactDict = Dictionary["contact"];
@@ -18,11 +19,11 @@ const place = (index: number) => ({ "--stop": index }) as CSSProperties;
 function Week({ days, every = false }: { days: string[]; every?: boolean }) {
   return (
     <div className="relative flex justify-between">
-      <span className="rhythm-line absolute top-[1.125rem] right-4 left-4 h-[var(--spacing-line)] -translate-y-1/2 bg-gold" />
+      <span className="arrive-line absolute top-[1.125rem] right-4 left-4 h-[var(--spacing-line)] -translate-y-1/2 bg-gold" />
       {days.map((day, index) => (
         <span key={day} className="relative flex w-9 flex-col items-center gap-2.5">
           <span
-            className={`size-9 rounded-full border-[3px] border-navy ${every ? "rhythm-stop bg-gold" : "bg-white"}`}
+            className={`size-9 rounded-full border-[3px] border-navy ${every ? "arrive-stop bg-gold [--stop-to:var(--color-gold)]" : "bg-white"}`}
             style={every ? place(index) : undefined}
           />
           <span className="text-[1.0625rem] leading-none font-bold">{day}</span>
@@ -30,7 +31,7 @@ function Week({ days, every = false }: { days: string[]; every?: boolean }) {
       ))}
       {!every && (
         // As wide as the way from one stop to the next, so each step is 100% of itself.
-        <span className="rhythm-hop absolute top-0 left-0 w-[calc((100%-2.25rem)/4)] translate-x-full">
+        <span className="arrive-hop absolute top-0 left-0 w-[calc((100%-2.25rem)/4)] translate-x-full">
           <span className="block size-9 rounded-full border-[3px] border-navy bg-gold" />
         </span>
       )}
@@ -42,7 +43,7 @@ function Week({ days, every = false }: { days: string[]; every?: boolean }) {
 function Meeting() {
   // One half, drawn twice: the right side is the left one mirrored.
   const half = (
-    <span className="rhythm-line block">
+    <span className="arrive-line block">
       <svg viewBox="0 0 200 88" preserveAspectRatio="none" fill="none" className="block h-[5.5rem] w-full">
         <path d="M0 78H70C130 78 130 44 200 44" className="stroke-navy" strokeWidth="8" vectorEffect="non-scaling-stroke" />
         <path d="M0 10H70C130 10 130 44 200 44" className="stroke-gold" strokeWidth="8" vectorEffect="non-scaling-stroke" />
@@ -54,7 +55,7 @@ function Meeting() {
       {half}
       <span className="-scale-x-100">{half}</span>
       <span className="absolute inset-0 m-auto h-9 w-20">
-        <span className="rhythm-stop block size-full rounded-full border-[3px] border-navy bg-gold" style={place(4)} />
+        <span className="arrive-stop block size-full rounded-full border-[3px] border-navy bg-gold [--stop-to:var(--color-gold)]" style={place(4)} />
       </span>
     </div>
   );
@@ -63,7 +64,7 @@ function Meeting() {
 /** Two lines side by side, one each way: a message and its answer. */
 function BothWays() {
   const way = (tone: string) => (
-    <span className="rhythm-line relative block h-10">
+    <span className="arrive-line relative block h-10">
       <span className={`absolute top-1/2 right-2 left-4 h-[var(--spacing-line)] -translate-y-1/2 bg-current ${tone}`} />
       <svg viewBox="0 0 28 40" fill="none" className={`absolute top-0 right-0 h-10 w-7 ${tone}`}>
         <path d="M5 5 20 20 5 35" stroke="currentColor" strokeWidth="8" />
@@ -94,7 +95,7 @@ export function ContactRhythm({ parents }: { parents: ContactDict["parents"] }) 
         <SectionHead id="rhythm-heading" title={parents.title} intro={parents.intro} />
         <ul className="mt-14 space-y-16 lg:mt-20 lg:space-y-24">
           {parents.ways.map(({ when, how, detail }, index) => (
-            <li key={when} className="rhythm grid items-center gap-x-20 gap-y-7 md:grid-cols-2">
+            <Arrive as="li" key={when} className="grid items-center gap-x-20 gap-y-7 md:grid-cols-2">
               <div aria-hidden="true">{drawings[index]}</div>
               <div>
                 <h3 className="text-[clamp(1.75rem,1.45rem+1.2vw,2.375rem)] leading-[1.15] font-bold tracking-[-0.012em]">
@@ -103,7 +104,7 @@ export function ContactRhythm({ parents }: { parents: ContactDict["parents"] }) 
                 <p className="mt-2.5 text-lead leading-snug font-bold">{how}</p>
                 <p className="mt-1 max-w-[34rem] text-lg leading-relaxed font-medium">{detail}</p>
               </div>
-            </li>
+            </Arrive>
           ))}
         </ul>
       </div>

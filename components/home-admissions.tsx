@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import type { Dictionary } from "@/app/[lang]/dictionaries";
 import type { Locale } from "@/app/[lang]/locales";
+import { Arrive } from "@/components/arrive";
 import { ArrowRightIcon, InfoIcon, PhoneIcon } from "@/components/icons";
 import { button } from "@/components/ui";
 import { admissionsStepsConfirmed } from "@/lib/admissions";
@@ -39,14 +40,14 @@ export function HomeAdmissions({ lang, dict }: { lang: Locale; dict: Dictionary 
         </div>
 
         {/* The four steps, as numbered stops on a navy line: across from 1024px, down on phones. */}
-        <ol className="track track-across relative mt-14 grid gap-y-8 lg:grid-cols-4 lg:gap-x-10">
+        <Arrive as="ol" className="arrive-steps relative mt-14 grid gap-y-8 lg:grid-cols-4 lg:gap-x-10">
           <span
             aria-hidden="true"
-            className="line-draw-down absolute top-[1.125rem] right-0 left-0 hidden h-[var(--spacing-line)] -translate-y-1/2 bg-navy lg:block"
+            className="arrive-line absolute top-[1.125rem] right-0 left-0 hidden h-[var(--spacing-line)] -translate-y-1/2 bg-navy lg:block"
           />
           <span
             aria-hidden="true"
-            className="line-draw-down absolute top-[1.125rem] bottom-4 left-[1.125rem] w-[var(--spacing-line)] -translate-x-1/2 bg-navy lg:hidden"
+            className="arrive-line absolute top-[1.125rem] bottom-4 left-[1.125rem] w-[var(--spacing-line)] -translate-x-1/2 bg-navy lg:hidden"
           />
           {admissionsPage.steps.map((step, index) => (
             <li
@@ -56,7 +57,7 @@ export function HomeAdmissions({ lang, dict }: { lang: Locale; dict: Dictionary 
             >
               <span
                 aria-hidden="true"
-                className="stop-reach relative flex size-9 shrink-0 items-center justify-center rounded-full border-[3px] border-navy bg-white text-[0.9375rem] font-extrabold [--stop-from:var(--color-gold)]"
+                className="arrive-stop relative flex size-9 shrink-0 items-center justify-center rounded-full border-[3px] border-navy bg-white text-[0.9375rem] font-extrabold [--stop-from:var(--color-gold)]"
                 data-numeric
               >
                 {index + 1}
@@ -64,7 +65,7 @@ export function HomeAdmissions({ lang, dict }: { lang: Locale; dict: Dictionary 
               <h3 className="pt-1 text-xl font-bold lg:mt-5 lg:pt-0">{step.title}</h3>
             </li>
           ))}
-        </ol>
+        </Arrive>
 
         {/* Until the school office confirms the steps, the band says they are a draft. */}
         {!admissionsStepsConfirmed && (

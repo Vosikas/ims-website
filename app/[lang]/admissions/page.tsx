@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import type { CSSProperties } from "react";
+import { Arrive } from "@/components/arrive";
 import { ArrowRightIcon, InfoIcon, MailIcon, PhoneIcon } from "@/components/icons";
 import { button, LineBadge, PageHead } from "@/components/ui";
 import { admissionsStepsConfirmed } from "@/lib/admissions";
@@ -43,16 +45,20 @@ export default async function AdmissionsPage({ params }: PageProps<"/[lang]/admi
 
       <div className="wrap grid gap-x-16 gap-y-16 py-14 lg:grid-cols-12 lg:py-20">
         {/* The four steps, down a navy line. */}
-        <ol className="relative lg:col-span-7">
+        <Arrive as="ol" className="arrive-steps arrive-steps-down relative lg:col-span-7">
           <span
             aria-hidden="true"
-            className="line-draw-down absolute top-[1.125rem] bottom-8 left-[1.125rem] w-[var(--spacing-line)] -translate-x-1/2 bg-navy"
+            className="arrive-line absolute top-[1.125rem] bottom-8 left-[1.125rem] w-[var(--spacing-line)] -translate-x-1/2 bg-navy"
           />
           {page.steps.map((step, index) => (
-            <li key={step.title} className="relative flex gap-6 pb-12 last:pb-0">
+            <li
+              key={step.title}
+              className="relative flex gap-6 pb-12 last:pb-0"
+              style={{ "--stop": index } as CSSProperties}
+            >
               <span
                 aria-hidden="true"
-                className={`stop-reach relative flex size-9 shrink-0 items-center justify-center rounded-full border-[3px] border-navy text-[0.9375rem] font-extrabold ${
+                className={`arrive-stop relative flex size-9 shrink-0 items-center justify-center rounded-full border-[3px] border-navy text-[0.9375rem] font-extrabold ${
                   index === 0 ? "bg-gold [--stop-from:var(--color-gold)] [--stop-to:var(--color-gold)]" : "bg-white"
                 }`}
                 data-numeric
@@ -70,7 +76,7 @@ export default async function AdmissionsPage({ params }: PageProps<"/[lang]/admi
               </div>
             </li>
           ))}
-        </ol>
+        </Arrive>
 
         {/* Which office to call: each building has its own, for the stages taught there. */}
         <section aria-labelledby="who-heading" className="lg:col-span-5">

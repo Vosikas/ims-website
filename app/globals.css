@@ -281,11 +281,68 @@ div:has(> .route-range:focus-visible) .route-marker {
 }
 
 /*
- * The ride: the child's marker from the hero comes down the line as the page scrolls.
+ * Arrivals (components/arrive.tsx). A drawing or a photo plays once, by its own clock, when it comes up
+ * the screen, and is finished in under a second: whoever stops to read never finds it half drawn.
+ * While it waits below the screen, --arrive holds it at its start.
+ */
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-arrive="waiting"] {
+    --arrive: paused;
+  }
+
+  [data-arrive="here"] {
+    --arrive: running;
+  }
+
+  /* A line with stops on it. The line moves at one speed, as a train does, and each stop answers as it
+     gets there: --stop is a stop's place along the line, from 0, and --leg the time between two. */
+  [data-arrive] .arrive-line {
+    animation: ims-line-draw 0.6s linear both var(--arrive);
+  }
+
+  [data-arrive] .arrive-stop {
+    animation: ims-stop-reach 0.35s var(--ease-out-expo) calc(var(--stop, 0) * var(--leg, 0.14s)) both var(--arrive);
+  }
+
+  /* A list of steps: down on a phone, across from 1024px. */
+  [data-arrive].arrive-steps {
+    --leg: 0.18s;
+  }
+
+  [data-arrive].arrive-steps .arrive-line {
+    animation-name: ims-line-draw-down;
+    animation-duration: 0.75s;
+  }
+
+  @media (width >= 64rem) {
+    [data-arrive].arrive-steps:not(.arrive-steps-down) .arrive-line {
+      animation-name: ims-line-draw;
+    }
+  }
+
+  /* The weekly light on the contact page steps from Monday to Friday: any day can be the one. */
+  [data-arrive] .arrive-hop {
+    animation: ims-hop 0.9s steps(5, jump-none) both var(--arrive);
+  }
+
+  /* A photo opens like a train window, or only settles in its frame. */
+  [data-arrive].arrive-window {
+    animation: ims-window 0.8s var(--ease-out-expo) both var(--arrive);
+  }
+
+  [data-arrive]:is(.arrive-window, .arrive-settle) img {
+    animation: ims-settle 0.9s var(--ease-out-expo) both var(--arrive);
+  }
+}
+
+/*
+ * The ride: on the home page, the child's marker from the hero comes down the long line with the
+ * scroll. It is the one thing on the site that follows the scroll, since the line is several screens
+ * long and the marker shows where you are on it.
  *
- * Everything on the line shares one rule: it is reached when it passes 65% of the way down the screen
- * (the 35% inset). The marker, the end of the line and the stops all follow the scroll itself, with no
- * clock of their own, so they stay together at any speed, both ways.
+ * Everything on it is reached when it passes 78% of the way down the screen (the 22% inset), well
+ * before it is read. The marker, the end of the line and the stops have no clock of their own, so they
+ * stay together at any speed, both ways.
  *
  * Nothing here hides a word. A browser without scroll timelines, or a visitor who asked for less
  * motion, gets the finished drawing: the whole line, the stops as they are, no marker.
@@ -295,11 +352,11 @@ div:has(> .route-range:focus-visible) .route-marker {
 }
 
 @supports (animation-timeline: view()) and (animation-range: entry-crossing 0%) {
-  @media (prefers-reduced-motion: no-preference) {
-    /* A list whose line and marker move together. */
+  @media screen and (prefers-reduced-motion: no-preference) {
+    /* The list whose line and marker move together. */
     .track {
       view-timeline: --track block;
-      view-timeline-inset: auto 35%;
+      view-timeline-inset: auto 22%;
     }
 
     .line-rider {
@@ -312,90 +369,20 @@ div:has(> .route-range:focus-visible) .route-marker {
     /* A piece of the line going down. Pieces that touch draw as one, as each is reached in turn. */
     .line-draw-down {
       animation: ims-line-draw-down linear both;
-      animation-timeline: view(block auto 35%);
+      animation-timeline: view(block auto 22%);
       animation-range: entry-crossing 0% entry-crossing 100%;
     }
 
     .stop-reach {
       animation: ims-stop-reach linear both;
-      animation-timeline: view(block auto 35%);
-      animation-range: entry-crossing 0% entry-crossing 4.5rem;
+      animation-timeline: view(block auto 22%);
+      animation-range: entry-crossing 0% entry-crossing 3rem;
     }
 
     .terminus-reach {
       animation: ims-terminus linear both;
-      animation-timeline: view(block auto 35%);
-      animation-range: entry-crossing 0% entry-crossing 3rem;
-    }
-
-    /* From 1024px some lines go across. Every stop is then on screen at once, so each one waits for
-       its turn along the line: --stop is its place, from 0. */
-    @media (width >= 64rem) {
-      .track-across .line-draw-down {
-        animation-name: ims-line-draw;
-        animation-timeline: --track;
-        animation-range: entry-crossing 0% entry-crossing 150%;
-      }
-
-      .track-across .stop-reach {
-        animation-timeline: --track;
-        animation-range: entry-crossing calc(var(--stop) * 38%) entry-crossing calc(var(--stop) * 38% + 30%);
-      }
-    }
-
-    /*
-     * The rhythm (components/contact-rhythm.tsx). Each drawing follows its own row up the screen: the
-     * line is drawn over 36% of the way, and each of its five stops (--stop, from 0) lights up as the
-     * line gets there. The weekly light steps from Monday to Friday, since any day can be the one.
-     */
-    .rhythm {
-      view-timeline: --rhythm block;
-      view-timeline-inset: auto 15%;
-    }
-
-    .rhythm-line {
-      animation: ims-line-draw linear both;
-      animation-timeline: --rhythm;
-      animation-range: cover 0% cover 36%;
-    }
-
-    .rhythm-stop {
-      animation: ims-stop-reach linear both;
-      animation-timeline: --rhythm;
-      animation-range: cover calc(var(--stop) * 8%) cover calc(var(--stop) * 8% + 9%);
-
-      --stop-to: var(--color-gold);
-    }
-
-    .rhythm-hop {
-      animation: ims-hop steps(5, jump-none) both;
-      animation-timeline: --rhythm;
-      animation-range: cover 8% cover 66%;
-    }
-
-    /* A stage's photo opens like a train window as it comes up the screen. */
-    .photo-window {
-      view-timeline: --window block;
-      animation: ims-window linear both;
-      animation-timeline: --window;
-      animation-range: entry 0% cover 42%;
-    }
-
-    .photo-window img {
-      animation: ims-settle linear both;
-      animation-timeline: --window;
-      animation-range: entry 0% cover 60%;
-    }
-
-    /* The buildings' photos only settle in their frames. */
-    .photo-settle {
-      view-timeline: --settle block;
-    }
-
-    .photo-settle img {
-      animation: ims-settle linear both;
-      animation-timeline: --settle;
-      animation-range: entry 0% cover 70%;
+      animation-timeline: view(block auto 22%);
+      animation-range: entry-crossing 0% entry-crossing 2rem;
     }
   }
 }

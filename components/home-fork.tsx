@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Dictionary } from "@/app/[lang]/dictionaries";
 import type { Locale } from "@/app/[lang]/locales";
+import { Arrive } from "@/components/arrive";
 import { ArrowRightIcon, ArrowUpRightIcon, InfoIcon } from "@/components/icons";
 import { LineBadge, Stop } from "@/components/ui";
 import { pathwayLink, pathways } from "@/lib/pathways";
@@ -107,7 +108,7 @@ export function HomeFork({ lang, dict }: { lang: Locale; dict: Dictionary }) {
                 <p className="mt-5 max-w-xl text-[1.0625rem] leading-relaxed text-white">
                   {ib ? dict.fork.ib : dict.fork.exams}
                 </p>
-                <div className="photo-window relative mt-8 aspect-[3/2] overflow-hidden rounded-[var(--radius-sign)] bg-navy-deep">
+                <Arrive className="arrive-window relative mt-8 aspect-[3/2] overflow-hidden rounded-[var(--radius-sign)] bg-navy-deep">
                   <Image
                     src={pathway.image}
                     alt={text.alt}
@@ -116,7 +117,7 @@ export function HomeFork({ lang, dict }: { lang: Locale; dict: Dictionary }) {
                     sizes="(min-width: 1280px) 520px, (min-width: 1024px) 42vw, 90vw"
                     className={`object-cover ${pathway.focusClassName}`}
                   />
-                </div>
+                </Arrive>
                 {link.external ? (
                   <a href={link.href} className="mt-6 inline-flex min-h-11 items-center gap-2 font-semibold hover:text-gold">
                     {dict.line.eclass}

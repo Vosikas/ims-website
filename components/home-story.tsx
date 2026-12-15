@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import type { Dictionary } from "@/app/[lang]/dictionaries";
+import { Arrive } from "@/components/arrive";
 import { Stop } from "@/components/ui";
 import emblem from "@/public/images/school/building-emblem.jpg";
 
@@ -24,10 +25,10 @@ export function HomeStory({ dict }: { dict: Dictionary }) {
         </div>
 
         {/* A hundred years as a line, oldest first. Across from 1024px, down on smaller screens. */}
-        <ol className="track track-across relative mt-14 grid gap-y-10 lg:mt-20 lg:grid-cols-4 lg:gap-x-10">
+        <Arrive as="ol" className="arrive-steps relative mt-14 grid gap-y-10 lg:mt-20 lg:grid-cols-4 lg:gap-x-10">
           <span
             aria-hidden="true"
-            className="line-draw-down absolute top-[calc(var(--spacing-stop)/2)] bottom-0 left-[calc(var(--spacing-stop)/2)] w-[var(--spacing-line)] -translate-x-1/2 bg-gold lg:top-[calc(4.5rem+var(--spacing-stop)/2)] lg:right-0 lg:bottom-auto lg:left-0 lg:h-[var(--spacing-line)] lg:w-auto lg:translate-x-0 lg:-translate-y-1/2"
+            className="arrive-line absolute top-[calc(var(--spacing-stop)/2)] bottom-0 left-[calc(var(--spacing-stop)/2)] w-[var(--spacing-line)] -translate-x-1/2 bg-gold lg:top-[calc(4.5rem+var(--spacing-stop)/2)] lg:right-0 lg:bottom-auto lg:left-0 lg:h-[var(--spacing-line)] lg:w-auto lg:translate-x-0 lg:-translate-y-1/2"
           />
           {about.history.items.map(({ year, text }, index) => (
             <li key={year} className="relative pl-12 sm:pl-16 lg:pl-0" style={{ "--stop": index } as CSSProperties}>
@@ -38,13 +39,13 @@ export function HomeStory({ dict }: { dict: Dictionary }) {
                 {year}
               </time>
               <Stop
-                lit={index === about.history.items.length - 1}
-                className="stop-reach absolute top-[0.55rem] left-0 [--stop-to:var(--color-gold)] lg:static lg:mt-0"
+                lit
+                className="arrive-stop absolute top-[0.55rem] left-0 [--stop-to:var(--color-gold)] lg:static lg:mt-0"
               />
               <p className="mt-3 text-[0.9375rem] leading-relaxed text-navy lg:mt-6">{text}</p>
             </li>
           ))}
-        </ol>
+        </Arrive>
 
         <div className="mt-20 grid gap-x-12 gap-y-12 border-t-2 border-navy pt-12 lg:mt-28 lg:grid-cols-12">
           <div className="lg:col-span-5">
@@ -77,7 +78,7 @@ export function HomeMessage({ dict }: { dict: Dictionary }) {
       <div className="wrap grid items-start gap-x-12 gap-y-12 lg:grid-cols-12">
         {/* The emblem as it stands on the building: a lighthouse made of books. */}
         <figure className="lg:col-span-5">
-          <div className="photo-settle relative aspect-[4/5] overflow-hidden rounded-[var(--radius-sign)] bg-navy">
+          <Arrive className="arrive-settle relative aspect-[4/5] overflow-hidden rounded-[var(--radius-sign)] bg-navy">
             <Image
               src={emblem}
               alt={about.mission.emblemAlt}
@@ -86,7 +87,7 @@ export function HomeMessage({ dict }: { dict: Dictionary }) {
               sizes="(min-width: 1280px) 470px, (min-width: 1024px) 40vw, 90vw"
               className="object-cover object-[50%_35%]"
             />
-          </div>
+          </Arrive>
           <figcaption className="mt-5">
             <span className="block text-lg font-bold">{story.emblemTitle}</span>
             <span className="mt-1.5 block text-[0.9375rem] leading-relaxed text-white">{about.mission.emblem}</span>
