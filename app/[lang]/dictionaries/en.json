@@ -278,92 +278,126 @@
   },
   "schoolLifePage": {
     "metaTitle": "School Life | IMS",
-    "title": "Life at school",
-    "intro": "Learning goes beyond the classroom. A look at the everyday life, the spaces and the activities of IMS.",
-    "sections": {
-      "wellbeing": {
-        "title": "Wellbeing",
-        "text": "At our school, wellbeing is a fundamental part of who we are. Our school psychologist, SEN support and differentiation, a core IB principle, make sure every student has access to the right support.",
-        "alt": "The bright student lounge, with sofas and red chairs"
-      },
-      "learning": {
-        "title": "Learning support",
-        "text": "Every student has a unique learning profile. Our learning support team helps in class, in small groups or individually, and the GAL programme (Greek as an Additional Language) supports students whose first language is not Greek for at least three hours a week.",
-        "alt": "Teachers working with a small group of pupils at a table"
-      },
-      "library": {
-        "title": "The “Dimosthenis” library",
-        "text": "A vibrant place for learning through inquiry: a safe, warm space to study individually or in groups, with computers, digital books and the guidance of our librarian.",
-        "alt": "Students reading in the library, among bookshelves and wooden steps"
-      },
-      "science": {
-        "title": "Science",
-        "text": "Science at IMS is mostly a hands-on experience, in our “Democritus” Chemistry Lab and “Archimedes” Physics Lab, so students experience scientific concepts and understand them more deeply.",
-        "alt": "A student wiring an electronics breadboard in the lab"
-      },
-      "technology": {
-        "title": "Technology & innovation",
-        "text": "The “Steve Jobs” iMac Lab, interactive smart boards and a 1:1 iPad programme from Grade 3 to Grade 6. Toddle brings together curriculum planning, assessment and school–home communication.",
-        "alt": "The computer lab, with iMacs on white desks"
-      },
-      "makerspace": {
-        "title": "STEM lab",
-        "text": "A specially equipped technology and science lab, with computers, robotics and a 3D printer, where students’ ideas take shape.",
-        "alt": "A 3D printer with a freshly printed yellow bust"
-      },
-      "sports": {
-        "title": "Sport",
-        "text": "Football, basketball, mini tennis and fencing, and in winter skiing on Parnassos and in Kalavryta, canoeing, kayaking and hiking. The “Amisos” girls’ volleyball team, and tournaments with other international schools every year.",
-        "alt": "A basketball on the artificial grass of the schoolyard"
-      },
-      "trips": {
-        "title": "Trips & service",
-        "text": "Field trips of 2 to 4 days for MYP students, to Kalavryta, Thessaloniki, Cyprus and Ioannina, and every year abroad with other IB schools. Students and teachers spent a week at the “Smile Community Centre” in Kenya.",
-        "alt": "Students with their teacher on a school trip"
-      },
-      "outdoor": {
-        "title": "Outdoor classroom",
-        "text": "Once a week, for children aged 4 to 8. Children learn everywhere and all the time: outside they start their own activities, with teachers there to support them, and experience nature in as many ways as possible.",
-        "alt": "Young pupils in high-visibility vests noting what they find outdoors"
-      },
-      "afterSchool": {
-        "title": "After school",
-        "text": "Aftercare from 2:00 to 4:00 pm for ages 8 months to 5 years, with robotics, STEM, mini tennis, ballet and music, and a Homework Club for primary students, with a break and lunch.",
-        "alt": "A child programming robot cubes from a tablet"
+    "description": "Learning goes beyond the classroom. A look at the everyday life, the spaces and the activities of IMS.",
+    "title": "A day\nat IMS",
+    "intro": "From the morning bus to the afternoon clubs.",
+    "busesAlt": "The school’s yellow buses in a row",
+    "dayLabel": "The day at school",
+    "morning": {
+      "name": "Morning",
+      "title": "The bus is yellow",
+      "text": "It comes from Piraeus and the city centre, and from as far as Varkiza and Lagonisi, with experienced drivers and assistants.",
+      "uniform": {
+        "title": "One uniform for everyone",
+        "text": "For ages 3 to 12. No pressure for branded clothes.",
+        "alt": "The green T-shirt of the uniform, with the school’s emblem"
       }
     },
-    "practical": {
-      "title": "Good to know",
-      "items": {
-        "canteen": {
-          "title": "Canteen & lunch",
-          "text": "Fresh homemade food every day. The youngest have homemade snacks and lunch; older pupils have the canteen and vending machines."
+    "class": {
+      "name": "Class",
+      "title": "They learn with their hands",
+      "places": {
+        "library": {
+          "title": "The “Dimosthenis” library",
+          "text": "Reading on the steps, alone or in groups, with our librarian’s help.",
+          "alt": "Students reading in the library, among bookshelves and wooden steps"
         },
-        "uniform": {
-          "title": "School uniform",
-          "text": "A common dress code for ages 3 to 12, an element of unity and team spirit, with no pressure for branded clothing."
+        "science": {
+          "title": "Science",
+          "text": "Mostly hands-on, in the “Democritus” Chemistry Lab and the “Archimedes” Physics Lab.",
+          "alt": "A student wiring an electronics breadboard in the lab"
         },
-        "transport": {
-          "title": "School buses",
-          "text": "They cover a large part of Attica, from Piraeus and the city centre to Varkiza and Lagonisi, with experienced drivers and assistants."
+        "outdoor": {
+          "title": "A classroom with no ceiling",
+          "text": "Outside once a week, for children aged 4 to 8.",
+          "alt": "Young pupils in yellow vests having a lesson on the sand"
         },
-        "camp": {
-          "title": "Summer Camp",
-          "text": "Four weeks after the school year ends, Monday to Friday, 8:00 am to 4:00 pm, for children aged 5 to 12, from other schools too."
+        "makerspace": {
+          "title": "STEM lab",
+          "text": "Robotics and a 3D printer: ideas take shape.",
+          "alt": "A 3D printer with a freshly printed yellow bust"
         },
-        "languages": {
-          "title": "Foreign languages",
-          "text": "A1–B1 certificates through the bilingual curriculum, and afternoon courses in English, French, German and Spanish up to C2."
-        },
-        "maths": {
-          "title": "“Theano” maths club",
-          "text": "Students who love maths solve problems together and take part in international competitions."
+        "computers": {
+          "title": "The “Steve Jobs” iMac Lab",
+          "text": "And an iPad for every student, from Grade 3 to Grade 6.",
+          "alt": "The computer lab, with iMacs on white desks"
         }
       }
     },
-    "eyebrow": "School life",
-    "jump": "On this page",
-    "everyday": "Every day, for every child"
+    "break": {
+      "name": "Break",
+      "title": "A break and homemade food",
+      "text": "Fresh, every day. The youngest have snacks and lunch, older pupils the canteen.",
+      "alt": "Middle school students on the red spinning chairs of the student lounge",
+      "support": {
+        "title": "Beside every child",
+        "text": "A school psychologist and learning support, in class or one to one. And Greek for those whose first language is another."
+      }
+    },
+    "afternoon": {
+      "name": "Afternoon",
+      "title": "And the afternoon goes on",
+      "hours": "14:00 – 16:00",
+      "groups": [
+        {
+          "title": "8 months – 5 years",
+          "text": "Aftercare with robotics, STEM, mini tennis, ballet and music."
+        },
+        {
+          "title": "Primary School",
+          "text": "Homework Club, with a break and lunch."
+        }
+      ],
+      "alt": "A child programming robot cubes from a tablet",
+      "more": [
+        {
+          "title": "Sport",
+          "text": "Football, basketball, mini tennis, fencing, and skiing in winter. And the “Amisos” girls’ volleyball team."
+        },
+        {
+          "title": "Foreign languages",
+          "text": "Afternoon courses in English, French, German and Spanish, up to C2."
+        },
+        {
+          "title": "“Theano” maths club",
+          "text": "Problems solved together, and international competitions."
+        }
+      ],
+      "moreAlt": "A basketball on the artificial grass of the schoolyard"
+    },
+    "away": {
+      "name": "Trips",
+      "title": "And a few days away",
+      "text": "Trips of 2 to 4 days in Middle School, and every year abroad with other IB schools.",
+      "stops": [
+        {
+          "name": "Kalavryta",
+          "note": ""
+        },
+        {
+          "name": "Thessaloniki",
+          "note": ""
+        },
+        {
+          "name": "Ioannina",
+          "note": ""
+        },
+        {
+          "name": "Cyprus",
+          "note": ""
+        },
+        {
+          "name": "Kenya",
+          "note": "A week at the “Smile Community Centre”."
+        }
+      ],
+      "alt": "Students with their teacher on a school trip",
+      "camp": {
+        "title": "And in summer, Summer Camp",
+        "hours": "8:00 – 16:00",
+        "text": "Four weeks after the school year ends, for children aged 5 to 12, from other schools too."
+      }
+    }
   },
   "footer": {
     "tagline": "A world of opportunities\nstarts here.",
