@@ -99,7 +99,7 @@ export function Stop({ lit = false, className = "" }: { lit?: boolean; className
   );
 }
 
-/** A section's heading: the title, a line in the serif's voice, and a link to more at the right. */
+/** A section's heading: the title, a short introduction, and a link to more at the right. */
 export function SectionHead({
   title,
   id,
@@ -118,13 +118,13 @@ export function SectionHead({
       <div className="max-w-3xl">
         <h2
           id={id}
-          className={`text-title font-extrabold ${tone === "dark" ? "text-white" : "text-navy"}`}
+          className={`text-title ${tone === "dark" ? "text-white" : "text-navy"}`}
         >
           {title}
         </h2>
         {intro && (
           <p
-            className={`mt-4 max-w-2xl font-serif text-lead italic ${
+            className={`mt-4 max-w-2xl text-lead ${
               tone === "dark" ? "text-white" : "text-navy"
             }`}
           >
@@ -138,15 +138,15 @@ export function SectionHead({
 }
 
 /**
- * The top of an inner page: a navy sign with the page's name, a line in the serif's voice, and under
+ * The top of an inner page: a navy sign with the page's name, a short introduction, and under
  * them a piece of the line with one lit stop: you are here.
  */
 export function PageHead({ title, intro, children }: { title: string; intro?: string; children?: ReactNode }) {
   return (
     <div className="bg-navy text-white">
       <div className="wrap pt-12 pb-12 lg:pt-16 lg:pb-16">
-        <h1 className="max-w-4xl text-title font-extrabold">{title}</h1>
-        {intro && <p className="mt-5 max-w-2xl font-serif text-lead text-white italic">{intro}</p>}
+        <h1 className="max-w-4xl text-title">{title}</h1>
+        {intro && <p className="mt-5 max-w-2xl text-lead text-white">{intro}</p>}
         <div aria-hidden="true" className="relative mt-10 h-[var(--spacing-stop)]">
           <span className="line-draw absolute top-1/2 right-0 left-0 h-[var(--spacing-line)] -translate-y-1/2 bg-gold" />
           <Stop lit className="absolute top-0 left-0" />

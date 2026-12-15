@@ -44,7 +44,7 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
       <div className="bg-white pb-16 lg:pb-24">
         <div className="wrap grid gap-10 border-t-2 border-navy pt-14 lg:grid-cols-[2fr_3fr] lg:gap-16">
           <div>
-            <h2 className="text-station font-extrabold">{contact.parents.title}</h2>
+            <h2 className="text-station">{contact.parents.title}</h2>
             <p className="mt-3 text-lg leading-relaxed text-navy">{contact.parents.intro}</p>
 
             <h3 className="mt-10 text-lg font-bold">

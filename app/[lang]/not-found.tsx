@@ -19,7 +19,7 @@ export default async function NotFound() {
         <p className="text-[4.5rem] leading-none font-extrabold text-gold-ink" data-numeric>
           404
         </p>
-        <h1 className="mt-4 text-title font-extrabold">{notFound.title}</h1>
+        <h1 className="mt-4 text-title">{notFound.title}</h1>
         <p className="mt-3 text-lg text-navy">{notFound.text}</p>
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
           <Link href={home} className={button.primary}>

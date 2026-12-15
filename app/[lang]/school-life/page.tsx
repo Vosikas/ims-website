@@ -104,7 +104,7 @@ export default async function SchoolLifePage({ params }: PageProps<"/[lang]/scho
           {places.map(({ id, image, focusClassName }, i) => (
             <section key={id} id={id} aria-labelledby={`${id}-heading`} className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
               <div
-                className={`relative aspect-[3/2] overflow-hidden rounded-[var(--radius-sign)] bg-navy ${i % 2 ? "lg:order-2" : ""}`}
+                className={`photo-window relative aspect-[3/2] overflow-hidden rounded-[var(--radius-sign)] bg-navy ${i % 2 ? "lg:order-2" : ""}`}
               >
                 <Image
                   src={image}
@@ -116,7 +116,7 @@ export default async function SchoolLifePage({ params }: PageProps<"/[lang]/scho
                 />
               </div>
               <div className="max-w-[32rem]">
-                <h2 id={`${id}-heading`} className="text-station font-extrabold">
+                <h2 id={`${id}-heading`} className="text-station">
                   {dict.sections[id].title}
                 </h2>
                 <p className="mt-4 text-lg leading-relaxed text-navy">{dict.sections[id].text}</p>
@@ -128,7 +128,7 @@ export default async function SchoolLifePage({ params }: PageProps<"/[lang]/scho
 
       <section aria-labelledby="everyday-heading" className="bg-navy py-16 text-white lg:py-24">
         <div className="wrap">
-          <h2 id="everyday-heading" className="text-title font-extrabold">
+          <h2 id="everyday-heading" className="text-title">
             {dict.everyday}
           </h2>
           <ul className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
@@ -156,7 +156,7 @@ export default async function SchoolLifePage({ params }: PageProps<"/[lang]/scho
 
       <section id="practical" aria-labelledby="practical-heading" className="bg-white py-16 lg:py-24">
         <div className="wrap">
-          <h2 id="practical-heading" className="text-title font-extrabold">
+          <h2 id="practical-heading" className="text-title">
             {dict.practical.title}
           </h2>
           <dl className="mt-8 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">

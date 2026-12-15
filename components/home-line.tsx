@@ -26,10 +26,10 @@ export function HomeLine({ lang, dict }: HomeLineProps) {
       <div className="wrap">
         <div className="grid gap-x-12 gap-y-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <h2 id="line-heading" className="text-title font-extrabold">
+            <h2 id="line-heading" className="text-title">
               {dict.line.title}
             </h2>
-            <p className="mt-4 max-w-xl font-serif text-lead text-navy italic">{dict.line.intro}</p>
+            <p className="mt-4 max-w-xl text-lead text-navy">{dict.line.intro}</p>
           </div>
           {/* The key to the badges, as a transit map has one. */}
           <div className="self-end lg:col-span-5">
@@ -47,12 +47,19 @@ export function HomeLine({ lang, dict }: HomeLineProps) {
           </div>
         </div>
 
-        <ol className="relative mt-16 lg:mt-20">
+        <ol className="track relative mt-16 lg:mt-20">
           {/* The line itself, drawn down the page as it scrolls into view. It runs on into the fork. */}
           <span
             aria-hidden="true"
             className="line-draw-down absolute top-[calc(var(--spacing-stop)/2)] bottom-0 left-[calc(var(--spacing-stop)/2)] w-[var(--spacing-line)] -translate-x-1/2 bg-gold"
           />
+          {/* The child's marker, from the hero, riding the line as the page scrolls. */}
+          <span
+            aria-hidden="true"
+            className="line-rider pointer-events-none absolute top-[calc(var(--spacing-stop)/2)] bottom-0 left-[calc(var(--spacing-stop)/2)] z-10"
+          >
+            <span className="absolute top-0 left-0 size-7 -translate-x-1/2 -translate-y-1/2 rounded-full border-4 border-navy bg-gold shadow-[0_0_0_3px_var(--color-gold)]" />
+          </span>
           {trunk.map((pathway) => (
             <LineStop key={pathway.id} pathway={pathway} lang={lang} dict={dict} />
           ))}
@@ -69,23 +76,21 @@ function LineStop({ pathway, lang, dict }: { pathway: Pathway; lang: Locale; dic
 
   return (
     <li className="relative grid gap-x-12 gap-y-6 pb-20 pl-12 sm:pl-16 lg:grid-cols-12 lg:pb-28">
-      <Stop className="absolute top-[0.45rem] left-0 sm:top-[0.6rem]" />
+      <Stop className="stop-reach absolute top-[0.45rem] [--stop-to:var(--color-gold)] left-0 sm:top-[0.6rem]" />
       <div className="lg:col-span-5">
-        <h3 className="text-station font-extrabold">{text.title}</h3>
+        <h3 className="text-station">{text.title}</h3>
         <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-[0.9375rem] text-navy" data-numeric>
           <LineBadge>{text.badge}</LineBadge>
           {text.meta.split(" · ")[0]}
         </p>
-        <p className="mt-5 font-serif text-[1.375rem] leading-snug whitespace-pre-line italic">
-          {text.description}
-        </p>
+        <p className="mt-5 text-xl leading-snug whitespace-pre-line">{text.description}</p>
         <p className="mt-5 text-[0.9375rem] text-navy">
           {dict.line.building}: <span className="font-semibold text-navy">{campus.name}</span>,{" "}
           {campus.address.replace("\n", ", ")}
         </p>
         <StopLink href={link.href} external={link.external} label={dict.route.see} eclass={dict.line.eclass} />
       </div>
-      <div className="relative aspect-[3/2] overflow-hidden rounded-[var(--radius-sign)] bg-navy lg:col-span-7">
+      <div className="photo-window relative aspect-[3/2] overflow-hidden rounded-[var(--radius-sign)] bg-navy lg:col-span-7">
         <Image
           src={pathway.image}
           alt={text.alt}

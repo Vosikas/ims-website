@@ -42,7 +42,7 @@ export function SiteFooter({ dict, logo, pathways }: SiteFooterProps) {
         <div className="flex flex-wrap items-end justify-between gap-8">
           <div>
             <Logo link={logo} variant="white" className="h-12" />
-            <p className="mt-6 font-serif text-[1.625rem] leading-snug whitespace-pre-line italic">
+            <p className="mt-6 text-station whitespace-pre-line">
               {footer.tagline}
             </p>
           </div>

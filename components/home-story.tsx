@@ -1,7 +1,7 @@
 import Image from "next/image";
+import type { CSSProperties } from "react";
 import type { Dictionary } from "@/app/[lang]/dictionaries";
 import { Stop } from "@/components/ui";
-import { polytonic } from "@/lib/polytonic";
 import emblem from "@/public/images/school/building-emblem.jpg";
 
 const pillarIds = ["academicExcellence", "supportiveCommunity", "internationalPerspective", "holisticDevelopment"] as const;
@@ -17,29 +17,29 @@ export function HomeStory({ dict }: { dict: Dictionary }) {
     <section id="about" aria-labelledby="story-heading" className="bg-white py-20 lg:py-28">
       <div className="wrap">
         <div className="grid gap-x-12 gap-y-6 lg:grid-cols-12">
-          <h2 id="story-heading" className="text-title font-extrabold lg:col-span-6">
+          <h2 id="story-heading" className="text-title lg:col-span-6">
             {story.title}
           </h2>
-          <p className="self-end font-serif text-lead text-navy italic lg:col-span-6">{about.campuses}</p>
+          <p className="self-end text-lead text-navy lg:col-span-6">{about.campuses}</p>
         </div>
 
         {/* A hundred years as a line, oldest first. Across from 1024px, down on smaller screens. */}
-        <ol className="relative mt-14 grid gap-y-10 lg:mt-20 lg:grid-cols-4 lg:gap-x-10">
+        <ol className="track track-across relative mt-14 grid gap-y-10 lg:mt-20 lg:grid-cols-4 lg:gap-x-10">
           <span
             aria-hidden="true"
-            className="absolute top-[calc(var(--spacing-stop)/2)] bottom-0 left-[calc(var(--spacing-stop)/2)] w-[var(--spacing-line)] -translate-x-1/2 bg-gold lg:top-[calc(4.5rem+var(--spacing-stop)/2)] lg:right-0 lg:bottom-auto lg:left-0 lg:h-[var(--spacing-line)] lg:w-auto lg:translate-x-0 lg:-translate-y-1/2"
+            className="line-draw-down absolute top-[calc(var(--spacing-stop)/2)] bottom-0 left-[calc(var(--spacing-stop)/2)] w-[var(--spacing-line)] -translate-x-1/2 bg-gold lg:top-[calc(4.5rem+var(--spacing-stop)/2)] lg:right-0 lg:bottom-auto lg:left-0 lg:h-[var(--spacing-line)] lg:w-auto lg:translate-x-0 lg:-translate-y-1/2"
           />
           {about.history.items.map(({ year, text }, index) => (
-            <li key={year} className="relative pl-12 sm:pl-16 lg:pl-0">
+            <li key={year} className="relative pl-12 sm:pl-16 lg:pl-0" style={{ "--stop": index } as CSSProperties}>
               <time
                 dateTime={year}
-                className="block text-[2.5rem] leading-none font-extrabold tracking-[-0.03em] lg:h-[4.5rem] lg:text-[3.5rem]"
+                className="block text-[2.5rem] leading-none font-bold tracking-[-0.01em] lg:h-[4.5rem] lg:text-[3.5rem]"
               >
                 {year}
               </time>
               <Stop
                 lit={index === about.history.items.length - 1}
-                className="absolute top-[0.55rem] left-0 lg:static lg:mt-0"
+                className="stop-reach absolute top-[0.55rem] left-0 [--stop-to:var(--color-gold)] lg:static lg:mt-0"
               />
               <p className="mt-3 text-[0.9375rem] leading-relaxed text-navy lg:mt-6">{text}</p>
             </li>
@@ -48,7 +48,7 @@ export function HomeStory({ dict }: { dict: Dictionary }) {
 
         <div className="mt-20 grid gap-x-12 gap-y-12 border-t-2 border-navy pt-12 lg:mt-28 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <h3 className="text-station font-extrabold">{about.mission.title}</h3>
+            <h3 className="text-station">{about.mission.title}</h3>
             <p className="mt-4 text-[1.0625rem] leading-relaxed text-navy">{about.mission.text}</p>
           </div>
           <ul aria-label={pillars.label} className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:col-span-7">
@@ -77,7 +77,7 @@ export function HomeMessage({ dict }: { dict: Dictionary }) {
       <div className="wrap grid items-start gap-x-12 gap-y-12 lg:grid-cols-12">
         {/* The emblem as it stands on the building: a lighthouse made of books. */}
         <figure className="lg:col-span-5">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[var(--radius-sign)] bg-navy">
+          <div className="photo-settle relative aspect-[4/5] overflow-hidden rounded-[var(--radius-sign)] bg-navy">
             <Image
               src={emblem}
               alt={about.mission.emblemAlt}
@@ -94,14 +94,14 @@ export function HomeMessage({ dict }: { dict: Dictionary }) {
         </figure>
 
         <div className="lg:col-span-7 lg:pt-4">
-          <h2 id="message-heading" className="text-station font-extrabold">
+          <h2 id="message-heading" className="text-station">
             {message.title}
           </h2>
           {/* The school's motto, in Demosthenes' own words and polytonic spelling, in Greek on either page. */}
           <figure className="mt-8">
             <blockquote
               lang="el"
-              className={`${polytonic.className} text-[2.25rem] leading-[1.15] whitespace-pre-line text-gold italic sm:text-[3rem]`}
+              className="font-serif text-[1.875rem] leading-[1.3] whitespace-pre-line text-gold italic sm:text-[2.625rem]"
             >
               {message.motto}
             </blockquote>
@@ -110,7 +110,7 @@ export function HomeMessage({ dict }: { dict: Dictionary }) {
             </figcaption>
           </figure>
 
-          <p className="mt-10 font-serif text-[1.25rem] leading-relaxed text-white italic">{message.text}</p>
+          <p className="mt-10 font-serif text-[1.1875rem] leading-[1.75] text-white">{message.text}</p>
 
           <p className="mt-8 text-[0.9375rem]">
             <span className="block font-semibold">{message.leaders.join(" · ")}</span>

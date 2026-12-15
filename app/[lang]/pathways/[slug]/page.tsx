@@ -93,12 +93,12 @@ async function Pathway({ params }: Pick<PageProps<"/[lang]/pathways/[slug]">, "p
 
           <div className="mt-12 grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-6">
-              <h1 className="text-title font-extrabold">{card.title}</h1>
+              <h1 className="text-title">{card.title}</h1>
               <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-[0.9375rem] text-white" data-numeric>
                 <LineBadge tone="dark">{card.badge}</LineBadge>
                 {page.ages}
               </p>
-              <p className="mt-6 max-w-[32rem] font-serif text-lead text-white italic">{oneLine(card.description)}</p>
+              <p className="mt-6 max-w-[32rem] text-lead text-white">{oneLine(card.description)}</p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link href={`/${lang}/admissions`} className={button.accent}>
                   {header.admissions}
@@ -142,7 +142,7 @@ async function Pathway({ params }: Pick<PageProps<"/[lang]/pathways/[slug]">, "p
         <div className="max-w-[42rem]">
           {page.quote && (
             <figure className="mb-10 before:mb-5 before:block before:h-[var(--spacing-line)] before:w-16 before:bg-gold">
-              <blockquote className="font-serif text-[1.5rem] leading-snug italic">{page.quote}</blockquote>
+              <blockquote className="font-serif text-[1.375rem] leading-snug">{page.quote}</blockquote>
               <figcaption className="mt-3 text-sm text-navy">{page.quoteSource}</figcaption>
             </figure>
           )}
@@ -152,7 +152,7 @@ async function Pathway({ params }: Pick<PageProps<"/[lang]/pathways/[slug]">, "p
             ))}
           </div>
 
-          <h2 className="mt-12 text-station font-extrabold">{pathwayPages.glance}</h2>
+          <h2 className="mt-12 text-station">{pathwayPages.glance}</h2>
           <ul className="mt-4 space-y-3">
             {page.facts.map((fact) => (
               <li key={fact} className="flex gap-3 leading-relaxed">

@@ -7,7 +7,7 @@ import { LineBadge, Stop } from "@/components/ui";
 import { pathwayLink, pathways } from "@/lib/pathways";
 
 /** A vertical piece of the line, centred on the stops at the left of the column. */
-const lineClassName = "absolute w-[var(--spacing-line)] -translate-x-1/2";
+const lineClassName = "line-draw-down absolute w-[var(--spacing-line)] -translate-x-1/2";
 const yellowLane = "left-[calc(var(--spacing-stop)/2)]";
 
 /** Below 1024px the white way runs in its own lane, 1.5rem right of the yellow one. */
@@ -19,7 +19,7 @@ function Terminus({ className }: { className: string }) {
   return (
     <span
       aria-hidden="true"
-      className={`absolute bottom-0 left-[calc(var(--spacing-stop)/2)] h-[var(--spacing-line)] w-[calc(var(--spacing-stop)+0.5rem)] -translate-x-1/2 ${className}`}
+      className={`terminus-reach absolute bottom-0 left-[calc(var(--spacing-stop)/2)] h-[var(--spacing-line)] w-[calc(var(--spacing-stop)+0.5rem)] -translate-x-1/2 ${className}`}
     />
   );
 }
@@ -29,7 +29,8 @@ function Terminus({ className }: { className: string }) {
  * way to the Greek Lyceum and the Panhellenic exams. The yellow line arrives from the strip map above
  * (HomeLine) and runs straight on into the IB. The white one leaves it at the fork: below 1024px it
  * runs down its own lane beside the yellow, past the IB, to the Lyceum; from 1024px it curves off to
- * its own column. Each way ends in a terminus bar.
+ * its own column. Each way ends in a terminus bar. The line keeps drawing with the scroll from the
+ * strip map on, and at the fork it draws both ways at once.
  */
 export function HomeFork({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   const ways = pathways.filter((pathway) => pathway.branch);
@@ -39,17 +40,17 @@ export function HomeFork({ lang, dict }: { lang: Locale; dict: Dictionary }) {
       <div className="wrap">
         <div className="relative pt-4 pb-10 pl-12 sm:pl-16">
           <span aria-hidden="true" className={`${lineClassName} ${yellowLane} inset-y-0 bg-gold`} />
-          <h2 id="fork-heading" className="text-title font-extrabold">
+          <h2 id="fork-heading" className="text-title">
             {dict.fork.title}
           </h2>
-          <p className="mt-4 max-w-2xl font-serif text-lead text-white italic">{dict.fork.intro}</p>
+          <p className="mt-4 max-w-2xl text-lead text-white">{dict.fork.intro}</p>
         </div>
 
-        {/* The fork itself. */}
+        {/* The fork itself. Its pieces reach 1px into the ones above and below, so no seam shows. */}
         <div aria-hidden="true" className="relative h-14 lg:h-24">
-          <span className={`${lineClassName} ${yellowLane} inset-y-0 bg-gold`} />
+          <span className={`${lineClassName} ${yellowLane} -inset-y-px bg-gold`} />
           <svg
-            className="line-draw absolute inset-y-0 left-[calc(var(--spacing-stop)/2)] h-full w-6 overflow-visible lg:hidden"
+            className="line-draw-down absolute -top-px left-[calc(var(--spacing-stop)/2)] h-[calc(100%+2px)] w-6 overflow-visible lg:hidden"
             viewBox="0 0 100 96"
             preserveAspectRatio="none"
           >
@@ -62,7 +63,7 @@ export function HomeFork({ lang, dict }: { lang: Locale; dict: Dictionary }) {
             />
           </svg>
           <svg
-            className="line-draw absolute inset-y-0 left-[calc(var(--spacing-stop)/2)] hidden h-full w-[calc(50%+1.5rem)] overflow-visible lg:block"
+            className="line-draw-down absolute -top-px left-[calc(var(--spacing-stop)/2)] hidden h-[calc(100%+2px)] w-[calc(50%+1.5rem)] overflow-visible lg:block"
             viewBox="0 0 100 96"
             preserveAspectRatio="none"
           >
@@ -93,9 +94,9 @@ export function HomeFork({ lang, dict }: { lang: Locale; dict: Dictionary }) {
                 <Terminus className={ib ? "bg-gold" : `bg-white ${whiteLaneBelowLg}`} />
                 <Stop
                   lit={ib}
-                  className={`absolute top-[0.45rem] left-0 sm:top-[0.6rem] ${ib ? "" : "max-lg:left-6"}`}
+                  className={`stop-reach absolute top-[0.45rem] left-0 sm:top-[0.6rem] ${ib ? "[--stop-to:var(--color-gold)]" : "max-lg:left-6"}`}
                 />
-                <h3 className="text-station font-extrabold">{text.title}</h3>
+                <h3 className="text-station">{text.title}</h3>
                 <p
                   className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-[0.9375rem] text-white"
                   data-numeric
@@ -106,7 +107,7 @@ export function HomeFork({ lang, dict }: { lang: Locale; dict: Dictionary }) {
                 <p className="mt-5 max-w-xl text-[1.0625rem] leading-relaxed text-white">
                   {ib ? dict.fork.ib : dict.fork.exams}
                 </p>
-                <div className="relative mt-8 aspect-[3/2] overflow-hidden rounded-[var(--radius-sign)] bg-navy-deep">
+                <div className="photo-window relative mt-8 aspect-[3/2] overflow-hidden rounded-[var(--radius-sign)] bg-navy-deep">
                   <Image
                     src={pathway.image}
                     alt={text.alt}

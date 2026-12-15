@@ -46,7 +46,7 @@ export function CampusGallery({ dict, schoolLife }: CampusGalleryProps) {
           {photos.map(({ id, image, large, focusClassName }) => (
             <li
               key={id}
-              className={`relative overflow-hidden rounded-[var(--radius-sign)] bg-navy ${large ? "col-span-2 row-span-2" : ""}`}
+              className={`photo-settle relative overflow-hidden rounded-[var(--radius-sign)] bg-navy ${large ? "col-span-2 row-span-2" : ""}`}
             >
               <figure className="h-full">
                 <Image

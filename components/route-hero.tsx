@@ -84,7 +84,7 @@ export function RouteHero({ hero, dict, stops, overview, admissions, phone }: Ro
       {/* On a phone: the words, the line, then the photo and its sign. From 1024px the photo sits
           beside the words, and the line runs the full width under both. */}
       <div className="wrap grid gap-x-12 gap-y-8 pt-10 pb-12 lg:grid-cols-12 lg:pb-10">
-        <h1 id="hero-heading" data-after-intro className="text-display font-extrabold lg:col-span-12">
+        <h1 id="hero-heading" data-after-intro className="text-display lg:col-span-12">
           <span className="block">{taglineFirst}</span>
           {taglineSecond && <span className="block text-gold">{taglineSecond}</span>}
         </h1>
@@ -114,7 +114,7 @@ export function RouteHero({ hero, dict, stops, overview, admissions, phone }: Ro
         {/* The line. */}
         <div role="group" aria-labelledby={questionId} className="lg:col-span-12 lg:row-start-3">
           <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1">
-            <p id={questionId} className="text-station font-bold">
+            <p id={questionId} className="text-station">
               {dict.question}
             </p>
             <p className="text-[0.9375rem] text-white">{dict.hint}</p>

@@ -56,11 +56,11 @@ export default async function NewsArticlePage({ params }: PageProps<"/[lang]/new
 
           <header className="mt-6 max-w-3xl">
             <NewsMeta article={article} lang={lang} className="text-[0.9375rem] font-semibold text-gold-ink" />
-            <h1 lang={textLang(article, lang)} className="mt-3 text-title font-extrabold text-pretty">
+            <h1 lang={textLang(article, lang)} className="mt-3 text-title text-pretty">
               {article.title}
             </h1>
             {article.excerpt && (
-              <p lang={textLang(article, lang)} className="mt-5 font-serif text-lead text-navy italic">
+              <p lang={textLang(article, lang)} className="mt-5 text-lead text-navy">
                 {article.excerpt}
               </p>
             )}
@@ -86,7 +86,7 @@ export default async function NewsArticlePage({ params }: PageProps<"/[lang]/new
         <section aria-labelledby="more-news" className="bg-white pb-16 lg:pb-24">
           <div className="wrap border-t-2 border-navy pt-14">
             <div className="flex flex-wrap items-end justify-between gap-4">
-              <h2 id="more-news" className="text-station font-extrabold">
+              <h2 id="more-news" className="text-station">
                 {news.more}
               </h2>
               <ArrowLink href={`/${lang}/news`}>{news.back}</ArrowLink>

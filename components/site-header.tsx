@@ -132,7 +132,7 @@ function HeaderContent({ lang, dict, logo, pathname }: SiteHeaderProps & { pathn
   return (
     // The header is the line's signage: navy, with the white logo and one yellow sign, Admissions.
     <header className="sticky top-0 z-40 bg-navy text-white">
-      <div className="wrap flex h-16 items-center gap-8 lg:h-[4.75rem]">
+      <div className="wrap flex h-16 items-center gap-4 lg:h-[4.75rem] lg:gap-8">
         <Logo link={logo} variant="white" />
 
         <nav aria-label={dict.nav.label} data-after-intro className="ml-auto hidden lg:block">
@@ -171,8 +171,8 @@ function HeaderContent({ lang, dict, logo, pathname }: SiteHeaderProps & { pathn
         </div>
 
         {/* On a phone: Admissions stays in sight, everything else is in the menu. */}
-        <div data-after-intro className="ml-auto flex items-center gap-1 lg:hidden">
-          <Link href={admissions} className={`${button.accent} h-10 px-3.5 text-[0.9375rem]`}>
+        <div data-after-intro className="-mr-2.5 ml-auto flex items-center gap-1 lg:hidden">
+          <Link href={admissions} className={`${button.accent} h-11! px-3.5! text-[0.9375rem]!`}>
             {dict.admissions}
           </Link>
           <button

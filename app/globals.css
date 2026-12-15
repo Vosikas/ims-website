@@ -18,18 +18,23 @@
   --color-gold-soft: #ffd769;
   --color-gold-ink: #8a6100;
 
-  /* Type scale. The display size stops at 6rem; Greek runs long, so it scales with the viewport. */
-  --text-display: clamp(2.75rem, 1.6rem + 4.6vw, 5.75rem);
-  --text-display--line-height: 0.98;
-  --text-display--letter-spacing: -0.03em;
-  --text-title: clamp(2.125rem, 1.5rem + 2.4vw, 3.5rem);
-  --text-title--line-height: 1.02;
-  --text-title--letter-spacing: -0.025em;
-  --text-station: clamp(1.5rem, 1.2rem + 1.1vw, 2.125rem);
-  --text-station--line-height: 1.08;
-  --text-station--letter-spacing: -0.015em;
-  --text-lead: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
-  --text-lead--line-height: 1.5;
+  /* Type scale. Greek runs long, so the large sizes scale with the viewport. Each role carries its
+     own weight, so a heading needs only its size's name. */
+  /* The first value keeps «Διαμορφώνουμε» on one line down to a 320px screen. */
+  --text-display: clamp(2rem, min(10.9vw - 0.05rem, 1.45rem + 4.5vw), 5.5rem);
+  --text-display--line-height: 1.08;
+  --text-display--letter-spacing: -0.018em;
+  --text-display--font-weight: 700;
+  --text-title: clamp(2rem, 1.45rem + 2.2vw, 3.25rem);
+  --text-title--line-height: 1.12;
+  --text-title--letter-spacing: -0.014em;
+  --text-title--font-weight: 700;
+  --text-station: clamp(1.4375rem, 1.2rem + 0.95vw, 1.9375rem);
+  --text-station--line-height: 1.2;
+  --text-station--letter-spacing: -0.008em;
+  --text-station--font-weight: 700;
+  --text-lead: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
+  --text-lead--line-height: 1.55;
 
   /* The line: its width, and the size of a stop on it. */
   --spacing-line: 0.5rem;
@@ -40,10 +45,10 @@
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* One pair in both languages: Commissioner for text, Source Serif 4 for headings. */
+/* The same two in both languages: Ysabeau Office for everything, EB Garamond for quoted words. */
 @theme inline {
-  --font-sans: var(--font-commissioner), system-ui, sans-serif;
-  --font-serif: var(--font-source-serif), Georgia, serif;
+  --font-sans: var(--font-ysabeau), system-ui, sans-serif;
+  --font-serif: var(--font-garamond), Georgia, serif;
 }
 
 /* The page's width: 1200px of content, with room at the sides on smaller screens. */
@@ -68,9 +73,16 @@
     scrollbar-color: rgb(26 37 83 / 0.35) transparent;
   }
 
+  /*
+   * Ysabeau and Garamond have small lower-case letters, so at the same size they read smaller than
+   * most fonts. font-size-adjust draws every font here with lower-case letters 0.49 of its size, as
+   * tall as an ordinary sans: 14px reads as 14px, and the system font shown while they load matches.
+   */
   body {
     font-size: 1rem;
-    line-height: 1.6;
+    font-size-adjust: 0.49;
+    font-weight: 450;
+    line-height: 1.65;
   }
 
   :focus-visible {
@@ -95,6 +107,13 @@
     text-wrap: balance;
   }
 
+  /* No word left alone on a paragraph's last line. */
+  p,
+  blockquote,
+  figcaption {
+    text-wrap: pretty;
+  }
+
   /* Ages, years and phone numbers line up like a timetable. */
   time,
   [data-numeric] {
@@ -103,26 +122,79 @@
 }
 
 /*
- * The line (components/route-*.tsx). A stop is a white disc ringed in navy, sitting on the yellow
- * line; a lit stop fills with yellow. The line draws itself once, left to right, when it first shows.
+ * The line. A stop is a white disc ringed in navy, sitting on the yellow line; a lit stop fills with
+ * yellow. The clips leave 0.5rem around the line, so they never trim a curve's own thickness.
  */
 @keyframes ims-line-draw {
   from {
-    clip-path: inset(0 100% 0 0);
+    clip-path: inset(-0.5rem 100% -0.5rem -0.5rem);
   }
 
   to {
-    clip-path: inset(0 0 0 0);
+    clip-path: inset(-0.5rem);
   }
 }
 
 @keyframes ims-line-draw-down {
   from {
-    clip-path: inset(0 0 100% 0);
+    clip-path: inset(-0.5rem -0.5rem 100% -0.5rem);
   }
 
   to {
-    clip-path: inset(0 0 0 0);
+    clip-path: inset(-0.5rem -0.5rem 0 -0.5rem);
+  }
+}
+
+@keyframes ims-ride {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  96% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+}
+
+@keyframes ims-stop-reach {
+  from {
+    background-color: var(--stop-from, #fff);
+  }
+
+  45% {
+    transform: scale(1.35);
+  }
+
+  to {
+    background-color: var(--stop-to, #fff);
+  }
+}
+
+@keyframes ims-terminus {
+  from {
+    opacity: 0;
+    transform: scaleX(0.3);
+  }
+}
+
+@keyframes ims-window {
+  from {
+    clip-path: inset(12% 9% round var(--radius-sign));
+  }
+
+  to {
+    clip-path: inset(0 round var(--radius-sign));
+  }
+}
+
+@keyframes ims-settle {
+  from {
+    transform: scale(1.16);
   }
 }
 
@@ -185,10 +257,95 @@ div:has(> .route-range:focus-visible) .route-marker {
     animation: ims-line-draw 1.4s var(--ease-out-expo) 0.2s both;
   }
 
-  .line-draw-down {
-    animation: ims-line-draw-down 1.6s var(--ease-out-expo) both;
-    animation-timeline: view();
-    animation-range: entry 0% cover 45%;
+}
+
+/*
+ * The ride: the child's marker from the hero comes down the line as the page scrolls.
+ *
+ * Everything on the line shares one rule: it is reached when it passes 65% of the way down the screen
+ * (the 35% inset). The marker, the end of the line and the stops all follow the scroll itself, with no
+ * clock of their own, so they stay together at any speed, both ways.
+ *
+ * Nothing here hides a word. A browser without scroll timelines, or a visitor who asked for less
+ * motion, gets the finished drawing: the whole line, the stops as they are, no marker.
+ */
+.line-rider {
+  display: none;
+}
+
+@supports (animation-timeline: view()) and (animation-range: entry-crossing 0%) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* A list whose line and marker move together. */
+    .track {
+      view-timeline: --track block;
+      view-timeline-inset: auto 35%;
+    }
+
+    .line-rider {
+      display: block;
+      animation: ims-ride linear both;
+      animation-timeline: --track;
+      animation-range: entry-crossing 0% entry-crossing 100%;
+    }
+
+    /* A piece of the line going down. Pieces that touch draw as one, as each is reached in turn. */
+    .line-draw-down {
+      animation: ims-line-draw-down linear both;
+      animation-timeline: view(block auto 35%);
+      animation-range: entry-crossing 0% entry-crossing 100%;
+    }
+
+    .stop-reach {
+      animation: ims-stop-reach linear both;
+      animation-timeline: view(block auto 35%);
+      animation-range: entry-crossing 0% entry-crossing 4.5rem;
+    }
+
+    .terminus-reach {
+      animation: ims-terminus linear both;
+      animation-timeline: view(block auto 35%);
+      animation-range: entry-crossing 0% entry-crossing 3rem;
+    }
+
+    /* From 1024px some lines go across. Every stop is then on screen at once, so each one waits for
+       its turn along the line: --stop is its place, from 0. */
+    @media (width >= 64rem) {
+      .track-across .line-draw-down {
+        animation-name: ims-line-draw;
+        animation-timeline: --track;
+        animation-range: entry-crossing 0% entry-crossing 150%;
+      }
+
+      .track-across .stop-reach {
+        animation-timeline: --track;
+        animation-range: entry-crossing calc(var(--stop) * 38%) entry-crossing calc(var(--stop) * 38% + 30%);
+      }
+    }
+
+    /* A stage's photo opens like a train window as it comes up the screen. */
+    .photo-window {
+      view-timeline: --window block;
+      animation: ims-window linear both;
+      animation-timeline: --window;
+      animation-range: entry 0% cover 42%;
+    }
+
+    .photo-window img {
+      animation: ims-settle linear both;
+      animation-timeline: --window;
+      animation-range: entry 0% cover 60%;
+    }
+
+    /* The buildings' photos only settle in their frames. */
+    .photo-settle {
+      view-timeline: --settle block;
+    }
+
+    .photo-settle img {
+      animation: ims-settle linear both;
+      animation-timeline: --settle;
+      animation-range: entry 0% cover 70%;
+    }
   }
 }
 
@@ -273,8 +430,7 @@ body:has(#ims-intro[data-phase="leaving"]) [data-after-intro] {
   & h2,
   & h3 {
     margin-top: 1.6em;
-    font-family: var(--font-serif);
-    font-weight: 500;
+    font-weight: 700;
     line-height: 1.25;
   }
 
@@ -330,7 +486,7 @@ body:has(#ims-intro[data-phase="leaving"]) [data-after-intro] {
   & blockquote {
     font-family: var(--font-serif);
     font-size: 1.15em;
-    font-style: italic;
+    line-height: 1.5;
   }
 
   & img {

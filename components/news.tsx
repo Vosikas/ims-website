@@ -164,7 +164,7 @@ export function FeaturedNewsCard({ article, lang, readMore }: { article: NewsArt
         <NewsMeta article={article} lang={lang} className="text-sm font-semibold text-gold-ink" />
         <h2
           lang={textLang(article, lang)}
-          className="mt-3 text-station font-extrabold text-pretty decoration-gold decoration-[3px] underline-offset-[6px] group-hover:underline"
+          className="mt-3 text-station text-pretty decoration-gold decoration-[3px] underline-offset-[6px] group-hover:underline"
         >
           {article.title}
         </h2>

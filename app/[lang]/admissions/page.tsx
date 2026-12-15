@@ -46,21 +46,21 @@ export default async function AdmissionsPage({ params }: PageProps<"/[lang]/admi
         <ol className="relative lg:col-span-7">
           <span
             aria-hidden="true"
-            className="absolute top-[1.125rem] bottom-8 left-[1.125rem] w-[var(--spacing-line)] -translate-x-1/2 bg-navy"
+            className="line-draw-down absolute top-[1.125rem] bottom-8 left-[1.125rem] w-[var(--spacing-line)] -translate-x-1/2 bg-navy"
           />
           {page.steps.map((step, index) => (
             <li key={step.title} className="relative flex gap-6 pb-12 last:pb-0">
               <span
                 aria-hidden="true"
-                className={`relative flex size-9 shrink-0 items-center justify-center rounded-full border-[3px] border-navy text-[0.9375rem] font-extrabold ${
-                  index === 0 ? "bg-gold" : "bg-white"
+                className={`stop-reach relative flex size-9 shrink-0 items-center justify-center rounded-full border-[3px] border-navy text-[0.9375rem] font-extrabold ${
+                  index === 0 ? "bg-gold [--stop-from:var(--color-gold)] [--stop-to:var(--color-gold)]" : "bg-white"
                 }`}
                 data-numeric
               >
                 {index + 1}
               </span>
               <div className="pt-0.5">
-                <h2 className="text-station font-extrabold">
+                <h2 className="text-station">
                   <span className="sr-only">
                     {page.step} {index + 1}:{" "}
                   </span>
@@ -74,10 +74,10 @@ export default async function AdmissionsPage({ params }: PageProps<"/[lang]/admi
 
         {/* Which office to call: each building has its own, for the stages taught there. */}
         <section aria-labelledby="who-heading" className="lg:col-span-5">
-          <h2 id="who-heading" className="text-station font-extrabold">
+          <h2 id="who-heading" className="text-station">
             {page.whoTitle}
           </h2>
-          <p className="mt-3 font-serif text-lead text-navy italic">{page.whoIntro}</p>
+          <p className="mt-3 text-lead text-navy">{page.whoIntro}</p>
           <ul className="mt-8 divide-y-2 divide-navy border-y-2 border-navy">
             {campuses.map((campus) => {
               const text = contact.campuses[campus.id];
