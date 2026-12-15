@@ -395,15 +395,19 @@
     "eyebrow": "Contact",
     "title": "Get in touch",
     "intro": "IMS operates across three campuses in Alimos and Argyroupoli. Here are the details for each one.",
+    "lead": "Three campuses, in Alimos and Argyroupoli.",
     "labels": {
       "address": "Address",
       "phone": "Phone",
       "email": "Email",
       "hours": "Hours",
-      "map": "Map",
-      "openMap": "Open in Google Maps",
-      "loadMap": "Show map",
-      "mapNote": "The map loads from Google when you ask for it."
+      "directions": "Directions",
+      "inGoogleMaps": "in Google Maps"
+    },
+    "map": {
+      "sea": "Saronic Gulf",
+      "avenue": "Alimou Avenue",
+      "metro": "Argyroupoli metro"
     },
     "campuses": {
       "earlyYears": {
@@ -423,31 +427,54 @@
       }
     },
     "parents": {
-      "title": "For our parents",
-      "items": [
-        "Daily updates are shared through the electronic notebook on the school platform.",
-        "You can contact teachers online through the 4schools school platform.",
-        "At the start of the school year, every teacher sets one day a week for phone appointments.",
-        "Scheduled meetings with teachers take place online or in person during the school year.",
-        "In an emergency, you can contact the school office online or by phone (Early Years only)."
+      "title": "How often we talk",
+      "intro": "How we keep in touch during the year.",
+      "weekdays": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri"
       ],
-      "intro": "How we keep in touch during the year."
-    },
-    "programmes": {
-      "title": "Programme hours",
-      "items": [
+      "ways": [
         {
-          "name": "Homework Club (Primary School)",
-          "hours": "14:00 – 16:00",
-          "detail": "Optional, after the main school programme."
+          "when": "Every day",
+          "how": "Electronic notebook",
+          "detail": "Daily updates, on the school platform."
         },
         {
-          "name": "Summer Camp",
-          "hours": "8:00 – 16:00",
-          "detail": "Monday to Friday, for 4 weeks after the school year ends."
+          "when": "One day a week",
+          "how": "Phone appointment",
+          "detail": "Every teacher sets their day at the start of the year."
+        },
+        {
+          "when": "During the year",
+          "how": "Meeting with the teachers",
+          "detail": "Scheduled, in person or online."
+        },
+        {
+          "when": "And online",
+          "how": "4schools",
+          "detail": "The school platform where you can contact the teachers."
         }
-      ]
-    }
+      ],
+      "emergency": {
+        "title": "In an emergency",
+        "detail": "The school office, by phone or online. Early Years only."
+      }
+    },
+    "programmes": [
+      {
+        "name": "Homework Club",
+        "hours": "14:00 – 16:00",
+        "detail": "For the Primary School, optional, after the main programme."
+      },
+      {
+        "name": "Summer Camp",
+        "hours": "8:00 – 16:00",
+        "detail": "Monday to Friday, for 4 weeks after the school year ends."
+      }
+    ]
   },
   "notFound": {
     "title": "We couldn't find this page",
