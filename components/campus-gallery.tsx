@@ -1,5 +1,6 @@
 import Image, { type StaticImageData } from "next/image";
 import type { Dictionary } from "@/app/[lang]/dictionaries";
+import { Arrive } from "@/components/arrive";
 import { ArrowLink, SectionHead } from "@/components/ui";
 import entrance from "@/public/images/campus/entrance.jpg";
 import labConversation from "@/public/images/campus/lab-conversation.jpg";
@@ -33,20 +34,21 @@ type CampusGalleryProps = {
 
 export function CampusGallery({ dict, schoolLife }: CampusGalleryProps) {
   return (
-    <section id="campus" aria-labelledby="campus-heading" className="bg-white py-16 lg:py-24">
+    <section id="campus" aria-labelledby="campus-heading" className="bg-white py-20 lg:py-28">
       <div className="wrap">
         <SectionHead
           id="campus-heading"
-          eyebrow={dict.title}
-          title={dict.intro}
+          title={dict.title}
+          intro={dict.intro}
           more={<ArrowLink href={schoolLife.href}>{schoolLife.label}</ArrowLink>}
         />
 
-        <ul className="mt-10 grid auto-rows-[10rem] grid-cols-2 gap-3 sm:auto-rows-[13rem] lg:grid-cols-4 lg:gap-4">
+        <ul className="mt-12 grid auto-rows-[10rem] grid-cols-2 gap-3 sm:auto-rows-[13rem] lg:grid-cols-4 lg:gap-4">
           {photos.map(({ id, image, large, focusClassName }) => (
-            <li
+            <Arrive
+              as="li"
               key={id}
-              className={`relative overflow-hidden rounded-[var(--radius-card)] bg-mist ${large ? "col-span-2 row-span-2" : ""}`}
+              className={`arrive-settle relative overflow-hidden rounded-[var(--radius-sign)] bg-navy ${large ? "col-span-2 row-span-2" : ""}`}
             >
               <figure className="h-full">
                 <Image
@@ -57,11 +59,12 @@ export function CampusGallery({ dict, schoolLife }: CampusGalleryProps) {
                   sizes={large ? "(min-width: 1024px) 50vw, 100vw" : "(min-width: 1024px) 25vw, 50vw"}
                   className={`object-cover ${focusClassName}`}
                 />
-                <figcaption className="absolute bottom-3 left-3 rounded-full bg-white px-3 py-1 text-sm font-medium text-navy shadow-card">
+                {/* A station's name plate, in the corner, clear of the faces. */}
+                <figcaption className="absolute bottom-0 left-0 rounded-tr-[var(--radius-sign)] bg-navy px-3 py-1.5 text-sm font-bold text-white">
                   {dict.items[id].caption}
                 </figcaption>
               </figure>
-            </li>
+            </Arrive>
           ))}
         </ul>
       </div>

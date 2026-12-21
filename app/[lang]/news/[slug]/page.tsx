@@ -44,32 +44,29 @@ export default async function NewsArticlePage({ params }: PageProps<"/[lang]/new
 
   return (
     <main id="main">
-      <article className="bg-paper">
+      <article className="bg-white">
         <div className="wrap pt-6 pb-14 lg:pb-20">
           <Link
             href={`/${lang}/news`}
-            className="group inline-flex items-center gap-1 text-[0.9375rem] font-medium text-ink-2 hover:text-navy"
+            className="group inline-flex items-center gap-1 text-[0.9375rem] font-medium text-navy hover:text-navy"
           >
             <ChevronLeftIcon className="size-[1.125rem] transition-transform group-hover:-translate-x-0.5" />
             {news.back}
           </Link>
 
           <header className="mt-6 max-w-3xl">
-            <NewsMeta article={article} lang={lang} className="text-sm font-semibold tracking-[0.06em] text-gold-ink uppercase" />
-            <h1
-              lang={textLang(article, lang)}
-              className="mt-3 font-serif text-[2.25rem] leading-[1.1] font-normal text-pretty sm:text-[3rem]"
-            >
+            <NewsMeta article={article} lang={lang} className="text-[0.9375rem] font-semibold text-gold-ink" />
+            <h1 lang={textLang(article, lang)} className="mt-3 text-title text-pretty">
               {article.title}
             </h1>
             {article.excerpt && (
-              <p lang={textLang(article, lang)} className="mt-4 text-lg leading-relaxed text-ink-2">
+              <p lang={textLang(article, lang)} className="mt-5 text-lead text-navy">
                 {article.excerpt}
               </p>
             )}
           </header>
 
-          <div className="relative mt-8 aspect-[16/9] overflow-hidden rounded-[var(--radius-photo)] bg-mist lg:aspect-[21/9]">
+          <div className="relative mt-8 aspect-[16/9] overflow-hidden rounded-[var(--radius-sign)] bg-navy lg:aspect-[21/9]">
             <NewsCover image={article.image} sizes="(min-width: 1200px) 1200px, 100vw" preload />
           </div>
 
@@ -86,15 +83,15 @@ export default async function NewsArticlePage({ params }: PageProps<"/[lang]/new
       </article>
 
       {moreArticles.length > 0 && (
-        <section aria-labelledby="more-news" className="bg-mist py-14 lg:py-20">
-          <div className="wrap">
+        <section aria-labelledby="more-news" className="bg-white pb-16 lg:pb-24">
+          <div className="wrap border-t-2 border-navy pt-14">
             <div className="flex flex-wrap items-end justify-between gap-4">
-              <h2 id="more-news" className="font-serif text-[1.75rem] leading-tight font-medium sm:text-[2rem]">
+              <h2 id="more-news" className="text-station">
                 {news.more}
               </h2>
               <ArrowLink href={`/${lang}/news`}>{news.back}</ArrowLink>
             </div>
-            <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
               {moreArticles.map((other) => (
                 <NewsCard key={other.slug} article={other} lang={lang} heading="h3" />
               ))}
